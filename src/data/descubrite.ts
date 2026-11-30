@@ -379,11 +379,11 @@ export const DESCUBRITE_ITEMS: readonly DescubriteItem[] = [
 ] as const;
 
 /**
- * Mapeo de pesos por materia para Electivas General (17), Electivas Profesional (25) y Prácticas (58).
+ * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (25) y Prácticas (58).
  * Todos los IDs corresponden exactamente a los de PLAN_ESTUDIOS en src/constants.ts.
  */
 export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
-  // -------- Electivas General (17) --------
+  // -------- Electivas General (18) --------
   'psicoanalisis-inglesa-1': { psicoanalisis: 3, 'educacion-desarrollo': 0.6 },
   'psicoanalisis-inglesa-2': { psicoanalisis: 3, 'educacion-desarrollo': 0.6 },
   'psicoanalisis-francesa-1': { psicoanalisis: 3, 'filosofia-fenomenologia': 0.8 },
@@ -396,6 +396,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'problemas-antropologicos': { 'filosofia-fenomenologia': 2.5, 'salud-comunitaria': 1.8 },
   'biologia-comportamiento': { 'neuro-psicometria': 3, 'tcc-evidencia': 0.7 },
   'problemas-filosoficos': { 'filosofia-fenomenologia': 3, psicoanalisis: 0.6 },
+  'psicopatologia-infanto-juvenil': { psicoanalisis: 2.4, 'educacion-desarrollo': 2.2, 'salud-comunitaria': 0.8 },
   'analisis-modificacion-conducta': { 'tcc-evidencia': 3, 'neuro-psicometria': 1 },
   'psicoanalisis-orientacion-lacaniana': { psicoanalisis: 3, 'filosofia-fenomenologia': 0.8 },
   'construccion-conceptos-psicoanaliticos': { psicoanalisis: 2.8, 'filosofia-fenomenologia': 1.2 },

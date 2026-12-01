@@ -325,9 +325,10 @@ export const AUTORES_TANDA_3: AutorProfile[] = [
       }
     ],
     influenciadoPor: [
+      { nombre: 'Max Scheler', autorId: 'scheler', nota: 'Ética material de los valores y antropología filosófica, fundamento directo de la Logoterapia' },
       { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Psicoanálisis vienés del cual se diferencia incorporando la dimensión noológica' },
       { nombre: 'Alfred Adler', autorId: 'adler', nota: 'Segunda Escuela Vienesa (Psicología Individual), con quien se formó en su juventud' },
-      { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Fenomenología y filosofía de la existencia (junto a Max Scheler)' }
+      { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Fenomenología y filosofía de la existencia' }
     ],
     influencioA: [
       { nombre: 'Psicoterapia Existencial y Cuidados Paliativos', nota: 'Acompañamiento clínico en crisis vitales y final de la vida' },

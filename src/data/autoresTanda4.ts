@@ -183,10 +183,93 @@ export const AUTORES_TANDA_4: AutorProfile[] = [
       { nombre: 'René Descartes e Immanuel Kant', nota: 'Indagación trascendental sobre la subjetividad y el conocimiento' }
     ],
     influencioA: [
+      { nombre: 'Max Scheler', autorId: 'scheler', nota: 'Fenomenología de la vida emocional, la simpatía y los valores' },
       { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Fenomenología hermenéutica del Dasein' },
       { nombre: 'Maurice Merleau-Ponty', autorId: 'merleau-ponty', nota: 'Fenomenología de la percepción y del cuerpo vivido' },
       { nombre: 'Karl Jaspers', autorId: 'jaspers', nota: 'Psicopatología fenomenológica descriptiva' },
       { nombre: 'Ludwig Binswanger', autorId: 'binswanger', nota: 'Análisis existencial (Daseinsanalyse) en psiquiatría' }
+    ]
+  },
+  {
+    id: 'scheler',
+    nombre: 'Max Scheler',
+    apellidoCorto: 'Scheler',
+    matchKeys: ['scheler'],
+    materiaIdsExtra: [
+      'psico-fenomenologica-existencial',
+      'problemas-filosoficos',
+      'etica-deontologia-ddhh',
+      'psico-clinica-psicoterapias-2',
+      'historia-psico'
+    ],
+    fechas: '1874 – 1928',
+    origen: 'Múnich · Colonia / Fráncfort, Alemania',
+    corriente: 'Filosofía y Fenomenología',
+    resumenCorto:
+      'Filósofo alemán pionero de la fenomenología de la afectividad, la ética material de los valores y la antropología filosófica. Sus análisis de la simpatía, el resentimiento y la persona fueron fundamento directo de la Logoterapia de Viktor Frankl.',
+    biografia:
+      'Uno de los primeros y más originales pensadores del movimiento fenomenológico junto a Edmund Husserl, Max Scheler extendió el método fenomenológico más allá de la conciencia intelectual hacia la vida emocional, la empatía, los valores y la dimensión espiritual de la persona.\n\nEn su obra magna "El formalismo en la ética y la ética material de los valores" (1913–1916) y en "El puesto del hombre en el cosmos" (1928) inauguró la antropología filosófica moderna, describiendo al ser humano como un ser "abierto al mundo" capaz de decir "no" al impulso inmediato. Su concepción de la persona, la jerarquía de valores y la afectividad intencional constituye la base filosófica más directa de la Logoterapia de Viktor E. Frankl y un referente clave en fenomenología clínica, ética y psicología de la empatía.',
+    principalesAportes: [
+      'Fenomenología de la vida afectiva: demostró que los sentimientos no son estados ciegos ni meras descargas fisiológicas, sino actos intencionales que captan valores (ordo amoris).',
+      'Ética material de los valores (en diálogo crítico con el formalismo de Kant) y distinción de estratos afectivos: sensibles, vitales, anímicos y espirituales.',
+      'Análisis fenomenológico de la simpatía, la empatía y el resentimiento (retomando y reformulando la crítica cultural de Nietzsche en clave psicológica y social).',
+      'Fundación de la antropología filosófica contemporánea: el ser humano trasciende el entorno biológico cerrado mediante la apertura al mundo y la realización de valores.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Ética material de los valores',
+        explicacion:
+          'Los valores (agradable, vitales, estéticos/éticos, sagrados) tienen una jerarquía objetiva que se capta en el "percibir sentimental" y orienta la existencia humana —fundamento directo de la teoría del sentido de Viktor Frankl.'
+      },
+      {
+        termino: 'Persona y dimensión espiritual',
+        explicacion:
+          'La persona no es una "cosa", un objeto psíquico ni una suma de funciones biológicas, sino el centro unificador y libre de actos intencionales que nunca puede cosificarse.'
+      },
+      {
+        termino: 'Esencia y formas de la simpatía',
+        explicacion:
+          'Distingue con rigor entre contagio afectivo, unificación emocional, comprensión del sentir ajeno y genuina empatía/compasión —clave para pensar el vínculo terapéutico sin fusión ni frialdad.'
+      },
+      {
+        termino: 'Resentimiento y Ordo Amoris',
+        explicacion:
+          'El resentimiento nace de una impotencia reprimida que invierte la tabla de valores ("las uvas están verdes"); el ordo amoris designa el núcleo afectivo que estructura qué ama, valora y odia cada sujeto.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'El formalismo en la ética y la ética material de los valores',
+        año: '1913–1916',
+        resumen: 'Obra central donde desarrolla la jerarquía de los valores, los estratos de la afectividad y la noción de persona.'
+      },
+      {
+        titulo: 'Esencia y formas de la simpatía',
+        año: '1913 (2ª ed. 1923)',
+        resumen: 'Estudio fenomenológico clásico sobre empatía, intersubjetividad, amor y percepción del otro.'
+      },
+      {
+        titulo: 'El resentimiento en la moral',
+        año: '1912',
+        resumen: 'Análisis psicosocial y ético del resentimiento como mecanismo de autointoxicación psíquica e inversión de valores.'
+      },
+      {
+        titulo: 'El puesto del hombre en el cosmos',
+        año: '1928',
+        resumen: 'Texto fundacional de la antropología filosófica moderna sobre el espíritu y la apertura humana al mundo.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Edmund Husserl', autorId: 'husserl', nota: 'Método fenomenológico que aplica a la afectividad, los valores y la empatía' },
+      { nombre: 'Friedrich Nietzsche', autorId: 'nietzsche', nota: 'Diagnóstico del resentimiento y crítica moral, que Scheler reelabora' },
+      { nombre: 'Immanuel Kant', autorId: 'kant', nota: 'Interlocutor crítico de su ética material frente al formalismo del deber' },
+      { nombre: 'Franz Brentano', autorId: 'brentano', nota: 'Intencionalidad de los actos emocionales y preferencia valorativa' }
+    ],
+    influencioA: [
+      { nombre: 'Viktor E. Frankl', autorId: 'frankl', nota: 'Base filosófica directa de la Logoterapia, la dimensión noológica y los valores' },
+      { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Interlocución decisiva en fenomenología y antropología filosófica' },
+      { nombre: 'Maurice Merleau-Ponty', autorId: 'merleau-ponty', nota: 'Percepción del otro, expresividad corporal e intersubjetividad' },
+      { nombre: 'Karl Mannheim y la Sociología del Conocimiento', nota: 'Pionero en el estudio del condicionamiento social del saber' }
     ]
   },
   {
@@ -281,7 +364,7 @@ export const AUTORES_TANDA_4: AutorProfile[] = [
     resumenCorto:
       'Filósofo alemán autor de "Ser y Tiempo" (1927). Desplazó el foco de la conciencia aislada al Dasein ("ser-en-el-mundo"), la angustia, la temporalidad y el lenguaje como "casa del ser".',
     biografia:
-      'Discípulo y sucesor de Edmund Husserl en la Universidad de Friburgo (marcado también por su controvertida adhesión inicial al nazismo en 1933), Martin Heidegger revolucionó la filosofía del siglo XX con "Ser y Tiempo" (1927), donde interrogó la pregunta olvidada por el sentido del ser a partir de la existencia humana: el Dasein.\n\nSu ruptura con el dualismo cartesiano sujeto/objeto —pensando al humano como "ser-en-el-mundo" atravesado por el tiempo, la finitud y el lenguaje— dio fundamento filosófico directo al Análisis Existencial de Binswanger, a la Logoterapia de Frankl, a Sartre, a Merleau-Ponty y a la enseñanza de Jacques Lacan (con quien mantuvo diálogo personal).',
+      'Discípulo y sucesor de Edmund Husserl en la Universidad de Friburgo, Martin Heidegger revolucionó la filosofía del siglo XX con Ser y tiempo (1927), donde retomó la pregunta olvidada por el sentido del ser a partir de la existencia humana: el Dasein.\n\nAl pensar al ser humano como "ser-en-el-mundo", atravesado por el tiempo, la finitud y el lenguaje, rompió con el dualismo cartesiano sujeto/objeto. Esa ruptura fue el fundamento del Análisis Existencial (Daseinsanalyse) de Ludwig Binswanger y Medard Boss, con quien Heidegger dictó durante una década los Seminarios de Zollikon para psiquiatras. También influyó en Sartre, en Merleau-Ponty y en Jacques Lacan, con quien mantuvo un vínculo personal.\n\nSu rectorado bajo el régimen nazi (1933–34) y su afiliación al partido siguen siendo objeto de debate sobre la relación entre su vida y su pensamiento.',
     principalesAportes: [
       'Superación del dualismo sujeto/objeto mediante la analítica del Dasein ("ser-ahí") como "ser-en-el-mundo" siempre situado y abierto.',
       'Distinción entre miedo (ante un ente determinado) y angustia (disposición afectiva fundamental ante la nada y la propia libertad finita).',
@@ -335,9 +418,10 @@ export const AUTORES_TANDA_4: AutorProfile[] = [
     ],
     influencioA: [
       { nombre: 'Ludwig Binswanger', autorId: 'binswanger', nota: 'Fundación del Daseinsanalyse en psicopatología' },
+      { nombre: 'Medard Boss', nota: 'Daseinsanalyse clínico y Seminarios de Zollikon (1959–1969)' },
       { nombre: 'Jean-Paul Sartre', autorId: 'sartre', nota: 'Existencialismo francés y ontología de la libertad' },
-      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Palabra plena, verdad como aletheia y diálogo sobre el ser y el lenguaje' },
-      { nombre: 'Viktor E. Frankl', autorId: 'frankl', nota: 'Antropología existencial en la logoterapia' }
+      { nombre: 'Maurice Merleau-Ponty', autorId: 'merleau-ponty', nota: 'Fenomenología existencial del ser-en-el-mundo' },
+      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Palabra plena, verdad como aletheia y diálogo sobre el ser y el lenguaje' }
     ]
   },
   {

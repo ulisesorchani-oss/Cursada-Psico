@@ -379,7 +379,7 @@ export const DESCUBRITE_ITEMS: readonly DescubriteItem[] = [
 ] as const;
 
 /**
- * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (60).
+ * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (62).
  * Todos los IDs corresponden exactamente a los de PLAN_ESTUDIOS en src/constants.ts.
  */
 export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
@@ -438,7 +438,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'psico-deporte': { 'trabajo-organizaciones': 2.6, 'tcc-evidencia': 1.6 },
   'rol-psicologo-equipo-salud': { 'salud-comunitaria': 2.8, 'tcc-evidencia': 0.8, psicoanalisis: 0.6 },
 
-  // -------- Prácticas (60) --------
+  // -------- Prácticas (62) --------
   'clinica-urgencia': { psicoanalisis: 2.8, 'salud-comunitaria': 1.2 },
   'orientacion-psicosomatica-durand': { psicoanalisis: 2.2, 'salud-comunitaria': 1.2, 'neuro-psicometria': 0.8 },
   'clinica-emergencia': { 'salud-comunitaria': 1.8, 'tcc-evidencia': 1.6, psicoanalisis: 1.2 },
@@ -447,6 +447,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'hospital-ninos-gutierrez': { 'educacion-desarrollo': 2, psicoanalisis: 1.8, 'salud-comunitaria': 1.2 },
   'clinica-adicciones-interdisciplinario': { 'salud-comunitaria': 2, psicoanalisis: 1.8, 'tcc-evidencia': 0.8 },
   'clinica-puberes-adolescentes-hospital': { psicoanalisis: 2.2, 'educacion-desarrollo': 1.8, 'salud-comunitaria': 1 },
+  'cuidados-paliativos-hospital-fin-vida': { 'salud-comunitaria': 2, 'filosofia-fenomenologia': 2, psicoanalisis: 1.4 },
   'abordaje-cuidados-paliativos': { 'salud-comunitaria': 2, 'filosofia-fenomenologia': 1.5, 'tcc-evidencia': 1.2 },
   'entrenamiento-tecnicas-cognitivas': { 'tcc-evidencia': 3, 'neuro-psicometria': 0.8 },
   'clinica-psicoanalitica-ninos-comunitaria': { psicoanalisis: 2.4, 'salud-comunitaria': 1.6, 'educacion-desarrollo': 1.4 },
@@ -463,6 +464,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'clinica-trastornos-personalidad-psicosis': { psicoanalisis: 2.2, 'tcc-evidencia': 1.6, 'neuro-psicometria': 0.6 },
   'tratamiento-padecimiento-subjetivo-analitica': { psicoanalisis: 3 },
   'rol-psicologo-reproduccion-asistida': { 'salud-comunitaria': 1.8, 'juridica-etica': 1.4, psicoanalisis: 1.2 },
+  'angustia-experiencia-analitica': { psicoanalisis: 3 },
   'psicologia-aeronautica-factores-humanos': { 'trabajo-organizaciones': 3, 'neuro-psicometria': 1.2 },
   'diagnostico-tratamiento-tea': { 'educacion-desarrollo': 2.4, 'tcc-evidencia': 2.2, 'neuro-psicometria': 1.4 },
   'clinica-sistemica-familia-pareja-entrenamiento': { 'tcc-evidencia': 2.8, 'educacion-desarrollo': 0.6 },

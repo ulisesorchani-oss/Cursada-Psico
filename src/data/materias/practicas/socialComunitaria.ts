@@ -1,0 +1,197 @@
+import type { Materia } from '../types';
+
+export const PRACTICAS_SOCIAL_COMUNITARIA_MATERIAS: Materia[] = [
+  // Área Social Comunitaria
+  {
+    id: 'salud-colectiva-gestion-politicas',
+    nombre: 'Salud Colectiva: Gestión y Evaluación de Políticas Públicas',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Práctica sobre el diseño y evaluación de programas de salud pública.',
+    objetivos: ['Analizar indicadores de salud.', 'Estudiar la planificación estratégica.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 581)', titular: 'Sara Elena Ardila Gómez', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=581&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'derechos-subjetividad-intervenciones-etico-clinicas',
+    nombre: 'Derechos y Subjetividad: Intervenciones Ético-Clínicas',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica sobre la ética y los derechos humanos en la clínica.',
+    objetivos: ['Analizar dilemas éticos.', 'Estudiar la ley de salud mental.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 582)', titular: 'Gabriela Salomone', link: 'http://academica.psi.uba.ar/Psi/Ver521_.php?catedra=582&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'bioetica-educacion-sexual-integral',
+    nombre: 'Problemas Bioéticos en Educación Sexual Integral',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Práctica sobre la implementación de la ESI desde una perspectiva ética.',
+    objetivos: ['Analizar contenidos de ESI.', 'Intervenir en instituciones educativas.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 583)', titular: 'Elizabeth Beatriz Ormart', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=583&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'cine-subjetividad-intervenciones',
+    nombre: 'Cine y Subjetividad. Intervenciones con Películas y Series en el Campo Clínico-Comunitario desde una Perspectiva Ética',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Uso del material audiovisual como herramienta de intervención comunitaria.',
+    objetivos: ['Analizar narrativas cinematográficas.', 'Realizar talleres de cine-debate.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 584)', titular: 'Paula Belén Mastandrea', link: 'http://academica.psi.uba.ar/Psi/Ver521_.php?catedra=584&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'ambito-comunitario-familia-enfermedad-cronica',
+    nombre: 'Ámbito Comunitario: Familia y Enfermedad Crónica.',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Abordaje de familias con integrantes que padecen enfermedades crónicas.',
+    objetivos: ['Estudiar el impacto de la cronicidad.', 'Fortalecer redes de apoyo.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 632)', titular: 'Analía Liliana Benvenuto', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=632&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'salud-mental-desinstitucionalizacion',
+    nombre: 'Salud Mental y Desinstitucionalización',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica sobre los procesos de externación y vida en comunidad.',
+    objetivos: ['Analizar dispositivos intermedios.', 'Estudiar la inclusión social.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 638)', titular: 'Ana Tisera', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=638&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'rol-psicologo-interdisciplinario-comunidad',
+    nombre: 'El Rol del Psicólogo en una Experiencia de Trabajo Interdisciplinario en la Comunidad',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Inserción en equipos barriales y centros de salud comunitaria.',
+    objetivos: ['Realizar diagnósticos participativos.', 'Trabajar en red con otras instituciones.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 698)', titular: 'Aldo Pagliari', link: 'https://www.psi.uba.ar/estudiantes.php?var=psicologia/index.php', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'adicciones-abordaje-clinico-comunitario',
+    nombre: 'Adicciones. Un abordaje Clínico - Comunitario.',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica sobre la prevención y asistencia de adicciones en el territorio.',
+    objetivos: ['Analizar el consumo problemático.', 'Estudiar la reducción de daños.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 707)', titular: 'Daniel Cóppola', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=707&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'psicologo-centros-atencion-primaria',
+    nombre: 'El Psicólogo en Centros de Atención Primaria. Un Enfoque Preventivo y Comunitario del Trabajo en Salud.',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Práctica en el primer nivel de atención de salud.',
+    objetivos: ['Realizar tareas de promoción de salud.', 'Atender consultas de baja complejidad.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 786)', titular: 'Martín De Lellis', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=786&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'promocion-salud-adolescentes-instituciones-educativas',
+    nombre: 'Promoción de la Salud en Adolescentes. Prácticas en Evaluación, Diagnóstico y Prevención en Instituciones Educativas.',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica sobre la salud adolescente en el ámbito escolar.',
+    objetivos: ['Realizar talleres de prevención.', 'Detectar situaciones de riesgo.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 788)', titular: 'Vanina Schmidt', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=788&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'violencia-modos-intervencion',
+    nombre: 'Violencia. Modos de Intervención en los Dispositivos Clinicos y Socio Comunitarios.',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Abordaje de las diversas formas de violencia en la sociedad actual.',
+    objetivos: ['Analizar la violencia de género y familiar.', 'Estudiar protocolos de asistencia.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 805)', titular: 'Marisa Morao', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=805&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'psicologia-deporte-actividad-fisica',
+    nombre: 'Psicología del Deporte y Actividad Física',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica sobre la psicología aplicada al deporte en clubes y centros vecinales.',
+    objetivos: ['Estudiar la cohesión grupal.', 'Analizar el liderazgo deportivo.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 811)', titular: 'Raul Barrios', link: 'http://academica.psi.uba.ar/Psi/Ver521_.php?catedra=811&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'rol-psicologo-promocion-salud-sexual',
+    nombre: 'El Rol del Psicólogo/a en la Promoción de la Salud Sexual y la Salud Reproductiva',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Práctica sobre la salud sexual y reproductiva desde una perspectiva de derechos.',
+    objetivos: ['Asesorar en métodos anticonceptivos.', 'Estudiar la interrupción voluntaria del embarazo.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 825)', titular: 'Gabriela Perrotta', link: 'http://academica.psi.uba.ar/Psi/Ver521_.php?catedra=825&anio=2026&cuatrimestre=1', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'intervenciones-psicoanaliticas-jovenes-vulnerabilidad',
+    nombre: 'Intervenciones Psicoanalíticas con Jóvenes en Situación de Vulnerabilidad',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica clínica con jóvenes en contextos de exclusión social.',
+    objetivos: ['Analizar la subjetividad en la pobreza.', 'Estudiar el lazo social.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 826)', titular: 'Nazarena Suarez', link: 'http://academica.psi.uba.ar/Psi/Ver521_.php?catedra=826&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'abordaje-prevencion-violencias-genero',
+    nombre: 'Abordaje y Prevención de Violencias basadas en el Género en Dispositivos Comunitarios y Asistenciales',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 1,
+    descripcion: 'Práctica especializada en la prevención de la violencia de género.',
+    objetivos: ['Diseñar campañas de sensibilización.', 'Asistir a mujeres en situación de violencia.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 842)', titular: 'Mariana C. Miracco', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=842&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  },
+  {
+    id: 'abordaje-comunitario-barrios-vulnerables',
+    nombre: 'Abordaje Comunitario en Barrios Vulnerables',
+    año: 6,
+    ciclo: 'Prácticas',
+    area: 'Área Social Comunitaria',
+    cuatrimestre: 2,
+    descripcion: 'Práctica territorial en asentamientos y barrios populares.',
+    objetivos: ['Fortalecer la organización comunitaria.', 'Realizar relevamientos de salud.'],
+    catedras: [{ nombre: 'Cátedra Única (Cód. 852)', titular: 'Nicolás Alejandro Vizioli', link: 'http://academica.psi.uba.ar/Psi/Ver521.php?catedra=852&anio=2026&cuatrimestre=2', bibliografia: [] }],
+    correlativas: ['Salud Pública y Salud Mental', 'Teoría y Técnica de Grupos']
+  }
+];

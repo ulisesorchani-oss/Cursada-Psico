@@ -379,7 +379,7 @@ export const DESCUBRITE_ITEMS: readonly DescubriteItem[] = [
 ] as const;
 
 /**
- * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (25) y Prácticas (58).
+ * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (58).
  * Todos los IDs corresponden exactamente a los de PLAN_ESTUDIOS en src/constants.ts.
  */
 export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
@@ -403,30 +403,38 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'psico-politica-2': { 'salud-comunitaria': 2.5, 'filosofia-fenomenologia': 1.8, 'juridica-etica': 1 },
   'psico-personalidad': { 'tcc-evidencia': 1.8, 'neuro-psicometria': 1.8, 'trabajo-organizaciones': 0.8 },
 
-  // -------- Electivas Profesional (25) --------
+  // -------- Electivas Profesional (33) --------
   'psicopedagogia-clinica': { 'educacion-desarrollo': 3, psicoanalisis: 0.8 },
   'orientacion-vocacional': { 'educacion-desarrollo': 2.8, 'trabajo-organizaciones': 1.8 },
   'psico-discapacidad': { 'educacion-desarrollo': 2.8, 'salud-comunitaria': 1.2 },
+  'psico-discapacidad-2': { 'educacion-desarrollo': 2.6, psicoanalisis: 1.6, 'salud-comunitaria': 1 },
   'informatica-educacion-sociedad': { 'educacion-desarrollo': 2.4, 'trabajo-organizaciones': 1.2, 'salud-comunitaria': 0.8 },
   'clinica-ninos-adolescentes': { psicoanalisis: 2.2, 'educacion-desarrollo': 2 },
   'fisiopatologia-psicosomatica': { 'neuro-psicometria': 2.2, psicoanalisis: 1.4, 'salud-comunitaria': 0.8 },
   neuropsicologia: { 'neuro-psicometria': 3, 'tcc-evidencia': 0.8 },
   'clinica-sistemica': { 'tcc-evidencia': 2.6, 'salud-comunitaria': 0.8, 'educacion-desarrollo': 0.6 },
   psicofarmacologia: { 'neuro-psicometria': 3, 'tcc-evidencia': 1.2 },
+  'crisis-infanto-juveniles': { psicoanalisis: 2.2, 'educacion-desarrollo': 2.2, 'salud-comunitaria': 0.8 },
   'clinica-psicoanalitica-1': { psicoanalisis: 3 },
+  'metodologia-psicoanalitica-2': { psicoanalisis: 3, 'filosofia-fenomenologia': 0.8 },
   'clinica-toxicomanias': { psicoanalisis: 2.2, 'salud-comunitaria': 1.6 },
   'clinica-cognitivo-comportamental': { 'tcc-evidencia': 3, 'neuro-psicometria': 0.8 },
   'usos-del-sintoma': { psicoanalisis: 3, 'filosofia-fenomenologia': 0.6 },
   'clinica-discapacidad-infantil': { 'educacion-desarrollo': 2.8, psicoanalisis: 1.2 },
+  'clinica-autismo-psicosis-infancia': { psicoanalisis: 2.8, 'educacion-desarrollo': 1.6 },
   'clinica-anorexias-bulimias': { psicoanalisis: 1.8, 'tcc-evidencia': 1.5, 'salud-comunitaria': 1.2 },
   'seleccion-personal': { 'trabajo-organizaciones': 3, 'neuro-psicometria': 0.8 },
+  'psico-aplicada-organizaciones': { 'trabajo-organizaciones': 3, 'salud-comunitaria': 0.8 },
   'intervenciones-forenses-familiares': { 'juridica-etica': 3, 'educacion-desarrollo': 0.6 },
+  'ninos-adolescentes-ley-penal': { 'juridica-etica': 2.8, 'educacion-desarrollo': 1.8, 'salud-comunitaria': 1 },
   'psico-delito-delincuente': { 'juridica-etica': 3, 'salud-comunitaria': 0.6 },
   victimologia: { 'juridica-etica': 3, 'salud-comunitaria': 1 },
   'tecnicas-ambito-juridico': { 'juridica-etica': 2.8, 'neuro-psicometria': 1.2 },
+  'criminologia-2': { 'juridica-etica': 2.8, 'filosofia-fenomenologia': 1.2, 'salud-comunitaria': 0.8 },
   'psico-preventiva': { 'salud-comunitaria': 3, 'educacion-desarrollo': 0.8 },
   'estrategias-intervencion-comunitaria': { 'salud-comunitaria': 3 },
   'estudios-genero': { 'salud-comunitaria': 2.4, 'juridica-etica': 1.5, 'filosofia-fenomenologia': 1.2 },
+  epidemiologia: { 'salud-comunitaria': 2.8, 'neuro-psicometria': 1.8 },
   'psico-deporte': { 'trabajo-organizaciones': 2.6, 'tcc-evidencia': 1.6 },
   'rol-psicologo-equipo-salud': { 'salud-comunitaria': 2.8, 'tcc-evidencia': 0.8, psicoanalisis: 0.6 },
 

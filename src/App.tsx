@@ -10,7 +10,10 @@ import {
   ExternalLink,
   X,
   Check,
-  Share2
+  Share2,
+  Mail,
+  Code2,
+  MessageSquare
 } from 'lucide-react';
 import type { Materia } from './data/materias/types';
 import type { AutorProfile } from './data/autores';
@@ -1502,8 +1505,8 @@ export default function App() {
       {/* Footer */}
       <footer id="enlaces" className="bg-white py-16 sm:py-24 px-4 sm:px-6 border-t border-ink/8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-14">
-            <div className="md:col-span-2">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 mb-14">
+            <div className="md:col-span-5">
               <div className="flex items-center gap-3.5 mb-5">
                 <div className="w-10 h-10 bg-ink rounded-full flex items-center justify-center text-white">
                   <span className="text-xl font-serif font-bold leading-none select-none">Ψ</span>
@@ -1517,7 +1520,7 @@ export default function App() {
               </p>
             </div>
 
-            <div>
+            <div className="md:col-span-4">
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-bordo mb-5">
                 Enlaces Oficiales
               </h3>
@@ -1590,11 +1593,65 @@ export default function App() {
                 </li>
               </ul>
             </div>
+
+            <div className="md:col-span-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-bordo mb-5">
+                Contacto y Proyecto
+              </h3>
+              <ul className="space-y-3 text-sm font-medium text-muted">
+                <li>
+                  <a
+                    href="mailto:ulisesorchani@psi.uba.ar"
+                    className="inline-flex items-center gap-2 hover:text-bordo transition-colors break-all"
+                  >
+                    <Mail size={14} className="shrink-0 text-bordo/70" />
+                    <span>ulisesorchani@psi.uba.ar</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/ulisesorchani-oss/Cursada-Psico"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-bordo transition-colors"
+                  >
+                    <Code2 size={14} className="shrink-0 text-bordo/70" />
+                    <span>Código en GitHub</span>
+                    <ExternalLink size={13} className="shrink-0" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/ulisesorchani-oss/Cursada-Psico/issues/new"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-bordo transition-colors"
+                  >
+                    <MessageSquare size={14} className="shrink-0 text-bordo/70" />
+                    <span>Reportar error o sugerencia</span>
+                    <ExternalLink size={13} className="shrink-0" />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="pt-8 border-t border-ink/8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted">
-            <p>© {new Date().getFullYear()} Guía Académica Psicología UBA.</p>
-            <p>Portal informativo independiente · Sin afiliación institucional con la UBA.</p>
+            <p className="text-center sm:text-left">
+              © {new Date().getFullYear()} Guía Académica Psicología UBA · Código bajo{' '}
+              <a
+                href="https://github.com/ulisesorchani-oss/Cursada-Psico/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink hover:text-bordo underline underline-offset-2 transition-colors"
+              >
+                Licencia MIT
+              </a>
+              .
+            </p>
+            <p className="text-center sm:text-right">
+              Portal informativo independiente · Sin afiliación institucional con la UBA.
+            </p>
           </div>
         </div>
       </footer>

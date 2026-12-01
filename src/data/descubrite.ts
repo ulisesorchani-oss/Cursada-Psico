@@ -379,7 +379,7 @@ export const DESCUBRITE_ITEMS: readonly DescubriteItem[] = [
 ] as const;
 
 /**
- * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (59).
+ * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (60).
  * Todos los IDs corresponden exactamente a los de PLAN_ESTUDIOS en src/constants.ts.
  */
 export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
@@ -438,7 +438,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'psico-deporte': { 'trabajo-organizaciones': 2.6, 'tcc-evidencia': 1.6 },
   'rol-psicologo-equipo-salud': { 'salud-comunitaria': 2.8, 'tcc-evidencia': 0.8, psicoanalisis: 0.6 },
 
-  // -------- Prácticas (59) --------
+  // -------- Prácticas (60) --------
   'clinica-urgencia': { psicoanalisis: 2.8, 'salud-comunitaria': 1.2 },
   'orientacion-psicosomatica-durand': { psicoanalisis: 2.2, 'salud-comunitaria': 1.2, 'neuro-psicometria': 0.8 },
   'clinica-emergencia': { 'salud-comunitaria': 1.8, 'tcc-evidencia': 1.6, psicoanalisis: 1.2 },
@@ -491,6 +491,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'psicologia-deporte-actividad-fisica': { 'trabajo-organizaciones': 2.6, 'tcc-evidencia': 1.6 },
   'rol-psicologo-promocion-salud-sexual': { 'salud-comunitaria': 2.6, 'educacion-desarrollo': 1.4 },
   'intervenciones-psicoanaliticas-jovenes-vulnerabilidad': { psicoanalisis: 2.4, 'salud-comunitaria': 2.2 },
+  'practica-comunitaria-adultos-mayores': { 'salud-comunitaria': 2.6, 'educacion-desarrollo': 2.2 },
   'abordaje-prevencion-violencias-genero': { 'salud-comunitaria': 2.4, 'juridica-etica': 2.4 },
   'abordaje-comunitario-barrios-vulnerables': { 'salud-comunitaria': 3 },
   'neurociencias-comportamiento-metodos-psicofisiologicos': { 'neuro-psicometria': 3 },

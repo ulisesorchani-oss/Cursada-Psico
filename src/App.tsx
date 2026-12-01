@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
@@ -12,24 +12,50 @@ import {
   Check,
   Share2
 } from 'lucide-react';
-import { PLAN_ESTUDIOS, Materia } from './constants';
+import type { Materia } from './data/materias/types';
+import type { AutorProfile } from './data/autores';
+import {
+  CBC_MATERIAS,
+  MATERIA_CATALOG_INDEX,
+  MateriaIndexEntry,
+  areAllMateriasLoaded,
+  findMateriaCycleById,
+  getAllCurrentlyLoadedMaterias,
+  getLoadedCycleMaterias,
+  loadAllMaterias,
+  loadCycleMaterias,
+  prefetchCycleMaterias
+} from './data/materiasLoader';
+import { MARQUEE_AUTORES } from './data/marqueeAutores';
 import { cn } from './lib/utils';
 import { ProgressChart, CYCLE_REQUIRED } from './components/ProgressChart';
-import { CurriculumFlowchart } from './components/CurriculumFlowchart';
-import { AutoresSection } from './components/AutoresSection';
-import { AutorModal } from './components/AutorModal';
-import { DescubriteSection } from './components/DescubriteSection';
-import { TesisSection } from './components/TesisSection';
-import { FaqSection } from './components/FaqSection';
-import { MateriaCatedrasPanel } from './components/MateriaCatedrasPanel';
-import { TipsDeEstudio } from './components/TipsDeEstudio';
-import {
-  AUTORES,
-  AutorProfile,
-  findAutorById,
-  getAutoresForMateria
-} from './data/autores';
+import { LazySection } from './components/LazySection';
 import { EDI_SHEET_URL } from './data/ediBibliografias';
+
+const CurriculumFlowchart = React.lazy(() =>
+  import('./components/CurriculumFlowchart').then((m) => ({ default: m.CurriculumFlowchart }))
+);
+const AutoresSection = React.lazy(() =>
+  import('./components/AutoresSection').then((m) => ({ default: m.AutoresSection }))
+);
+const AutorModal = React.lazy(() =>
+  import('./components/AutorModal').then((m) => ({ default: m.AutorModal }))
+);
+const DescubriteSection = React.lazy(() =>
+  import('./components/DescubriteSection').then((m) => ({ default: m.DescubriteSection }))
+);
+const TesisSection = React.lazy(() =>
+  import('./components/TesisSection').then((m) => ({ default: m.TesisSection }))
+);
+const FaqSection = React.lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const MateriaCatedrasPanel = React.lazy(() =>
+  import('./components/MateriaCatedrasPanel').then((m) => ({ default: m.MateriaCatedrasPanel }))
+);
+const TipsDeEstudio = React.lazy(() =>
+  import('./components/TipsDeEstudio').then((m) => ({ default: m.TipsDeEstudio }))
+);
 
 const STORAGE_KEY = 'psi_uba_aprobadas_v1';
 
@@ -41,33 +67,6 @@ const CYCLES = [
   'Electivas Profesional',
   'Prácticas'
 ] as const;
-
-const MARQUEE_AUTOR_IDS = [
-  'freud',
-  'lacan',
-  'piaget',
-  'vygotsky',
-  'winnicott',
-  'klein',
-  'bateson',
-  'watzlawick',
-  'beck',
-  'hayes',
-  'linehan',
-  'rogers',
-  'jaspers',
-  'merleau-ponty',
-  'heidegger',
-  'foucault',
-  'byung-chul-han',
-  'moscovici',
-  'pichon-riviere',
-  'bleger',
-  'ana-maria-fernandez',
-  'masotta',
-  'stolkiner',
-  'kandel'
-];
 
 function normalizeText(value?: string): string {
   if (!value) return '';
@@ -93,55 +92,201 @@ export default function App() {
   const [selectedArea, setSelectedArea] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyApprovedFilter, setOnlyApprovedFilter] = useState<'all' | 'approved' | 'pending'>('all');
+  const [loadedMaterias, setLoadedMaterias] = useState<Materia[]>(() =>
+    getAllCurrentlyLoadedMaterias()
+  );
+  const [allMateriasLoaded, setAllMateriasLoaded] = useState<boolean>(() => areAllMateriasLoaded());
+  const [isLoadingMaterias, setIsLoadingMaterias] = useState<boolean>(false);
+  const [activatedSections, setActivatedSections] = useState<Record<string, boolean>>({});
   const [selectedMateria, setSelectedMateria] = useState<Materia | null>(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       const materiaId = params.get('materia');
       if (!materiaId) return null;
-      return PLAN_ESTUDIOS.find((m) => m.id === materiaId) ?? null;
+      return CBC_MATERIAS.find((m) => m.id === materiaId) ?? null;
     } catch {
       return null;
     }
   });
-  const [selectedAutor, setSelectedAutor] = useState<AutorProfile | null>(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const autorId = params.get('autor');
-      if (!autorId) return null;
-      return findAutorById(autorId) ?? null;
-    } catch {
-      return null;
-    }
-  });
+  const [selectedAutor, setSelectedAutor] = useState<AutorProfile | null>(null);
+  const [selectedMateriaAutores, setSelectedMateriaAutores] = useState<AutorProfile[]>([]);
   const [approvedIds, setApprovedIds] = useState<string[]>(loadApprovedIds);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const deepLinkResolvedRef = useRef<boolean>(false);
 
   const approvedSet = useMemo(() => new Set(approvedIds), [approvedIds]);
 
-  const selectedMateriaAutores = useMemo(
-    () => (selectedMateria ? getAutoresForMateria(selectedMateria) : []),
-    [selectedMateria]
+  const activateSection = useCallback((sectionId: string) => {
+    setActivatedSections((prev) => (prev[sectionId] ? prev : { ...prev, [sectionId]: true }));
+  }, []);
+
+  const ensureAllMateriasLoaded = useCallback(async (): Promise<Materia[]> => {
+    if (areAllMateriasLoaded()) {
+      const current = getAllCurrentlyLoadedMaterias();
+      setLoadedMaterias(current);
+      setAllMateriasLoaded(true);
+      return current;
+    }
+    setIsLoadingMaterias(true);
+    try {
+      const all = await loadAllMaterias();
+      setLoadedMaterias(all);
+      setAllMateriasLoaded(true);
+      return all;
+    } finally {
+      setIsLoadingMaterias(false);
+    }
+  }, []);
+
+  const ensureCycleLoaded = useCallback(
+    async (cycle: string): Promise<Materia[]> => {
+      if (cycle === 'Todos') {
+        return ensureAllMateriasLoaded();
+      }
+      const cached = getLoadedCycleMaterias(cycle);
+      if (cached) {
+        return cached;
+      }
+      setIsLoadingMaterias(true);
+      try {
+        const items = await loadCycleMaterias(cycle);
+        setLoadedMaterias(getAllCurrentlyLoadedMaterias());
+        setAllMateriasLoaded(areAllMateriasLoaded());
+        return items;
+      } finally {
+        setIsLoadingMaterias(false);
+      }
+    },
+    [ensureAllMateriasLoaded]
   );
 
-  const materiaByNormalizedName = useMemo(() => {
-    const map = new Map<string, Materia>();
-    for (const m of PLAN_ESTUDIOS) {
-      const key = normalizeText(m.nombre);
+  // Resolve initial ?materia=... and ?autor=... deep links asynchronously
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const materiaId = params.get('materia');
+        const autorId = params.get('autor');
+
+        if (materiaId && !CBC_MATERIAS.some((m) => m.id === materiaId)) {
+          const targetCycle = findMateriaCycleById(materiaId);
+          if (targetCycle) {
+            const items = await ensureCycleLoaded(targetCycle);
+            const found = items.find((m) => m.id === materiaId) ?? null;
+            if (!cancelled && found) {
+              setSelectedMateria(found);
+            }
+          }
+        }
+
+        if (autorId) {
+          const [autoresMod] = await Promise.all([
+            import('./data/autores'),
+            ensureAllMateriasLoaded()
+          ]);
+          const foundAutor = autoresMod.findAutorById(autorId) ?? null;
+          if (!cancelled && foundAutor) {
+            setSelectedAutor(foundAutor);
+          }
+        }
+      } catch {
+        // Ignore malformed URL params
+      } finally {
+        if (!cancelled) {
+          deepLinkResolvedRef.current = true;
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ensureCycleLoaded, ensureAllMateriasLoaded]);
+
+  // Load selected cycle chunk on demand
+  useEffect(() => {
+    if (selectedCycle === 'Todos') {
+      void ensureAllMateriasLoaded();
+    } else if (!getLoadedCycleMaterias(selectedCycle)) {
+      void ensureCycleLoaded(selectedCycle);
+    }
+  }, [selectedCycle, ensureCycleLoaded, ensureAllMateriasLoaded]);
+
+  // Load full catalog when searching or filtering across approved/pending
+  useEffect(() => {
+    if (searchQuery.trim() || onlyApprovedFilter !== 'all') {
+      void ensureAllMateriasLoaded();
+    }
+  }, [searchQuery, onlyApprovedFilter, ensureAllMateriasLoaded]);
+
+  // Ensure full catalog is loaded when Author modal is open
+  useEffect(() => {
+    if (selectedAutor && !allMateriasLoaded) {
+      void ensureAllMateriasLoaded();
+    }
+  }, [selectedAutor, allMateriasLoaded, ensureAllMateriasLoaded]);
+
+  // Compute linked authors lazily when a materia modal opens
+  useEffect(() => {
+    if (!selectedMateria) {
+      setSelectedMateriaAutores([]);
+      return;
+    }
+    let cancelled = false;
+    import('./data/autores')
+      .then((mod) => {
+        if (!cancelled) {
+          setSelectedMateriaAutores(mod.getAutoresForMateria(selectedMateria));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSelectedMateriaAutores([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedMateria]);
+
+  const openAutorById = useCallback(
+    async (autorId: string) => {
+      setSelectedMateria(null);
+      const [autoresMod] = await Promise.all([
+        import('./data/autores'),
+        ensureAllMateriasLoaded()
+      ]);
+      const found = autoresMod.findAutorById(autorId);
+      if (found) {
+        setSelectedAutor(found);
+      }
+    },
+    [ensureAllMateriasLoaded]
+  );
+
+  const indexByNormalizedName = useMemo(() => {
+    const map = new Map<string, MateriaIndexEntry>();
+    for (const entry of MATERIA_CATALOG_INDEX) {
+      const key = normalizeText(entry.nombre);
       if (!map.has(key)) {
-        map.set(key, m);
+        map.set(key, entry);
       }
     }
     return map;
   }, []);
 
-  const findCorrelativaMateria = useCallback(
-    (corrName: string): Materia | undefined => {
-      const normalized = normalizeText(corrName);
-      const exact = materiaByNormalizedName.get(normalized);
-      if (exact) return exact;
-      return PLAN_ESTUDIOS.find((m) => normalizeText(m.nombre) === normalized);
+  const loadedMateriaById = useMemo(() => {
+    const map = new Map<string, Materia>();
+    for (const m of loadedMaterias) {
+      map.set(m.id, m);
+    }
+    return map;
+  }, [loadedMaterias]);
+
+  const findCorrelativaMeta = useCallback(
+    (corrName: string): MateriaIndexEntry | undefined => {
+      return indexByNormalizedName.get(normalizeText(corrName));
     },
-    [materiaByNormalizedName]
+    [indexByNormalizedName]
   );
 
   // Persist approved courses in localStorage
@@ -155,6 +300,7 @@ export default function App() {
 
   // Keep URL query parameter in sync with selected materia or autor for easy sharing
   useEffect(() => {
+    if (!deepLinkResolvedRef.current) return;
     try {
       const url = new URL(window.location.href);
       if (selectedMateria) {
@@ -241,7 +387,7 @@ export default function App() {
       catalogByCycle[cycle] = 0;
     }
 
-    for (const m of PLAN_ESTUDIOS) {
+    for (const m of MATERIA_CATALOG_INDEX) {
       catalogByCycle[m.ciclo] = (catalogByCycle[m.ciclo] ?? 0) + 1;
       if (approvedSet.has(m.id)) {
         rawApprovedByCycle[m.ciclo] = (rawApprovedByCycle[m.ciclo] ?? 0) + 1;
@@ -303,7 +449,7 @@ export default function App() {
   }, [approvedSet]);
 
   const matchesApprovalFilter = useCallback(
-    (materia: Materia, filter: 'all' | 'approved' | 'pending') => {
+    (materia: { id: string; ciclo: string }, filter: 'all' | 'approved' | 'pending') => {
       if (filter === 'approved') return approvedSet.has(materia.id);
       if (filter === 'pending') {
         const meta = cyclePlanMeta.byCycle[materia.ciclo];
@@ -365,7 +511,7 @@ export default function App() {
   const filteredMaterias = useMemo(() => {
     const query = normalizeText(searchQuery.trim());
 
-    return PLAN_ESTUDIOS.filter((m) => {
+    return loadedMaterias.filter((m) => {
       if (!matchesApprovalFilter(m, onlyApprovedFilter)) return false;
 
       if (query) {
@@ -398,15 +544,16 @@ export default function App() {
       const matchesArea = selectedArea === 'all' || m.area === selectedArea;
       return matchesCycle && matchesArea;
     });
-  }, [selectedCycle, selectedArea, searchQuery, onlyApprovedFilter, matchesApprovalFilter]);
+  }, [loadedMaterias, selectedCycle, selectedArea, searchQuery, onlyApprovedFilter, matchesApprovalFilter]);
 
   const areas = useMemo(() => {
     if (selectedCycle === 'Todos') return ['all'];
-    const allAreas = PLAN_ESTUDIOS.filter((m) => m.ciclo === selectedCycle)
+    const allAreas = loadedMaterias
+      .filter((m) => m.ciclo === selectedCycle)
       .map((m) => m.area)
       .filter((area): area is string => Boolean(area));
     return ['all', ...Array.from(new Set(allAreas))];
-  }, [selectedCycle]);
+  }, [loadedMaterias, selectedCycle]);
 
   const { cycleCounts, totalForApprovedFilter } = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -439,12 +586,31 @@ export default function App() {
     return { cycleCounts: counts, totalForApprovedFilter: total };
   }, [onlyApprovedFilter, cyclePlanMeta]);
 
-  const openCorrelativa = (corrName: string) => {
-    const target = findCorrelativaMateria(corrName);
-    if (target) {
-      setSelectedMateria(target);
-    }
-  };
+  const openCorrelativa = useCallback(
+    async (corrName: string) => {
+      const meta = findCorrelativaMeta(corrName);
+      if (!meta) return;
+      const alreadyLoaded = loadedMateriaById.get(meta.id);
+      if (alreadyLoaded) {
+        setSelectedMateria(alreadyLoaded);
+        return;
+      }
+      const items = await ensureCycleLoaded(meta.ciclo);
+      const found = items.find((m) => m.id === meta.id);
+      if (found) {
+        setSelectedMateria(found);
+      }
+    },
+    [findCorrelativaMeta, loadedMateriaById, ensureCycleLoaded]
+  );
+
+  const isWaitingForCurrentView =
+    isLoadingMaterias &&
+    (Boolean(searchQuery.trim())
+      ? !allMateriasLoaded
+      : selectedCycle === 'Todos'
+        ? !allMateriasLoaded
+        : !getLoadedCycleMaterias(selectedCycle));
 
   return (
     <div className="min-h-screen bg-paper text-ink font-sans selection:bg-bordo/20">
@@ -464,19 +630,44 @@ export default function App() {
             <a href="#plan" className="hover:text-bordo transition-colors whitespace-nowrap">
               Plan de Estudios
             </a>
-            <a href="#diagrama" className="hover:text-bordo transition-colors whitespace-nowrap">
+            <a
+              href="#diagrama"
+              onMouseEnter={() => activateSection('diagrama')}
+              onClick={() => activateSection('diagrama')}
+              className="hover:text-bordo transition-colors whitespace-nowrap"
+            >
               Diagrama
             </a>
-            <a href="#autores" className="hover:text-bordo transition-colors whitespace-nowrap">
+            <a
+              href="#autores"
+              onMouseEnter={() => activateSection('autores')}
+              onClick={() => activateSection('autores')}
+              className="hover:text-bordo transition-colors whitespace-nowrap"
+            >
               Autores
             </a>
-            <a href="#descubrite" className="hover:text-bordo transition-colors whitespace-nowrap">
+            <a
+              href="#descubrite"
+              onMouseEnter={() => activateSection('descubrite')}
+              onClick={() => activateSection('descubrite')}
+              className="hover:text-bordo transition-colors whitespace-nowrap"
+            >
               Descubrite
             </a>
-            <a href="#tesis" className="hover:text-bordo transition-colors whitespace-nowrap">
+            <a
+              href="#tesis"
+              onMouseEnter={() => activateSection('tesis')}
+              onClick={() => activateSection('tesis')}
+              className="hover:text-bordo transition-colors whitespace-nowrap"
+            >
               Tesis
             </a>
-            <a href="#faq" className="hover:text-bordo transition-colors whitespace-nowrap">
+            <a
+              href="#faq"
+              onMouseEnter={() => activateSection('faq')}
+              onClick={() => activateSection('faq')}
+              className="hover:text-bordo transition-colors whitespace-nowrap"
+            >
               FAQ
             </a>
             <a href="#enlaces" className="hidden lg:inline hover:text-bordo transition-colors whitespace-nowrap">
@@ -531,24 +722,17 @@ export default function App() {
         {/* Interactive Marquee of Core Authors */}
         <div className="mt-16 sm:mt-24 border-y border-ink/5 py-5 sm:py-7 overflow-hidden relative">
           <div className="flex animate-marquee whitespace-nowrap w-max">
-            {[...MARQUEE_AUTOR_IDS, ...MARQUEE_AUTOR_IDS].map((autorId, idx) => {
-              const autor = AUTORES.find((a) => a.id === autorId);
-              if (!autor) return null;
-              return (
-                <button
-                  key={`${autor.id}-${idx}`}
-                  type="button"
-                  onClick={() => {
-                    setSelectedMateria(null);
-                    setSelectedAutor(autor);
-                  }}
-                  title={`Ver ficha de ${autor.nombre}`}
-                  className="text-5xl sm:text-7xl lg:text-8xl font-serif font-bold italic text-ink/[0.08] hover:text-bordo transition-colors mx-8 sm:mx-12 uppercase tracking-tighter cursor-pointer focus:outline-none focus-visible:text-bordo"
-                >
-                  {autor.apellidoCorto}
-                </button>
-              );
-            })}
+            {[...MARQUEE_AUTORES, ...MARQUEE_AUTORES].map((autor, idx) => (
+              <button
+                key={`${autor.id}-${idx}`}
+                type="button"
+                onClick={() => void openAutorById(autor.id)}
+                title={`Ver ficha de ${autor.nombre}`}
+                className="text-5xl sm:text-7xl lg:text-8xl font-serif font-bold italic text-ink/[0.08] hover:text-bordo transition-colors mx-8 sm:mx-12 uppercase tracking-tighter cursor-pointer focus:outline-none focus-visible:text-bordo"
+              >
+                {autor.apellidoCorto}
+              </button>
+            ))}
           </div>
         </div>
       </header>
@@ -575,6 +759,7 @@ export default function App() {
                 aria-label="Buscar materia, titular, código o autor"
                 placeholder="Buscar materia, titular, código o autor..."
                 value={searchQuery}
+                onFocus={() => void ensureAllMateriasLoaded()}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-11 py-3.5 bg-white border border-ink/10 rounded-2xl text-sm font-medium focus:outline-none focus:border-bordo focus:ring-2 focus:ring-bordo/15 transition-all shadow-sm"
               />
@@ -593,18 +778,21 @@ export default function App() {
 
           {/* Student Progress Circular Chart & Cycle Breakdown */}
           <ProgressChart
-            materias={PLAN_ESTUDIOS}
+            materias={loadedMaterias}
+            catalogIndex={MATERIA_CATALOG_INDEX}
             cycles={CYCLES}
             approvedSet={approvedSet}
             selectedCycle={selectedCycle}
             onlyApprovedFilter={onlyApprovedFilter}
+            onHoverCycle={prefetchCycleMaterias}
+            onLoadAllMaterias={ensureAllMateriasLoaded}
             onSelectCycle={(cycle) => {
               setSelectedCycle(cycle);
               setSelectedArea('all');
               setSearchQuery('');
               if (
                 onlyApprovedFilter !== 'all' &&
-                !PLAN_ESTUDIOS.some(
+                !MATERIA_CATALOG_INDEX.some(
                   (m) => m.ciclo === cycle && matchesApprovalFilter(m, onlyApprovedFilter)
                 )
               ) {
@@ -626,9 +814,15 @@ export default function App() {
             {searchQuery.trim() ? (
               <div className="w-full px-5 py-3.5 bg-bordo/5 border border-bordo/15 rounded-2xl flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-bordo tabular-nums">
-                  {filteredMaterias.length}{' '}
-                  {filteredMaterias.length === 1 ? 'resultado' : 'resultados'} en todo el plan de
-                  estudios para &ldquo;{searchQuery.trim()}&rdquo;
+                  {isWaitingForCurrentView ? (
+                    <>Buscando en todo el plan de estudios…</>
+                  ) : (
+                    <>
+                      {filteredMaterias.length}{' '}
+                      {filteredMaterias.length === 1 ? 'resultado' : 'resultados'} en todo el plan de
+                      estudios para &ldquo;{searchQuery.trim()}&rdquo;
+                    </>
+                  )}
                 </span>
                 <button
                   type="button"
@@ -643,6 +837,8 @@ export default function App() {
                 {onlyApprovedFilter !== 'all' && (
                   <button
                     type="button"
+                    onMouseEnter={() => prefetchCycleMaterias('Todos')}
+                    onFocus={() => prefetchCycleMaterias('Todos')}
                     onClick={() => {
                       setSelectedCycle('Todos');
                       setSelectedArea('all');
@@ -671,6 +867,8 @@ export default function App() {
                     <button
                       key={cycle}
                       type="button"
+                      onMouseEnter={() => prefetchCycleMaterias(cycle)}
+                      onFocus={() => prefetchCycleMaterias(cycle)}
                       onClick={() => {
                         setSelectedCycle(cycle);
                         setSelectedArea('all');
@@ -818,85 +1016,109 @@ export default function App() {
         </div>
 
         {/* Grid of Materias */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredMaterias.map((materia) => {
-            const isApproved = approvedSet.has(materia.id);
-            return (
-              <article
-                key={materia.id}
-                onClick={() => setSelectedMateria(materia)}
-                className={cn(
-                  'group cursor-pointer bg-white border p-6 sm:p-8 rounded-3xl hover:border-bordo transition-all hover:shadow-xl hover:shadow-bordo/5 relative flex flex-col h-full',
-                  isApproved ? 'border-emerald-600/30 bg-emerald-50/20' : 'border-ink/8'
-                )}
+        {isWaitingForCurrentView && filteredMaterias.length === 0 ? (
+          <div
+            aria-busy="true"
+            aria-label="Cargando materias del ciclo"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          >
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="bg-white border border-ink/8 p-6 sm:p-8 rounded-3xl animate-pulse flex flex-col min-h-[250px]"
               >
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <span
-                    className={cn(
-                      'text-[11px] font-bold tracking-wide leading-snug',
-                      materia.ciclo === 'CBC' ? 'text-violeta' : 'text-bordo'
-                    )}
-                  >
-                    {materia.ciclo}
-                    {materia.area ? ` · ${materia.area}` : ''}
-                    {materia.año > 0 ? ` · ${materia.año}° Año` : ''} ·{' '}
-                    {materia.cuatrimestre === 'Anual' ? 'Anual' : `${materia.cuatrimestre}° Cuat.`}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleApproved(materia.id);
-                    }}
-                    aria-label={
-                      isApproved
-                        ? `Quitar ${materia.nombre} de aprobadas`
-                        : `Marcar ${materia.nombre} como aprobada`
-                    }
-                    aria-pressed={isApproved}
-                    className={cn(
-                      'shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer',
-                      isApproved
-                        ? 'bg-emerald-700 border-emerald-700 text-white'
-                        : 'bg-paper border-ink/15 text-muted/60 hover:border-bordo hover:text-bordo'
-                    )}
-                    title={isApproved ? 'Materia aprobada' : 'Marcar como aprobada'}
-                  >
-                    <Check size={15} />
-                  </button>
+                <div className="h-3.5 w-36 bg-bordo/15 rounded-full mb-4" />
+                <div className="h-7 w-4/5 bg-ink/10 rounded-xl mb-3" />
+                <div className="h-4 w-full bg-ink/8 rounded-lg mb-2" />
+                <div className="h-4 w-2/3 bg-ink/8 rounded-lg mb-6" />
+                <div className="mt-auto pt-5 border-t border-ink/6 flex items-center justify-between">
+                  <div className="h-4 w-24 bg-ink/10 rounded-full" />
+                  <div className="h-4 w-4 bg-bordo/20 rounded-full" />
                 </div>
-
-                <h3 className="text-2xl font-serif font-bold leading-snug mb-3 group-hover:text-bordo transition-colors">
-                  {materia.nombre}
-                </h3>
-
-                <p className="text-sm text-muted mb-6 leading-relaxed line-clamp-3">
-                  {materia.descripcion}
-                </p>
-
-                <div className="mt-auto pt-5 border-t border-ink/6 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 text-xs font-semibold text-ink tabular-nums">
-                    <Users size={15} className="text-bordo shrink-0" />
-                    <span>
-                      {materia.catedras.length}{' '}
-                      {materia.catedras.length === 1 ? 'Cátedra' : 'Cátedras'}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {filteredMaterias.map((materia) => {
+              const isApproved = approvedSet.has(materia.id);
+              return (
+                <article
+                  key={materia.id}
+                  onClick={() => setSelectedMateria(materia)}
+                  className={cn(
+                    'group cursor-pointer bg-white border p-6 sm:p-8 rounded-3xl hover:border-bordo transition-all hover:shadow-xl hover:shadow-bordo/5 relative flex flex-col h-full',
+                    isApproved ? 'border-emerald-600/30 bg-emerald-50/20' : 'border-ink/8'
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <span
+                      className={cn(
+                        'text-[11px] font-bold tracking-wide leading-snug',
+                        materia.ciclo === 'CBC' ? 'text-violeta' : 'text-bordo'
+                      )}
+                    >
+                      {materia.ciclo}
+                      {materia.area ? ` · ${materia.area}` : ''}
+                      {materia.año > 0 ? ` · ${materia.año}° Año` : ''} ·{' '}
+                      {materia.cuatrimestre === 'Anual' ? 'Anual' : `${materia.cuatrimestre}° Cuat.`}
                     </span>
-                    {isApproved && (
-                      <span className="text-emerald-700 font-bold">· Aprobada</span>
-                    )}
-                  </div>
-                  <ChevronRight
-                    size={18}
-                    className="text-bordo opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0"
-                  />
-                </div>
-              </article>
-            );
-          })}
-        </div>
 
-        {filteredMaterias.length === 0 && (() => {
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleApproved(materia.id);
+                      }}
+                      aria-label={
+                        isApproved
+                          ? `Quitar ${materia.nombre} de aprobadas`
+                          : `Marcar ${materia.nombre} como aprobada`
+                      }
+                      aria-pressed={isApproved}
+                      className={cn(
+                        'shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer',
+                        isApproved
+                          ? 'bg-emerald-700 border-emerald-700 text-white'
+                          : 'bg-paper border-ink/15 text-muted/60 hover:border-bordo hover:text-bordo'
+                      )}
+                      title={isApproved ? 'Materia aprobada' : 'Marcar como aprobada'}
+                    >
+                      <Check size={15} />
+                    </button>
+                  </div>
+
+                  <h3 className="text-2xl font-serif font-bold leading-snug mb-3 group-hover:text-bordo transition-colors">
+                    {materia.nombre}
+                  </h3>
+
+                  <p className="text-sm text-muted mb-6 leading-relaxed line-clamp-3">
+                    {materia.descripcion}
+                  </p>
+
+                  <div className="mt-auto pt-5 border-t border-ink/6 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 text-xs font-semibold text-ink tabular-nums">
+                      <Users size={15} className="text-bordo shrink-0" />
+                      <span>
+                        {materia.catedras.length}{' '}
+                        {materia.catedras.length === 1 ? 'Cátedra' : 'Cátedras'}
+                      </span>
+                      {isApproved && (
+                        <span className="text-emerald-700 font-bold">· Aprobada</span>
+                      )}
+                    </div>
+                    <ChevronRight
+                      size={18}
+                      className="text-bordo opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0"
+                    />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {!isWaitingForCurrentView && filteredMaterias.length === 0 && (() => {
           const activeMeta =
             selectedCycle !== 'Todos' ? cyclePlanMeta.byCycle[selectedCycle] : undefined;
           const isCompletedCycleInPending =
@@ -941,51 +1163,95 @@ export default function App() {
       </main>
 
       {/* Official Interactive Flowchart Diagram */}
-      <CurriculumFlowchart
-        materias={PLAN_ESTUDIOS}
-        approvedSet={approvedSet}
-        onToggleApproved={toggleApproved}
-        onToggleManyApproved={toggleManyApproved}
-        onOpenMateria={(materia) => setSelectedMateria(materia)}
-        onJumpToCycle={(cycle) => {
-          setSelectedCycle(cycle);
-          setSelectedArea('all');
-          setSearchQuery('');
-          document.getElementById('plan')?.scrollIntoView({ behavior: 'smooth' });
-        }}
-        onOpenTesis={() => {
-          document.getElementById('tesis')?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
+      <LazySection
+        id="diagrama"
+        label="Diagrama y mapa de correlatividades"
+        minHeightClass="min-h-[680px]"
+        forceActive={Boolean(activatedSections.diagrama)}
+        ready={allMateriasLoaded}
+        onActivate={() => void ensureAllMateriasLoaded()}
+      >
+        <CurriculumFlowchart
+          materias={loadedMaterias}
+          approvedSet={approvedSet}
+          onToggleApproved={toggleApproved}
+          onToggleManyApproved={toggleManyApproved}
+          onOpenMateria={(materia) => setSelectedMateria(materia)}
+          onJumpToCycle={(cycle) => {
+            setSelectedCycle(cycle);
+            setSelectedArea('all');
+            setSearchQuery('');
+            document.getElementById('plan')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          onOpenTesis={() => {
+            activateSection('tesis');
+            window.requestAnimationFrame(() => {
+              document.getElementById('tesis')?.scrollIntoView({ behavior: 'smooth' });
+            });
+          }}
+        />
+      </LazySection>
 
       {/* Core Authors Library */}
-      <AutoresSection
-        materias={PLAN_ESTUDIOS}
-        onSelectAutor={(autor) => {
-          setSelectedMateria(null);
-          setSelectedAutor(autor);
-        }}
-      />
+      <LazySection
+        id="autores"
+        label="Biblioteca de autores"
+        minHeightClass="min-h-[540px]"
+        forceActive={Boolean(activatedSections.autores)}
+        ready={allMateriasLoaded}
+        onActivate={() => void ensureAllMateriasLoaded()}
+      >
+        <AutoresSection
+          materias={loadedMaterias}
+          onSelectAutor={(autor) => {
+            setSelectedMateria(null);
+            setSelectedAutor(autor);
+          }}
+        />
+      </LazySection>
 
       {/* Descubrite: Academic Exploration Compass */}
-      <DescubriteSection
-        materias={PLAN_ESTUDIOS}
-        approvedSet={approvedSet}
-        onSelectMateria={(materia) => {
-          setSelectedAutor(null);
-          setSelectedMateria(materia);
-        }}
-        onSelectAutor={(autor) => {
-          setSelectedMateria(null);
-          setSelectedAutor(autor);
-        }}
-      />
+      <LazySection
+        id="descubrite"
+        label="Brújula vocacional Descubrite"
+        minHeightClass="min-h-[540px]"
+        forceActive={Boolean(activatedSections.descubrite)}
+        ready={allMateriasLoaded}
+        onActivate={() => void ensureAllMateriasLoaded()}
+      >
+        <DescubriteSection
+          materias={loadedMaterias}
+          approvedSet={approvedSet}
+          onSelectMateria={(materia) => {
+            setSelectedAutor(null);
+            setSelectedMateria(materia);
+          }}
+          onSelectAutor={(autor) => {
+            setSelectedMateria(null);
+            setSelectedAutor(autor);
+          }}
+        />
+      </LazySection>
 
       {/* Tesis de Licenciatura Guide & Resources */}
-      <TesisSection />
+      <LazySection
+        id="tesis"
+        label="Guía de Tesis de Licenciatura"
+        minHeightClass="min-h-[460px]"
+        forceActive={Boolean(activatedSections.tesis)}
+      >
+        <TesisSection />
+      </LazySection>
 
       {/* Frequently Asked Questions */}
-      <FaqSection />
+      <LazySection
+        id="faq"
+        label="Preguntas frecuentes"
+        minHeightClass="min-h-[420px]"
+        forceActive={Boolean(activatedSections.faq)}
+      >
+        <FaqSection />
+      </LazySection>
 
       {/* Modal for Materia Details */}
       <AnimatePresence>
@@ -1112,7 +1378,7 @@ export default function App() {
                         </h3>
                         <div className="flex flex-wrap gap-2">
                           {selectedMateria.correlativas.map((corr, idx) => {
-                            const linkedMateria = findCorrelativaMateria(corr);
+                            const linkedMateria = findCorrelativaMeta(corr);
                             const isCorrApproved = linkedMateria
                               ? approvedSet.has(linkedMateria.id)
                               : false;
@@ -1122,7 +1388,7 @@ export default function App() {
                                 <button
                                   key={idx}
                                   type="button"
-                                  onClick={() => openCorrelativa(corr)}
+                                  onClick={() => void openCorrelativa(corr)}
                                   className={cn(
                                     'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors text-left',
                                     isCorrApproved
@@ -1172,18 +1438,30 @@ export default function App() {
                       </div>
                     </div>
 
-                    <TipsDeEstudio materia={selectedMateria} />
+                    <React.Suspense
+                      fallback={
+                        <div className="h-28 rounded-2xl bg-paper border border-ink/6 animate-pulse" />
+                      }
+                    >
+                      <TipsDeEstudio materia={selectedMateria} />
+                    </React.Suspense>
                   </div>
 
                   {/* Right Column: Cátedras (segmented tabs + collapsible syllabus) */}
-                  <MateriaCatedrasPanel
-                    materia={selectedMateria}
-                    autores={selectedMateriaAutores}
-                    onSelectAutor={(autor) => {
-                      setSelectedMateria(null);
-                      setSelectedAutor(autor);
-                    }}
-                  />
+                  <React.Suspense
+                    fallback={
+                      <div className="lg:col-span-5 h-64 rounded-2xl bg-paper border border-ink/6 animate-pulse" />
+                    }
+                  >
+                    <MateriaCatedrasPanel
+                      materia={selectedMateria}
+                      autores={selectedMateriaAutores}
+                      onSelectAutor={(autor) => {
+                        setSelectedMateria(null);
+                        setSelectedAutor(autor);
+                      }}
+                    />
+                  </React.Suspense>
                 </div>
               </div>
 
@@ -1206,16 +1484,20 @@ export default function App() {
       </AnimatePresence>
 
       {/* Modal for Autor Profile */}
-      <AutorModal
-        autor={selectedAutor}
-        materias={PLAN_ESTUDIOS}
-        onClose={() => setSelectedAutor(null)}
-        onSelectAutor={(nextAutor) => setSelectedAutor(nextAutor)}
-        onSelectMateria={(materia) => {
-          setSelectedAutor(null);
-          setSelectedMateria(materia);
-        }}
-      />
+      {selectedAutor && (
+        <React.Suspense fallback={null}>
+          <AutorModal
+            autor={selectedAutor}
+            materias={loadedMaterias}
+            onClose={() => setSelectedAutor(null)}
+            onSelectAutor={(nextAutor) => setSelectedAutor(nextAutor)}
+            onSelectMateria={(materia) => {
+              setSelectedAutor(null);
+              setSelectedMateria(materia);
+            }}
+          />
+        </React.Suspense>
+      )}
 
       {/* Footer */}
       <footer id="enlaces" className="bg-white py-16 sm:py-24 px-4 sm:px-6 border-t border-ink/8">

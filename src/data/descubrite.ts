@@ -379,7 +379,7 @@ export const DESCUBRITE_ITEMS: readonly DescubriteItem[] = [
 ] as const;
 
 /**
- * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (58).
+ * Mapeo de pesos por materia para Electivas General (18), Electivas Profesional (33) y Prácticas (59).
  * Todos los IDs corresponden exactamente a los de PLAN_ESTUDIOS en src/constants.ts.
  */
 export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
@@ -438,7 +438,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'psico-deporte': { 'trabajo-organizaciones': 2.6, 'tcc-evidencia': 1.6 },
   'rol-psicologo-equipo-salud': { 'salud-comunitaria': 2.8, 'tcc-evidencia': 0.8, psicoanalisis: 0.6 },
 
-  // -------- Prácticas (58) --------
+  // -------- Prácticas (59) --------
   'clinica-urgencia': { psicoanalisis: 2.8, 'salud-comunitaria': 1.2 },
   'orientacion-psicosomatica-durand': { psicoanalisis: 2.2, 'salud-comunitaria': 1.2, 'neuro-psicometria': 0.8 },
   'clinica-emergencia': { 'salud-comunitaria': 1.8, 'tcc-evidencia': 1.6, psicoanalisis: 1.2 },
@@ -469,6 +469,7 @@ export const MATERIA_PERFIL_WEIGHTS: Record<string, AxisWeights> = {
   'clinica-analitica-psicosis': { psicoanalisis: 3, 'filosofia-fenomenologia': 0.6 },
   'orientacion-vocacional-practica': { 'educacion-desarrollo': 2.8, 'trabajo-organizaciones': 1.8 },
   'discapacidad-niñez-adolescencia-integracion': { 'educacion-desarrollo': 3, 'salud-comunitaria': 1 },
+  'mediacion-tecnologica-conocimiento-situado': { 'educacion-desarrollo': 2.6, 'trabajo-organizaciones': 1.2, 'salud-comunitaria': 0.8 },
   'orientacion-vocacional-trabajo': { 'trabajo-organizaciones': 2.6, 'educacion-desarrollo': 2 },
   'proceso-reinsercion-laboral': { 'trabajo-organizaciones': 2.8, 'salud-comunitaria': 1.4 },
   'instituciones-forenses': { 'juridica-etica': 3 },

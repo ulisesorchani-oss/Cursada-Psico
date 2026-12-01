@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useCallback } from 'react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import { CheckCircle2, RotateCcw, Download, Check } from 'lucide-react';
-import { Materia } from '../constants';
+import type { Materia } from '../data/materias/types';
 import { cn } from '../lib/utils';
 
 function escapeCsvCell(value: string): string {
@@ -67,11 +67,14 @@ interface ChartSlice {
 
 interface ProgressChartProps {
   materias: Materia[];
+  catalogIndex?: ReadonlyArray<{ id: string; ciclo: string }>;
   cycles: readonly string[];
   approvedSet: Set<string>;
   selectedCycle: string;
   onlyApprovedFilter: 'all' | 'approved' | 'pending';
   onSelectCycle: (cycle: string) => void;
+  onHoverCycle?: (cycle: string) => void;
+  onLoadAllMaterias?: () => Promise<Materia[]>;
   onChangeApprovedFilter: (filter: 'all' | 'approved' | 'pending') => void;
   onResetProgress: () => void;
 }
@@ -109,15 +112,20 @@ function ProgressTooltip({ active, payload }: CustomTooltipProps) {
 
 export function ProgressChart({
   materias,
+  catalogIndex,
   cycles,
   approvedSet,
   selectedCycle,
   onlyApprovedFilter,
   onSelectCycle,
+  onHoverCycle,
+  onLoadAllMaterias,
   onChangeApprovedFilter,
   onResetProgress
 }: ProgressChartProps) {
   const [exportedCsv, setExportedCsv] = useState(false);
+
+  const indexEntries = catalogIndex ?? materias;
 
   const {
     cycleStats,
@@ -131,10 +139,10 @@ export function ProgressChart({
   } = useMemo(() => {
     const rawByCycle: Record<string, { approved: number; catalog: number }> = {};
     for (const cycle of cycles) {
-      const cycleMaterias = materias.filter((m) => m.ciclo === cycle);
+      const cycleItems = indexEntries.filter((m) => m.ciclo === cycle);
       rawByCycle[cycle] = {
-        approved: cycleMaterias.filter((m) => approvedSet.has(m.id)).length,
-        catalog: cycleMaterias.length
+        approved: cycleItems.filter((m) => approvedSet.has(m.id)).length,
+        catalog: cycleItems.length
       };
     }
 
@@ -217,9 +225,10 @@ export function ProgressChart({
       electivasCounted: electivas,
       chartData: slices
     };
-  }, [materias, cycles, approvedSet]);
+  }, [indexEntries, cycles, approvedSet]);
 
-  const handleExportCsv = useCallback(() => {
+  const handleExportCsv = useCallback(async () => {
+    const allMaterias = onLoadAllMaterias ? await onLoadAllMaterias() : materias;
     const statByCycle = new Map<string, CycleStat>(cycleStats.map((s) => [s.cycle, s]));
     const rows: string[][] = [
       [
@@ -239,7 +248,7 @@ export function ProgressChart({
       const cyclePendingReq = stat ? Math.max(0, stat.required - stat.counted) : 0;
       const isElectiveOrPractice = stat ? stat.catalogTotal > stat.required : false;
 
-      const cycleMaterias = materias
+      const cycleMaterias = allMaterias
         .filter((m) => m.ciclo === cycle)
         .sort((a, b) => {
           const aApproved = approvedSet.has(a.id) ? 0 : 1;
@@ -345,7 +354,7 @@ export function ProgressChart({
 
     setExportedCsv(true);
     window.setTimeout(() => setExportedCsv(false), 2400);
-  }, [cycleStats, cycles, materias, approvedSet, totalCounted, overallPercent]);
+  }, [cycleStats, cycles, materias, onLoadAllMaterias, approvedSet, totalCounted, overallPercent]);
 
   return (
     <section
@@ -489,6 +498,8 @@ export function ProgressChart({
                 key={stat.cycle}
                 type="button"
                 onClick={() => onSelectCycle(stat.cycle)}
+                onMouseEnter={() => onHoverCycle?.(stat.cycle)}
+                onFocus={() => onHoverCycle?.(stat.cycle)}
                 className={cn(
                   'text-left p-3.5 rounded-2xl border transition-all group',
                   isSelected

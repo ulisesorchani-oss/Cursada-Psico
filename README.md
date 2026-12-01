@@ -8,6 +8,7 @@ Portal web interactivo e independiente pensado para estudiantes e ingresantes de
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 ---
 
@@ -138,3 +139,4 @@ Las mejoras de programas, nuevas cátedras, actualizaciones de bibliografía o p
 
 - **Portal independiente:** este sitio es un proyecto informativo comunitario sin afiliación institucional oficial con la Facultad de Psicología ni con la Universidad de Buenos Aires. Para trámites, fechas e inscripciones consultá siempre el [Sistema Académico](http://academica.psi.uba.ar/) y la web oficial de la Facultad.
 - **Propiedad intelectual:** este repositorio **no aloja libros ni PDFs protegidos por derechos de autor**. Todo acceso a bibliografía digital se realiza exclusivamente mediante enlaces externos a carpetas públicas gratuitas autorizadas por el Centro de Estudiantes (EDI – CEP), programas oficiales publicados por la Facultad y recursos compartidos con permiso explícito de sus autores.
+- **Licencia:** el código fuente de este proyecto se distribuye bajo la [Licencia MIT](./LICENSE) (la licencia aplica exclusivamente al código y no a los programas oficiales ni a los recursos externos enlazados).

@@ -904,11 +904,14 @@ export function WorkloadHeatmapD3({
       });
 
     // Animated rect fill & geometry transitions
+    // Instantiate transitions via d3.transition() so Rollup/Vite retains d3-transition
+    // (which patches Selection.prototype.transition) despite d3 declaring sideEffects: false.
+    const bgTransition = d3.transition().duration(duration).ease(d3.easeCubicOut);
+    const textTransition = d3.transition().duration(duration);
+
     cellGroups
       .select<SVGRectElement>('rect.cell-bg')
-      .transition()
-      .duration(duration)
-      .ease(d3.easeCubicOut)
+      .transition(bgTransition)
       .attr('width', colWidth)
       .attr('height', cellHeight)
       .attr('fill', (d) => getCellFill(d))
@@ -927,8 +930,7 @@ export function WorkloadHeatmapD3({
         }
         return `${d.valueHours.toLocaleString('es-AR')} hs`;
       })
-      .transition()
-      .duration(duration)
+      .transition(textTransition)
       .attr('fill', (d) => {
         if (metricMode === 'pending' && d.pendingHours === 0) return '#065F46';
         return getContrastInk(getCellFill(d));
@@ -978,8 +980,7 @@ export function WorkloadHeatmapD3({
         }
         return `${d.weeklyHours ?? 0} hs/sem · ${d.subjectsCount} mat.`;
       })
-      .transition()
-      .duration(duration)
+      .transition(textTransition)
       .attr('fill', (d) => {
         if (metricMode === 'pending' && d.pendingHours === 0) return '#047857';
         return getContrastMuted(getCellFill(d));

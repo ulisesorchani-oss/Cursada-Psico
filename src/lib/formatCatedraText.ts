@@ -171,7 +171,11 @@ const INSTITUTION_KEYWORD_RE =
  * and an optional extracted list of sedes/dispositivos (especially for Prácticas).
  * Supports manual paragraph breaks (\n\n) and manual sedes override.
  */
-export function formatEnfoque(enfoque?: string, manualSedes?: string[]): FormattedEnfoque | null {
+export function formatEnfoque(
+  enfoque?: string,
+  manualSedes?: string[],
+  allowAutoSedes = false
+): FormattedEnfoque | null {
   if (!enfoque?.trim()) return null;
 
   const trimmed = enfoque.trim();
@@ -195,22 +199,34 @@ export function formatEnfoque(enfoque?: string, manualSedes?: string[]): Formatt
   const remainingSentences: string[] = [];
 
   for (const sentence of sentences) {
-    // Extract colon-introduced sedes/hospital lists when no manual sedes were provided
-    if (sedesItems.length === 0 && SEDES_TRIGGER_RE.test(sentence)) {
+    // Extract colon-introduced sedes/hospital lists only in Prácticas (when no manual sedes were provided)
+    if (allowAutoSedes && sedesItems.length === 0) {
       const colonIdx = sentence.indexOf(':');
-      if (colonIdx > 12 && colonIdx < 200) {
+      if (colonIdx > 12 && colonIdx < 220) {
         const intro = sentence.slice(0, colonIdx).trim();
         const afterColon = sentence.slice(colonIdx + 1).trim();
-        const parsed = splitTopLevelList(afterColon);
 
-        // Conservative check: clear institutional list (avoid prose clauses with a single comma)
-        const hasReasonableItems =
-          parsed.length >= 3 ||
-          (parsed.length === 2 && parsed.every((item) => item.length <= 220));
-        if (hasReasonableItems && INSTITUTION_KEYWORD_RE.test(afterColon)) {
-          sedesIntro = intro;
-          sedesItems = parsed;
-          continue;
+        const introTriggersSedes =
+          SEDES_TRIGGER_RE.test(intro) &&
+          !/(etapas|momentos|actividades|recorrido\s+en\s+\d|se\s+organiza\s+en)/i.test(intro);
+
+        if (introTriggersSedes) {
+          const parsed = splitTopLevelList(afterColon);
+          const matchingInstitutionItems = parsed.filter((item) =>
+            INSTITUTION_KEYWORD_RE.test(item)
+          ).length;
+
+          const hasReasonableItems =
+            (parsed.length >= 3 && matchingInstitutionItems >= 2) ||
+            (parsed.length === 2 &&
+              matchingInstitutionItems === 2 &&
+              parsed.every((item) => item.length <= 220));
+
+          if (hasReasonableItems) {
+            sedesIntro = intro;
+            sedesItems = parsed;
+            continue;
+          }
         }
       }
     }
@@ -410,11 +426,13 @@ export function extractDatosRapidos(catedra: Catedra): CatedraDatosRapidos {
     result.promocion = manual.promocion;
   } else if (evalText) {
     const isAtypicalConceptual =
-      /aprobado\/desaprobado|calificaci[oó]n\s+conceptual\s+[uú]nica|sin\s+calificaci[oó]n\s+num[eé]rica/i.test(
+      /aprobado\s*\/\s*desaprobado|escala\s+conceptual|calificaci[oó]n\s+conceptual|sin\s+calificaci[oó]n\s+num[eé]rica/i.test(
         evalText
       );
 
-    if (!isAtypicalConceptual) {
+    if (isAtypicalConceptual) {
+      result.promocion = 'Conceptual (Aprobado / Desaprobado)';
+    } else {
       const isNoPromo =
         /sin\s+promoci[oó]n\s+directa|no\s+(?:contempla|tiene|admit[e|en])\s+promoci[oó]n|examen\s+final\s+obligatorio/i.test(
           evalText
@@ -432,13 +450,15 @@ export function extractDatosRapidos(catedra: Catedra): CatedraDatosRapidos {
           /(?:promoci[oó]n\s+(?:sin\s+examen\s+final|directa)|promociona\s+sin\s+(?:examen\s+)?final)/i
         );
         const startIdx = promoMatch?.index ?? 0;
-        const promoWindow = evalText.slice(startIdx, startIdx + 240);
-        // Stop before "con examen final" so we never confuse the 4-point regular grade with promotion grade
-        const cutoffIdx = promoWindow.search(/promoci[oó]n\s+con\s+examen\s+final|para\s+regularizar/i);
+        const promoWindow = evalText.slice(startIdx, startIdx + 260);
+        // Stop before "con examen final" / "entre 4 y 6" so we never confuse the 4–6 regular range with promotion grade
+        const cutoffIdx = promoWindow.search(
+          /promoci[oó]n\s+con\s+examen\s+final|para\s+regularizar|con\s+notas?\s+entre\s+4|entre\s+4\s+y\s+6/i
+        );
         const promoSlice = cutoffIdx > 0 ? promoWindow.slice(0, cutoffIdx) : promoWindow;
 
         const gradeMatch = promoSlice.match(
-          /(?:m[ií]nim[oa]\s*(?:de\s*)?|nota\s*(?:m[ií]nima\s*(?:de\s*)?)?|calificaci[oó]n\s*(?:m[ií]nima\s*(?:de\s*)?)?|con\s+|igual\s+o\s+superior\s+a\s+|≥\s*)([6-9])\b|\b([6-9])\s*(?:puntos|o\s+m[aá]s)/i
+          /(?:m[ií]nim[oa]\s*(?:de\s*)?|nota\s*(?:m[ií]nima\s*)?(?:de\s*)?|calificaci[oó]n\s*(?:m[ií]nima\s*)?(?:de\s*)?|igual\s+o\s+superior\s+a\s+|≥\s*|con\s+)([6-9])\b(?!\s*(?:horas?|hs\.?|semanas?|clases?|encuentros?|instancias?|m[oó]dulos?|unidades?))|\b([6-9])\s*(?:puntos|o\s+(?:m[aá]s|superior))/i
         );
         const minGrade = gradeMatch?.[1] ?? gradeMatch?.[2];
 

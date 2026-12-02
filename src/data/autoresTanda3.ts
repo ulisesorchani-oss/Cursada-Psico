@@ -63,9 +63,13 @@ export const AUTORES_TANDA_3: AutorProfile[] = [
     ],
     influenciadoPor: [
       { nombre: 'Norbert Wiener y Ludwig von Bertalanffy', nota: 'Cibernética y Teoría General de los Sistemas' },
+      { nombre: 'Margaret Mead', autorId: 'margaret-mead', nota: 'Etnografía conjunta en Nueva Guinea y Bali y Conferencias Macy de cibernética' },
       { nombre: 'Bertrand Russell', nota: 'Teoría de los tipos lógicos aplicada a la comunicación' }
     ],
     influencioA: [
+      { nombre: 'Don D. Jackson', autorId: 'don-jackson', nota: 'Proyecto de Palo Alto, homeostasis familiar y fundación del MRI' },
+      { nombre: 'Jay Haley', autorId: 'jay-haley', nota: 'Proyecto de Palo Alto y Terapia Familiar Estratégica' },
+      { nombre: 'John H. Weakland', autorId: 'weakland', nota: 'Proyecto de Palo Alto y Centro de Terapia Breve del MRI' },
       { nombre: 'Paul Watzlawick', autorId: 'watzlawick', nota: 'Axiomas de la comunicación humana y Escuela de Palo Alto' },
       { nombre: 'Mara Selvini Palazzoli', autorId: 'selvini-palazzoli', nota: 'Epistemología sistémica de la Escuela de Milán' },
       { nombre: 'Salvador Minuchin', autorId: 'minuchin', nota: 'Enfoque sistémico de la terapia familiar' }
@@ -130,7 +134,8 @@ export const AUTORES_TANDA_3: AutorProfile[] = [
     ],
     influenciadoPor: [
       { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Pensamiento sistémico y contexto relacional' },
-      { nombre: 'Nathan Ackerman y Jay Haley', nota: 'Pioneros de la terapia familiar e intervenciones estratégicas' }
+      { nombre: 'Jay Haley', autorId: 'jay-haley', nota: 'Trabajo conjunto en Filadelfia, jerarquías e intervenciones estratégicas' },
+      { nombre: 'Nathan Ackerman', nota: 'Pionero de la terapia familiar psicodinámica' }
     ],
     influencioA: [
       { nombre: 'Terapia Familiar Sistémica contemporánea', nota: 'Intervenciones estructurales en familias, niñez y trastornos alimentarios' }

@@ -649,5 +649,303 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
       { nombre: 'Metodología de la Investigación y Epistemología crítica (UBA)', nota: 'Defensa del pluralismo metodológico en ciencias sociales, clínicas y cualitativas' },
       { nombre: 'Estudios sociales de la ciencia contemporáneos', nota: 'Crítica al cientificismo y democratización del saber científico' }
     ]
+  },
+
+  // ======================== ESCUELA DE PALO ALTO (MRI) Y ANTROPOLOGÍA CULTURAL ========================
+  {
+    id: 'don-jackson',
+    nombre: 'Don D. Jackson',
+    apellidoCorto: 'Don Jackson',
+    matchKeys: ['jackson, d', 'don jackson', 'don d. jackson'],
+    materiaIdsExtra: [
+      'clinica-sistemica',
+      'clinica-sistemica-familia-pareja-entrenamiento',
+      'psico-clinica-psicoterapias-2'
+    ],
+    fechas: '1920 – 1968',
+    origen: 'Oakland / Palo Alto, California, Estados Unidos',
+    corriente: 'Sistémica y Humanista',
+    resumenCorto:
+      'Psiquiatra estadounidense, fundador del Mental Research Institute (MRI) de Palo Alto y cofundador de la revista Family Process. Acuñó el concepto de homeostasis familiar y fue coautor del doble vínculo y de Teoría de la comunicación humana.',
+    biografia:
+      'Formado en psiquiatría y psicoanálisis interpersonal junto a Harry Stack Sullivan en Chestnut Lodge, Don De Avila Jackson se sumó en 1954 como consultor psiquiátrico al proyecto de Gregory Bateson sobre comunicación y esquizofrenia en Palo Alto.\n\nEn 1959 fundó el célebre Mental Research Institute (MRI), cuna institucional de la terapia familiar sistémica y de la terapia breve, y en 1962 cofundó con Nathan Ackerman y Jay Haley la revista Family Process. Su mirada clínica desplazó el foco desde la patología individual hacia las reglas interaccionales y la homeostasis del sistema familiar.',
+    principalesAportes: [
+      'Formulación del concepto de "homeostasis familiar" (1957): la familia opera como un sistema autorregulado con retroalimentación negativa que resiste cambios bruscos.',
+      'Fundación del Mental Research Institute (MRI) de Palo Alto (1959), donde convocó a Paul Watzlawick, Virginia Satir, John Weakland, Jay Haley y Richard Fisch.',
+      'Coautoría del artículo fundacional sobre el doble vínculo ("Hacia una teoría de la esquizofrenia", 1956) y de "Teoría de la comunicación humana" (1967).',
+      'Concepto de "quid pro quo" marital y análisis de las reglas familiares implícitas en parejas y sistemas con un "paciente identificado".'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Homeostasis familiar',
+        explicacion:
+          'Tendencia del sistema familiar a mantener su equilibrio relacional frente a cambios; el síntoma de un miembro suele cumplir una función estabilizadora dentro de ese equilibrio.'
+      },
+      {
+        termino: 'Reglas familiares',
+        explicacion:
+          'Acuerdos relacionales mayormente implícitos que definen qué conductas, roles y modos de comunicación están permitidos o excluidos en la familia.'
+      },
+      {
+        termino: 'Quid pro quo marital',
+        explicacion:
+          'Pacto relacional (explícito o tácito) mediante el cual los integrantes de una pareja negocian la definición de la relación y el intercambio de conductas.'
+      },
+      {
+        termino: 'Terapia conjunta familiar',
+        explicacion:
+          'Encuadre pionero en el que se entrevista a toda la familia junta en lugar de aislar al "paciente identificado", para observar y modificar las pautas en vivo.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Teoría de la comunicación humana (con P. Watzlawick y J. Beavin)',
+        año: '1967',
+        resumen: 'Obra canónica sobre pragmática de la comunicación, axiomas y patologías interaccionales.'
+      },
+      {
+        titulo: 'Comunicación, familia y matrimonio / Terapia familiar y salud mental',
+        año: '1968',
+        resumen: 'Recopilaciones póstumas de sus artículos clave sobre homeostasis familiar, reglas y terapia conjunta.'
+      },
+      {
+        titulo: 'Hacia una teoría de la esquizofrenia (con G. Bateson, J. Haley y J. Weakland)',
+        año: '1956',
+        resumen: 'Paper fundacional de la hipótesis del doble vínculo en Behavioral Science.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Harry Stack Sullivan', nota: 'Psiquiatría interpersonal y foco en los vínculos presentes' },
+      { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Cibernética, epistemología sistémica y proyecto de Palo Alto' }
+    ],
+    influencioA: [
+      { nombre: 'Paul Watzlawick', autorId: 'watzlawick', nota: 'Colaboración en el MRI y coautoría de Teoría de la comunicación humana' },
+      { nombre: 'Jay Haley', autorId: 'jay-haley', nota: 'Terapia estratégica y fundación de Family Process' },
+      { nombre: 'John H. Weakland', autorId: 'weakland', nota: 'Investigación interaccional y Centro de Terapia Breve del MRI' },
+      { nombre: 'Mara Selvini Palazzoli', autorId: 'selvini-palazzoli', nota: 'Modelo sistémico y concepto de juego/homeostasis familiar en la Escuela de Milán' }
+    ]
+  },
+  {
+    id: 'jay-haley',
+    nombre: 'Jay Haley',
+    apellidoCorto: 'Haley',
+    matchKeys: ['haley'],
+    materiaIdsExtra: [
+      'clinica-sistemica',
+      'clinica-sistemica-familia-pareja-entrenamiento',
+      'psico-clinica-psicoterapias-2',
+      'trabajo-familias-ambito-juridico'
+    ],
+    fechas: '1923 – 2007',
+    origen: 'Midwest (Wyoming) / Palo Alto / Washington D. C., Estados Unidos',
+    corriente: 'Sistémica y Humanista',
+    resumenCorto:
+      'Referente central de la Escuela de Palo Alto y creador de la Terapia Familiar Estratégica. Estudió el poder y las jerarquías en las relaciones, las directivas paradójicas, la obra de Milton Erickson y el entrenamiento en vivo de terapeutas.',
+    biografia:
+      'Formado en comunicación en la Universidad de Stanford, Jay Haley se integró en 1953 al equipo de Gregory Bateson en Palo Alto, donde participó durante una década en la investigación sobre comunicación, paradojas, hipnosis (estudiando directamente a Milton H. Erickson) y esquizofrenia.\n\nFue el primer editor de la revista Family Process (1962), trabajó junto a Salvador Minuchin en la Philadelphia Child Guidance Clinic y fundó con Cloé Madanes el Family Therapy Institute en Washington D. C. Su obra —muy estudiada en Clínica Sistémica y Prácticas UBA— combina rigor estratégico, análisis del ciclo vital familiar y formación práctica con supervisión en vivo.',
+    principalesAportes: [
+      'Creación de la Terapia Familiar Estratégica: el terapeuta diseña directivas específicas (directas o paradójicas) a medida del problema y del sistema.',
+      'Análisis del "triángulo perverso" (coalición intergeneracional encubierta que desautoriza las jerarquías parentales) y de las luchas por definir la relación.',
+      'Estudio de los "trastornos de la emancipación juvenil": síntomas graves en jóvenes como modo de estabilizar una crisis familiar en el pasaje a la adultez.',
+      'Sistematización de la entrevista inicial en etapas y del entrenamiento clínico de terapeutas en vivo mediante Cámara Gesell.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Terapia estratégica',
+        explicacion:
+          'Modelo clínico en el que el terapeuta asume responsabilidad activa en diseñar estrategias y tareas concretas para destrabar secuencias sintomáticas repetitivas.'
+      },
+      {
+        termino: 'Triángulo perverso',
+        explicacion:
+          'Coalición encubierta entre dos miembros de distinta generación (por ej., un progenitor y un hijo) contra un tercero, que altera la jerarquía y sostiene el síntoma.'
+      },
+      {
+        termino: 'Directivas paradójicas y ordalías',
+        explicacion:
+          'Intervenciones que prescriben el síntoma o redefinen la secuencia conductual para que el paciente/familia recupere el control voluntario sobre la conducta.'
+      },
+      {
+        termino: 'Emancipación juvenil',
+        explicacion:
+          'Etapa crítica del ciclo vital familiar en la que el síntoma de un joven (psicosis, consumo, crisis) puede quedar atrapado en el equilibrio parental.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Terapia para resolver problemas',
+        año: '1976',
+        resumen: 'Manual clásico sobre entrevistas familiares, jerarquías, directivas y estrategias de cambio.'
+      },
+      {
+        titulo: 'Trastornos de la emancipación juvenil y terapia familiar',
+        año: '1980',
+        resumen: 'Estudio clínico sobre crisis adolescentes y juveniles, control social y terapia familiar.'
+      },
+      {
+        titulo: 'Aprender y enseñar psicoterapia',
+        año: '1997',
+        resumen: 'Texto central en Clínica Sistémica UBA sobre entrenamiento, supervisión en vivo y desarrollo de competencias clínicas.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Proyecto de Palo Alto, paradojas comunicacionales y doble vínculo' },
+      { nombre: 'Don D. Jackson', autorId: 'don-jackson', nota: 'Terapia familiar conjunta, MRI y Family Process' },
+      { nombre: 'Milton H. Erickson', nota: 'Hipnosis clínica, directivas indirectas y terapia breve orientada al cambio' }
+    ],
+    influencioA: [
+      { nombre: 'Salvador Minuchin', autorId: 'minuchin', nota: 'Trabajo conjunto en Filadelfia sobre jerarquías y entrenamiento en vivo' },
+      { nombre: 'Terapia Familiar Estratégica y Breve', nota: 'Intervenciones directivas, ciclo vital y supervisión con Cámara Gesell' }
+    ]
+  },
+  {
+    id: 'weakland',
+    nombre: 'John H. Weakland',
+    apellidoCorto: 'Weakland',
+    matchKeys: ['weakland'],
+    materiaIdsExtra: [
+      'clinica-sistemica',
+      'clinica-sistemica-familia-pareja-entrenamiento',
+      'psico-clinica-psicoterapias-2'
+    ],
+    fechas: '1919 – 1995',
+    origen: 'Charleston (Virginia Occidental) / Palo Alto, Estados Unidos',
+    corriente: 'Sistémica y Humanista',
+    resumenCorto:
+      'Antropólogo e ingeniero químico estadounidense, miembro original del proyecto de Bateson en Palo Alto y cofundador del Centro de Terapia Breve del MRI junto a Richard Fisch y Paul Watzlawick. Articuló el modelo de resolución de problemas y las soluciones intentadas.',
+    biografia:
+      'Formado inicialmente como ingeniero químico en Cornell, John H. Weakland dio un giro hacia la antropología cultural —estudiando con Gregory Bateson y Margaret Mead en Nueva York— antes de convertirse en el primer investigador contratado por Bateson en 1953 para el proyecto de Palo Alto.\n\nEn el Mental Research Institute (MRI) codirigió junto a Richard Fisch y Paul Watzlawick el célebre Brief Therapy Center (1967), donde desarrollaron el modelo de Terapia Breve focalizada en la resolución de problemas: una clínica pragmática, respetuosa de la postura del consultante y orientada a interrumpir las "soluciones intentadas" que perpetúan el problema.',
+    principalesAportes: [
+      'Coautoría del artículo fundacional del doble vínculo (1956) y de la investigación antropológico-comunicacional del grupo de Palo Alto.',
+      'Cofundación del Brief Therapy Center del MRI (1967) junto a Richard Fisch y Paul Watzlawick, sentando las bases de la terapia breve sistémica.',
+      'Desarrollo del concepto de "soluciones intentadas": cómo los esfuerzos bienintencionados pero reiterados del consultante o su entorno mantienen vivo el problema.',
+      'Formulación de la estrategia de "ir despacio", uso de la "postura del cliente" y maniobras tácticas de cambio en sesiones breves.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Soluciones intentadas',
+        explicacion:
+          'Acciones repetidas que el consultante o su red aplican para resolver una dificultad y que, paradójicamente, alimentan el circuito que mantiene el problema.'
+      },
+      {
+        termino: 'Terapia Breve focalizada en problemas',
+        explicacion:
+          'Modelo del MRI (máximo ~10 sesiones) que define operativamente el problema actual, identifica la solución intentada y promueve un giro de 180° en la pauta.'
+      },
+      {
+        termino: 'Postura del consultante',
+        explicacion:
+          'Valores, lenguaje y creencias desde los cuales la persona entiende su situación; el terapeuta trabaja "desde" esa postura en lugar de confrontarla.'
+      },
+      {
+        termino: 'Cambio 1 vs. Cambio 2',
+        explicacion:
+          'Diferencia entre cambios dentro de las mismas reglas del sistema ("más de lo mismo") y cambios que transforman las reglas mismas del sistema.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Cambio: Formación y solución de los problemas humanos (con P. Watzlawick y R. Fisch)',
+        año: '1974',
+        resumen: 'Texto fundamental sobre cambio 1/2, soluciones intentadas y reencuadre terapéutico.'
+      },
+      {
+        titulo: 'La táctica del cambio (con R. Fisch y L. Segal)',
+        año: '1982',
+        resumen: 'Guía clínica detallada del Centro de Terapia Breve del MRI sobre entrevistas, postura del cliente e intervenciones.'
+      },
+      {
+        titulo: 'Brief Therapy: Focused Problem Resolution (con R. Fisch, P. Watzlawick y A. Bodin)',
+        año: '1974',
+        resumen: 'Artículo clásico en Family Process estudiado en Práctica Clínica Sistémica UBA.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Maestro en antropología y director del proyecto de Palo Alto' },
+      { nombre: 'Margaret Mead', autorId: 'margaret-mead', nota: 'Formación antropológica en cultura a distancia en Columbia' },
+      { nombre: 'Don D. Jackson', autorId: 'don-jackson', nota: 'Fundación del MRI y clínica interaccional' }
+    ],
+    influencioA: [
+      { nombre: 'Paul Watzlawick', autorId: 'watzlawick', nota: 'Coautoría de Cambio y codirección del Brief Therapy Center del MRI' },
+      { nombre: 'Terapia Breve Centrada en Soluciones (Steve de Shazer e Insoo Kim Berg)', nota: 'Herencia directa del modelo interaccional breve del MRI' }
+    ]
+  },
+  {
+    id: 'margaret-mead',
+    nombre: 'Margaret Mead',
+    apellidoCorto: 'Margaret Mead',
+    matchKeys: ['mead, m', 'margaret mead'],
+    materiaIdsExtra: [
+      'problemas-antropologicos',
+      'psico-social',
+      'psico-desarrollo-adolescencia',
+      'estudios-genero',
+      'clinica-sistemica'
+    ],
+    fechas: '1901 – 1978',
+    origen: 'Filadelfia / Nueva York, Estados Unidos',
+    corriente: 'Social e Institucional',
+    resumenCorto:
+      'Antropóloga cultural estadounidense clave de la escuela de Cultura y Personalidad. Demostró mediante estudios etnográficos en Samoa y Nueva Guinea que la adolescencia y los roles de género son construcciones culturales, y fue figura central de las Conferencias Macy de cibernética junto a Gregory Bateson.',
+    biografia:
+      'Discípula de Franz Boas y Ruth Benedict en la Universidad de Columbia, Margaret Mead revolucionó las ciencias sociales a los 26 años con "Adolescencia, sexo y cultura en Samoa" (1928), cuestionando la idea biologicista de que la crisis adolescente es universal e inevitable.\n\nDurante la década de 1930 realizó extensos trabajos de campo en Nueva Guinea y Bali junto a Gregory Bateson —introduciendo el registro fotográfico y fílmico en la antropología visual— y en los años 40 y 50 impulsó junto a él las Conferencias Macy sobre Cibernética, puente decisivo hacia el pensamiento sistémico y la teoría de la comunicación.',
+    principalesAportes: [
+      'Crítica al determinismo biológico en psicología del desarrollo: la adolescencia no es universalmente tormentosa, sino moldeada por la organización cultural.',
+      'Estudios pioneros sobre género y temperamento en tres sociedades de Nueva Guinea (Arapesh, Mundugumor y Tchambuli), mostrando la variabilidad cultural de lo "masculino" y lo "femenino".',
+      'Consolidación de la escuela de "Cultura y Personalidad" y desarrollo de la antropología visual (etnografía fotográfica en Bali junto a Gregory Bateson).',
+      'Impulso interdisciplinario a la cibernética de primer y segundo orden en las Conferencias Macy (cibernética de la cibernética).'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Relativismo cultural y desarrollo',
+        explicacion:
+          'Las etapas vitales (como la adolescencia) y las formas de subjetivación varían profundamente según las pautas de crianza y las instituciones culturales.'
+      },
+      {
+        termino: 'Construcción cultural del género',
+        explicacion:
+          'En "Sexo y temperamento" mostró que rasgos atribuidos en Occidente a la biología masculina o femenina pueden invertirse o distribuirse de modo distinto en otras culturas.'
+      },
+      {
+        termino: 'Culturas posfigurativas, cofigurativas y prefigurativas',
+        explicacion:
+          'Tipología sobre la transmisión intergeneracional: de los mayores a los jóvenes (posfigurativa), entre pares (cofigurativa) o donde los adultos también aprenden de los jóvenes (prefigurativa).'
+      },
+      {
+        termino: 'Cibernética de la cibernética',
+        explicacion:
+          'Propuesta formulada por Mead en 1968 para aplicar los principios cibernéticos a los propios sistemas sociales y a los observadores que los estudian.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Adolescencia, sexo y cultura en Samoa',
+        año: '1928',
+        resumen: 'Etnografía fundacional que cuestionó la universalidad biológica de la crisis adolescente.'
+      },
+      {
+        titulo: 'Sexo y temperamento en tres sociedades primitivas',
+        año: '1935',
+        resumen: 'Clásico sobre la variabilidad cultural de los roles de género y el temperamento.'
+      },
+      {
+        titulo: 'Balinese Character: A Photographic Analysis (con G. Bateson)',
+        año: '1942',
+        resumen: 'Obra pionera de la antropología visual sobre crianza, ethos cultural y comunicación no verbal.'
+      },
+      {
+        titulo: 'Cultura y compromiso',
+        año: '1970',
+        resumen: 'Ensayo sobre brecha generacional y culturas posfigurativas, cofigurativas y prefigurativas.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Franz Boas y Ruth Benedict', nota: 'Antropología cultural estadounidense y crítica al determinismo biológico' }
+    ],
+    influencioA: [
+      { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Trabajo etnográfico conjunto en Nueva Guinea y Bali y Conferencias Macy de cibernética' },
+      { nombre: 'John H. Weakland', autorId: 'weakland', nota: 'Formación antropológica en Columbia previa al proyecto de Palo Alto' },
+      { nombre: 'Estudios de Género y Psicología del Desarrollo', nota: 'Desnaturalización cultural de la adolescencia y de los roles de género' }
+    ]
   }
 ];

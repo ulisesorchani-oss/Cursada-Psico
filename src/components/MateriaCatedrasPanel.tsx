@@ -126,10 +126,14 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
       obligatoriaGroups: groups,
       hasUnitGroups: hasUnits,
       datosRapidos: extractDatosRapidos(activeCatedra),
-      formattedEnfoque: formatEnfoque(activeCatedra.enfoque, activeCatedra.sedes),
+      formattedEnfoque: formatEnfoque(
+        activeCatedra.enfoque,
+        activeCatedra.sedes,
+        materia.ciclo === 'Prácticas'
+      ),
       formattedEvaluacion: formatEvaluacion(activeCatedra.evaluacion)
     };
-  }, [activeCatedra]);
+  }, [activeCatedra, materia.ciclo]);
 
   if (!activeCatedra) return null;
 

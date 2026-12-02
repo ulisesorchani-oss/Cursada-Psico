@@ -1,6 +1,6 @@
 # Psicología UBA – Guía Académica y Plan de Estudios
 
-Portal web interactivo e independiente pensado para estudiantes e ingresantes de la **Licenciatura en Psicología de la Universidad de Buenos Aires (UBA)**. Reúne el plan de estudios completo actualizado a **2026** (143 espacios curriculares, 169 cátedras y más de 7.600 referencias bibliográficas oficiales), correlativas, seguimiento de avance, brújula vocacional (*Descubrite*), bibliografía digital autorizada, guía de tesis, preguntas frecuentes y una biblioteca conceptual de **149 autores troncales**.
+Portal web interactivo e independiente pensado para estudiantes e ingresantes de la **Licenciatura en Psicología de la Universidad de Buenos Aires (UBA)**. Reúne el plan de estudios completo actualizado a **2026** (143 espacios curriculares, 169 cátedras y más de 7.600 referencias bibliográficas oficiales), correlativas, seguimiento de avance, brújula vocacional (*Descubrite*), bibliografía digital autorizada, guía de tesis, preguntas frecuentes y una biblioteca conceptual de **153 autores troncales**.
 
 🔗 **Sitio en producción:** [cursadapsicouba.vercel.app](https://cursadapsicouba.vercel.app)
 
@@ -24,15 +24,15 @@ Portal web interactivo e independiente pensado para estudiantes e ingresantes de
   - **Requisito Idioma (oferta 2026):** 2 módulos obligatorios (Módulo I y Módulo II) con sus 6 cátedras oficiales — Inglés Cát. I (Mazzei), Inglés Cát. II (Banfi) y Francés (Miñones) — integrados tanto en el explorador como en el diagrama de flujo.
 - **Seguimiento de carrera, mapa de correlativas y heatmap de carga:** marcá tus materias aprobadas (guardado localmente en `localStorage`), consultá tu progreso por ciclo con exportación a CSV, explorá visualmente la red de correlatividades y visualizá la carga académica del plan con D3.
 - **Descubrite (brújula académica interactiva):** cuestionario de 24 ítems en 3 bloques que calcula tu afinidad con 8 ejes de la carrera y recomienda electivas, prácticas, cátedras y autores afines.
-- **Biblioteca Conceptual de 148 Autores Troncales:** fichas detalladas con biografía, aportes principales, conceptos clave para rendir, obras esenciales, red navegable de influencias y vínculo directo con las materias del plan donde se estudia cada autor, organizadas en 8 corrientes:
-  - *Filosofía y Fenomenología* (32)
+- **Biblioteca Conceptual de 153 Autores Troncales:** fichas detalladas con biografía, aportes principales, conceptos clave para rendir, obras esenciales, red navegable de influencias y vínculo directo con las materias del plan donde se estudia cada autor, organizadas en 8 corrientes:
+  - *Filosofía y Fenomenología* (33)
   - *Referentes UBA / Argentina* (27)
   - *Psicoanálisis* (20)
   - *Epistemología y Lenguaje* (18)
-  - *Social e Institucional* (16)
+  - *Social e Institucional* (17)
   - *Desarrollo y Cognición* (15)
   - *TCC y Neurociencias* (12)
-  - *Sistémica y Humanista* (8)
+  - *Sistémica y Humanista* (11)
 - **Bibliografía Digital Gratuita (CEP):** integración con los enlaces oficiales y gratuitos del Centro de Estudiantes de Psicología (Drive por cátedra, Obras Completas de Freud, Seminarios y Escritos de Lacan, Diccionario de Laplanche y Pontalis, manuales de Barlow y DSM-5) más enlace directo al PDF oficial vigente de cada cátedra en `academica.psi.uba.ar`.
 - **Tips de Estudio, Tesis de Licenciatura y FAQ:** recomendaciones de cursada según perfil de materia, recorrido orientativo para el requisito de Tesis con acceso al Drive compartido con autorización de Magalí (`@maga.creaycomunica`), y respuestas a las dudas más comunes de la facultad.
 - **Búsqueda instantánea, carga progresiva y enlaces compartibles:** buscá por materia, docente, código, autor, concepto u obra con *code-splitting* y *lazy loading* por ciclo y sección, y compartí fichas directamente mediante parámetros de URL (`?materia=<id>` y `?autor=<id>`).

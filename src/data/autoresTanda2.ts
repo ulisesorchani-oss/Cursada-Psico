@@ -943,7 +943,9 @@ export const AUTORES_TANDA_2: AutorProfile[] = [
       }
     ],
     influenciadoPor: [
-      { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Cibernética, doble vínculo y Escuela de Palo Alto (junto a Don D. Jackson)' }
+      { nombre: 'Gregory Bateson', autorId: 'bateson', nota: 'Cibernética, doble vínculo y epistemología de la Escuela de Palo Alto' },
+      { nombre: 'Don D. Jackson', autorId: 'don-jackson', nota: 'Fundador del MRI y coautor de Teoría de la comunicación humana' },
+      { nombre: 'John H. Weakland', autorId: 'weakland', nota: 'Coautor de Cambio y codirector del Brief Therapy Center del MRI' }
     ],
     influencioA: [
       { nombre: 'Mara Selvini Palazzoli', autorId: 'selvini-palazzoli', nota: 'Escuela de Milán e intervenciones paradójicas' },

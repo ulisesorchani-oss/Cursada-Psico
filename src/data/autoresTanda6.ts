@@ -996,8 +996,9 @@ export const AUTORES_TANDA_6: AutorProfile[] = [
       { nombre: 'Hannah Arendt', autorId: 'arendt', nota: 'Reflexión sobre la "banalidad del mal" y la obediencia burocrática en el juicio a Eichmann' }
     ],
     influencioA: [
-      { nombre: 'Psicología Social Experimental y Ética de la Investigación', nota: 'Debate sobre obediencia debida, derechos humanos y consentimiento informado' },
-      { nombre: 'Juan Jorge Michel Fariña', autorId: 'michel-farina', nota: 'Análisis ético-clínico de la obediencia y la responsabilidad subjetiva en la UBA' }
+      { nombre: 'Philip G. Zimbardo', autorId: 'zimbardo', nota: 'Compañero de secundaria en el Bronx y continuidad en el estudio del poder situacional (Stanford, 1971)' },
+      { nombre: 'Juan Jorge Michel Fariña', autorId: 'michel-farina', nota: 'Análisis ético-clínico de la obediencia y la responsabilidad subjetiva en la UBA' },
+      { nombre: 'Psicología Social Experimental y Ética de la Investigación', nota: 'Debate sobre obediencia debida, derechos humanos y consentimiento informado' }
     ]
   },
   {

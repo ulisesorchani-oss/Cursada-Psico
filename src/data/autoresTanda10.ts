@@ -1017,8 +1017,81 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
     ],
     influencioA: [
       { nombre: 'Stanley Milgram', autorId: 'milgram', nota: 'Discípulo y asistente directo: pasó de la conformidad grupal de Asch a la obediencia a la autoridad' },
-      { nombre: 'Serge Moscovici', autorId: 'moscovici', nota: 'Retomó críticamente el paradigma de Asch para estudiar la influencia de las minorías activas' },
-      { nombre: 'Psicología Social y Ética de la Investigación', nota: 'Referente clásico junto a Milgram y Zimbardo sobre presión grupal y disenso' }
+      { nombre: 'Philip G. Zimbardo', autorId: 'zimbardo', nota: 'Integrante de la tríada clásica Asch–Milgram–Zimbardo sobre presión situacional y ética experimental' },
+      { nombre: 'Serge Moscovici', autorId: 'moscovici', nota: 'Retomó críticamente el paradigma de Asch para estudiar la influencia de las minorías activas' }
+    ]
+  },
+  {
+    id: 'zimbardo',
+    nombre: 'Philip G. Zimbardo',
+    apellidoCorto: 'Zimbardo',
+    matchKeys: ['zimbardo', 'philip zimbardo', 'philip g zimbardo'],
+    materiaIdsExtra: [
+      'psico-social',
+      'etica-deontologia-ddhh',
+      'psico-juridica',
+      'historia-psico'
+    ],
+    fechas: '1933 – 2024',
+    origen: 'Nueva York · Stanford, Estados Unidos',
+    corriente: 'Social e Institucional',
+    resumenCorto:
+      'Psicólogo social estadounidense (profesor emérito de Stanford y expresidente de la APA), célebre por el Experimento de la Cárcel de Stanford (1971) y "El efecto Lucifer". Completa junto a Asch y Milgram la tríada clásica sobre poder situacional, roles institucionales y ética de la investigación.',
+    biografia:
+      'Nacido en el Bronx (Nueva York) —donde fue compañero de secundaria de Stanley Milgram— y doctorado en Yale, Philip George Zimbardo desarrolló gran parte de su carrera en la Universidad de Stanford. En 1971 condujo el célebre Experimento de la Cárcel de Stanford, que debió interrumpirse a los seis días por la rápida escalada de abuso de poder entre estudiantes asignados al azar al rol de "guardias" y "prisioneros".\n\nEn Psicología UBA es referencia obligada en Psicología Social, Psicología Jurídica y Ética y Derechos Humanos (en diálogo directo con Stanley Milgram, Solomon Asch y Hannah Arendt): tanto por su análisis del poder de las situaciones y las instituciones totales ("efecto Lucifer") como por las revisiones metodológicas y éticas posteriores que cuestionaron el rol activo del investigador y consolidaron los estándares actuales de comités de ética.',
+    principalesAportes: [
+      'Experimento de la Cárcel de Stanford (1971): investigó cómo la asignación de roles institucionales asimétricos, uniformes y desindividuación puede inducir conductas abusivas en personas sin patología previa (detenido tras 6 días de los 14 previstos).',
+      'Concepto de "Efecto Lucifer" (2007): analiza cómo sistemas e instituciones corruptoras ("malos barriles") transforman a personas comunes, aplicado luego a casos reales como las torturas en la prisión de Abu Ghraib.',
+      'Estudios sobre "desindividuación" (1969): pérdida de autoconciencia y responsabilidad individual en contextos de anonimato grupal o institucional.',
+      'Debate ético y metodológico contemporáneo: las críticas documentales posteriores sobre el sesgo del experimentador en Stanford se trabajan en Ética y DD.HH. UBA como caso testigo de integridad científica y protección de participantes.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Efecto Lucifer (Poder de la situación)',
+        explicacion:
+          'Procesos situacionales y sistémicos que llevan a individuos comunes a cometer actos crueles cuando la institución legitima el abuso y diluye la responsabilidad personal.'
+      },
+      {
+        termino: 'Desindividuación',
+        explicacion:
+          'Estado de anonimato y disolución de la identidad personal (uniformes, números, anteojos oscuros) que reduce las inhibiciones morales habituales.'
+      },
+      {
+        termino: 'Roles institucionales',
+        explicacion:
+          'Guiones de autoridad o sumisión que las personas internalizan rápidamente dentro de instituciones cerradas, condicionando percepción, afecto y conducta.'
+      },
+      {
+        termino: 'Banalidad del heroísmo',
+        explicacion:
+          'Contracara trabajada por Zimbardo en sus últimos años: así como el mal puede volverse banal, también personas comunes pueden entrenarse para resistir la conformidad y actuar solidariamente.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'El efecto Lucifer: el porqué de la maldad',
+        año: '2007',
+        resumen: 'Reconstrucción detallada del Experimento de Stanford y su comparación con Abu Ghraib, obediencia y sistemas institucionales.'
+      },
+      {
+        titulo: 'Interpersonal Dynamics in a Simulated Prison (con C. Haney y W. C. Banks)',
+        año: '1973',
+        resumen: 'Artículo original donde se reportan los hallazgos del Experimento de la Cárcel de Stanford.'
+      },
+      {
+        titulo: 'La paradoja del tiempo (con J. Boyd)',
+        año: '2008',
+        resumen: 'Investigación sobre la "perspectiva temporal" (pasado, presente y futuro) y su impacto en la salud mental y la toma de decisiones.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Stanley Milgram', autorId: 'milgram', nota: 'Compañero de secundaria en el Bronx y referente directo en poder situacional y obediencia' },
+      { nombre: 'Solomon E. Asch', autorId: 'asch', nota: 'Estudios previos sobre conformidad grupal y presión del entorno social' },
+      { nombre: 'Kurt Lewin', autorId: 'lewin', nota: 'Primacía del campo situacional sobre las explicaciones puramente disposicionales' }
+    ],
+    influencioA: [
+      { nombre: 'Juan Jorge Michel Fariña', autorId: 'michel-farina', nota: 'Análisis ético y deontológico de la tríada Asch–Milgram–Zimbardo en Ética y DD.HH. UBA' },
+      { nombre: 'Psicología Social, Jurídica y Ética de la Investigación', nota: 'Debate sobre instituciones totales, desindividuación y límites éticos en experimentos con humanos' }
     ]
   }
 ];

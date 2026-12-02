@@ -72,6 +72,7 @@ export const AUTORES_TANDA_9: AutorProfile[] = [
       { nombre: 'Immanuel Kant', autorId: 'kant', nota: 'Facultad de juzgar ("mentalidad ampliada") para pensar desde el lugar de los otros' }
     ],
     influencioA: [
+      { nombre: 'Stanley Milgram', autorId: 'milgram', nota: 'Diálogo entre la "banalidad del mal" y los experimentos de obediencia a la autoridad en Yale' },
       { nombre: 'Giorgio Agamben', autorId: 'agamben', nota: 'Análisis del campo, la nuda vida y los refugiados a partir de "Los orígenes del totalitarismo"' },
       { nombre: 'Zygmunt Bauman', autorId: 'bauman', nota: 'Burocracia moderna, racionalidad instrumental y "Modernidad y Holocausto"' },
       { nombre: 'Judith Butler', autorId: 'butler', nota: 'Ética de la cohabitación no elegida, pluralidad y derechos humanos' },

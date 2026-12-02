@@ -947,5 +947,78 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
       { nombre: 'John H. Weakland', autorId: 'weakland', nota: 'Formación antropológica en Columbia previa al proyecto de Palo Alto' },
       { nombre: 'Estudios de Género y Psicología del Desarrollo', nota: 'Desnaturalización cultural de la adolescencia y de los roles de género' }
     ]
+  },
+  {
+    id: 'asch',
+    nombre: 'Solomon E. Asch',
+    apellidoCorto: 'Asch',
+    matchKeys: ['asch', 'solomon asch', 'solomon e asch'],
+    materiaIdsExtra: [
+      'psico-social',
+      'etica-deontologia-ddhh',
+      'historia-psico',
+      'procesos-psico-basicos'
+    ],
+    fechas: '1907 – 1996',
+    origen: 'Varsovia, Polonia · Nueva York / Swarthmore / Pensilvania, Estados Unidos',
+    corriente: 'Social e Institucional',
+    resumenCorto:
+      'Psicólogo social polaco-estadounidense formado junto a Max Wertheimer en la tradición de la Gestalt. Célebre por sus experimentos de conformidad grupal con líneas (1951–1956) y por sus estudios sobre formación de impresiones ("rasgos centrales y periféricos"). Mentor de Stanley Milgram.',
+    biografia:
+      'Nacido en Varsovia y emigrado de niño a Nueva York, Solomon Eliot Asch se doctoró en Columbia y trabajó estrechamente con Max Wertheimer en la New School for Social Research, trasladando la mirada holística de la Psicología de la Gestalt al campo de la Psicología Social.\n\nEn Psicología UBA es referencia clásica en Psicología Social y en Ética y Derechos Humanos (junto a Stanley Milgram y Philip Zimbardo): sus célebres experimentos de comparación de líneas en Swarthmore College mostraron hasta qué punto una mayoría unánime puede presionar a un individuo a negar la evidencia de sus propios sentidos —pero también cómo la presencia de un solo disidente basta para restituir la independencia de juicio.',
+    principalesAportes: [
+      'Experimentos de conformidad grupal (1951–1956): al pedir a participantes comparar longitudes de líneas frente a una mayoría de cómplices que respondían erróneamente, alrededor de un tercio de las respuestas cedió a la presión grupal (y cerca del 75% se conformó al menos una vez).',
+      'Efecto decisivo del disidente: demostró que bastaba con que un solo integrante del grupo rompiera la unanimidad para que la conformidad cayera drásticamente —base experimental sobre la importancia de las minorías activas.',
+      'Teoría gestáltica de la formación de impresiones (1946): demostró que no percibimos a las personas sumando rasgos aislados, sino organizándolos en una totalidad coherente donde ciertos "rasgos centrales" (como "cálido" vs. "frío") reconfiguran el sentido de todos los demás.',
+      'Manual "Psicología Social" (1952) y crítica al conductismo reduccionista: defendió que el sujeto social busca comprender la realidad de manera racional y relacional, no solo responder mecánicamente a refuerzos.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Conformidad (Presión de la mayoría)',
+        explicacion:
+          'Ajuste del juicio o la conducta individual para coincidir con una mayoría unánime, incluso frente a un error perceptivo evidente.'
+      },
+      {
+        termino: 'Independencia y Ruptura de la unanimidad',
+        explicacion:
+          'Asch subrayó tanto la conformidad como la resistencia: cuando aparece al menos un aliado que disiente, el sujeto recupera autonomía para sostener su percepción.'
+      },
+      {
+        termino: 'Rasgos centrales y periféricos',
+        explicacion:
+          'En la percepción interpersonal, cambiar un solo rasgo central ("cálido" por "frío") transforma globalmente la impresión que nos formamos de alguien (efecto gestáltico).'
+      },
+      {
+        termino: 'Efecto de primacía',
+        explicacion:
+          'Los primeros rasgos que conocemos de una persona funcionan como marco organizador que sesga la interpretación de la información posterior.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Psicología Social (Social Psychology)',
+        año: '1952',
+        resumen: 'Obra monumental donde integra la Gestalt con la interacción grupal, la percepción interpersonal y la independencia moral.'
+      },
+      {
+        titulo: 'Effects of Group Pressure upon the Modification and Distortion of Judgments',
+        año: '1951',
+        resumen: 'Artículo fundacional donde presenta el paradigma experimental de las líneas y la presión de la mayoría.'
+      },
+      {
+        titulo: 'Forming Impressions of Personality',
+        año: '1946',
+        resumen: 'Estudio clásico sobre rasgos centrales ("cálido/frío"), efecto de primacía y percepción holística de personas.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Max Wertheimer', autorId: 'wertheimer', nota: 'Mentor en la New School; base gestáltica para pensar la percepción social como totalidad' },
+      { nombre: 'Kurt Lewin', autorId: 'lewin', nota: 'Diálogo sobre campo social, normas grupales y dinámica colectiva' }
+    ],
+    influencioA: [
+      { nombre: 'Stanley Milgram', autorId: 'milgram', nota: 'Discípulo y asistente directo: pasó de la conformidad grupal de Asch a la obediencia a la autoridad' },
+      { nombre: 'Serge Moscovici', autorId: 'moscovici', nota: 'Retomó críticamente el paradigma de Asch para estudiar la influencia de las minorías activas' },
+      { nombre: 'Psicología Social y Ética de la Investigación', nota: 'Referente clásico junto a Milgram y Zimbardo sobre presión grupal y disenso' }
+    ]
   }
 ];

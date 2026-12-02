@@ -252,7 +252,7 @@ export function AutoresSection({ materias, onSelectAutor }: AutoresSectionProps)
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold text-ink">
-                Apuntes Digitales Gratuitos · Centro de Estudiantes (EDI – CEP)
+                Apuntes Digitales Gratuitos · Centro de Estudiantes (CEP)
               </h3>
               <p className="text-xs text-muted mt-0.5 leading-relaxed max-w-2xl">
                 Accedé a la biblioteca digital gratuita autorizada por el Centro de Estudiantes con
@@ -269,7 +269,7 @@ export function AutoresSection({ materias, onSelectAutor }: AutoresSectionProps)
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-bordo text-white text-xs font-bold hover:bg-bordo-light transition-colors whitespace-nowrap"
             >
-              Planilla Digital EDI (Drive)
+              Planilla Digital CEP (Drive)
               <ExternalLink size={13} />
             </a>
             <a
@@ -278,7 +278,7 @@ export function AutoresSection({ materias, onSelectAutor }: AutoresSectionProps)
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-paper border border-ink/12 text-ink text-xs font-bold hover:border-bordo hover:text-bordo transition-colors whitespace-nowrap"
             >
-              Portal EDI
+              Portal CEP
               <ExternalLink size={12} />
             </a>
           </div>

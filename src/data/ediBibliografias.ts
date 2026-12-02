@@ -186,7 +186,7 @@ export function getEdiLinkForCatedra(
   if (materia.ciclo === 'CBC') {
     return {
       url: EDI_CBC_DRIVE_URL,
-      label: 'Apuntes CBC (EDI)'
+      label: 'Apuntes CBC (CEP)'
     };
   }
 
@@ -199,6 +199,6 @@ export function getEdiLinkForCatedra(
 
   return {
     url,
-    label: 'Apuntes EDI (Drive)'
+    label: 'Apuntes CEP (Drive)'
   };
 }

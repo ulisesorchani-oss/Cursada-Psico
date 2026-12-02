@@ -131,7 +131,7 @@ const RESOURCES: TesisResource[] = [
   },
   {
     title: 'Curso completo: Cómo hacer una Tesis',
-    source: 'EDI Psicología UBA',
+    source: 'Centro de Estudiantes (CEP)',
     format: 'Playlist YouTube',
     description:
       'Videos orientativos publicados por el Centro de Estudiantes para despejar dudas sobre tema, metodología y escritura.',
@@ -140,7 +140,7 @@ const RESOURCES: TesisResource[] = [
   },
   {
     title: 'Calendario de Tesis de Grado',
-    source: 'EDI Psicología UBA',
+    source: 'Centro de Estudiantes (CEP)',
     format: 'Guía online',
     description:
       'Fechas límite de entrega de notas administrativas y turnos de defensa actualizados.',
@@ -223,7 +223,7 @@ export function TesisSection() {
               Tesis de Licenciatura
             </h2>
             <p className="text-sm sm:text-base text-muted mt-2 max-w-2xl leading-relaxed">
-              Información oficial de la Facultad de Psicología UBA, guía de EDI y recursos prácticos
+              Información oficial de la Facultad de Psicología UBA, guía del CEP y recursos prácticos
               de escritura y defensa compartidos con autorización estudiantil.
             </p>
           </div>
@@ -244,7 +244,7 @@ export function TesisSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-paper border border-ink/12 text-ink text-xs font-bold hover:border-bordo hover:text-bordo transition-colors whitespace-nowrap"
             >
-              ¿Qué es la Tesis? (EDI)
+              ¿Qué es la Tesis? (CEP)
               <ExternalLink size={12} />
             </a>
           </div>
@@ -541,7 +541,7 @@ export function TesisSection() {
                     rel="noopener noreferrer"
                     className="font-semibold text-ink hover:text-bordo hover:underline"
                   >
-                    EDI Psicología UBA
+                    Centro de Estudiantes (CEP)
                   </a>
                 </p>
               </div>

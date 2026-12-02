@@ -5,11 +5,17 @@ import {
   Library,
   ChevronDown,
   BookOpen,
-  ChevronRight
+  ChevronRight,
+  MapPin
 } from 'lucide-react';
 import { Materia, Catedra, BibliografiaItem } from '../constants';
 import { AutorProfile, findAutorByBibName } from '../data/autores';
 import { EDI_SHEET_URL, getEdiLinkForCatedra } from '../data/ediBibliografias';
+import {
+  extractDatosRapidos,
+  formatEnfoque,
+  formatEvaluacion
+} from '../lib/formatCatedraText';
 import { cn } from '../lib/utils';
 
 interface MateriaCatedrasPanelProps {
@@ -90,13 +96,24 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
     activeCatedraIdx < materia.catedras.length ? activeCatedraIdx : 0;
   const activeCatedra = materia.catedras[safeIdx];
 
-  const { obligatoria, complementaria, obligatoriaGroups, hasUnitGroups } = useMemo(() => {
+  const {
+    obligatoria,
+    complementaria,
+    obligatoriaGroups,
+    hasUnitGroups,
+    datosRapidos,
+    formattedEnfoque,
+    formattedEvaluacion
+  } = useMemo(() => {
     if (!activeCatedra) {
       return {
         obligatoria: [] as BibliografiaItem[],
         complementaria: [] as BibliografiaItem[],
         obligatoriaGroups: [] as BibGroup[],
-        hasUnitGroups: false
+        hasUnitGroups: false,
+        datosRapidos: {},
+        formattedEnfoque: null,
+        formattedEvaluacion: null
       };
     }
     const obl = activeCatedra.bibliografia.filter((b) => b.tipo === 'Obligatoria');
@@ -107,7 +124,10 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
       obligatoria: obl,
       complementaria: comp,
       obligatoriaGroups: groups,
-      hasUnitGroups: hasUnits
+      hasUnitGroups: hasUnits,
+      datosRapidos: extractDatosRapidos(activeCatedra),
+      formattedEnfoque: formatEnfoque(activeCatedra.enfoque, activeCatedra.sedes),
+      formattedEvaluacion: formatEvaluacion(activeCatedra.evaluacion)
     };
   }, [activeCatedra]);
 
@@ -115,6 +135,17 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
 
   const oblSectionKey = `${materia.id}-${safeIdx}-obl`;
   const compSectionKey = `${materia.id}-${safeIdx}-comp`;
+  const enfoqueSectionKey = `${materia.id}-${safeIdx}-enfoque`;
+  const sedesSectionKey = `${materia.id}-${safeIdx}-sedes`;
+  const evalSectionKey = `${materia.id}-${safeIdx}-eval`;
+
+  const isEnfoqueExpanded = Boolean(openSections[enfoqueSectionKey]);
+  const isSedesExpanded = Boolean(openSections[sedesSectionKey]);
+  const isEvalExpanded = Boolean(openSections[evalSectionKey]);
+
+  const hasDatosRapidos = Boolean(
+    datosRapidos.cursada || datosRapidos.asistencia || datosRapidos.promocion
+  );
 
   // Long or unit-structured syllabi start collapsed to avoid scroll walls; short lists stay open by default
   const defaultOblOpen = !hasUnitGroups && obligatoria.length <= 6;
@@ -198,7 +229,7 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
   };
 
   return (
-    <div className="lg:col-span-5">
+    <div className="lg:col-span-6">
       <div className="flex items-center justify-between gap-2 mb-4">
         <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-violeta flex items-center gap-2">
           <Users size={15} />
@@ -330,27 +361,211 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
             )}
           </div>
 
-          {/* Enfoque & Evaluación Summary (when syllabus metadata is loaded) */}
-          {(activeCatedra.enfoque || activeCatedra.evaluacion) && (
-            <div className="pt-3.5 border-t border-ink/8 space-y-3">
-              {activeCatedra.enfoque && (
-                <div>
-                  <p className="text-[11px] font-bold text-ink mb-1">Enfoque del programa</p>
-                  <p className="text-xs text-muted leading-relaxed">
-                    {activeCatedra.enfoque}
-                  </p>
-                </div>
+          {/* Conservative Datos Rápidos Strip (only displays verified facts) */}
+          {hasDatosRapidos && (
+            <div className="pt-3.5 border-t border-ink/8">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5">
+                Datos rápidos
+              </p>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink tabular-nums leading-relaxed">
+                {datosRapidos.cursada && (
+                  <span className="font-semibold">{datosRapidos.cursada}</span>
+                )}
+                {datosRapidos.cursada && (datosRapidos.asistencia || datosRapidos.promocion) && (
+                  <span aria-hidden="true" className="text-ink/25">
+                    ·
+                  </span>
+                )}
+                {datosRapidos.asistencia && (
+                  <span className="font-medium text-ink/85">{datosRapidos.asistencia}</span>
+                )}
+                {datosRapidos.asistencia && datosRapidos.promocion && (
+                  <span aria-hidden="true" className="text-ink/25">
+                    ·
+                  </span>
+                )}
+                {datosRapidos.promocion && (
+                  <span className="font-semibold text-bordo">{datosRapidos.promocion}</span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Enfoque del programa (breathable lead + collapsible continuation) */}
+          {formattedEnfoque && (
+            <div className="pt-3.5 border-t border-ink/8 space-y-2.5">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-ink">
+                Enfoque del programa
+              </p>
+
+              <p className="text-xs sm:text-[13px] text-ink/85 leading-relaxed">
+                {formattedEnfoque.lead}
+              </p>
+
+              {formattedEnfoque.extraParagraphs.length > 0 && (
+                <>
+                  {isEnfoqueExpanded && (
+                    <div className="space-y-2.5 pt-0.5">
+                      {formattedEnfoque.extraParagraphs.map((paragraph, pIdx) => (
+                        <p
+                          key={pIdx}
+                          className="text-xs sm:text-[13px] text-muted leading-relaxed"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(enfoqueSectionKey, isEnfoqueExpanded)}
+                    aria-expanded={isEnfoqueExpanded}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-bordo hover:text-violeta transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordo/40 rounded"
+                  >
+                    <span>
+                      {isEnfoqueExpanded
+                        ? 'Mostrar resumen'
+                        : `Leer programa completo (+${formattedEnfoque.extraParagraphs.length} ${
+                            formattedEnfoque.extraParagraphs.length === 1 ? 'bloque' : 'bloques'
+                          })`}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      className={cn(
+                        'transition-transform duration-150',
+                        isEnfoqueExpanded && 'rotate-180'
+                      )}
+                    />
+                  </button>
+                </>
               )}
-              {activeCatedra.evaluacion && (
-                <div>
-                  <p className="text-[11px] font-bold text-ink mb-1">Cursada y evaluación</p>
-                  <p className="text-xs text-muted leading-relaxed">
-                    {activeCatedra.evaluacion}
-                  </p>
+            </div>
+          )}
+
+          {/* Dedicated collapsible Sedes y dispositivos (especially in Prácticas) */}
+          {formattedEnfoque && formattedEnfoque.sedesItems.length > 0 && (
+            <div className="pt-3 border-t border-ink/8">
+              <button
+                type="button"
+                onClick={() => toggleSection(sedesSectionKey, isSedesExpanded)}
+                aria-expanded={isSedesExpanded}
+                className="w-full flex items-center justify-between gap-3 py-1 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordo/40 rounded-lg"
+              >
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase font-bold text-ink tracking-wide">
+                    <MapPin size={12} className="text-bordo shrink-0" />
+                    Sedes y dispositivos
+                  </span>
+                  <span className="block text-[11px] text-muted tabular-nums mt-0.5">
+                    {formattedEnfoque.sedesItems.length}{' '}
+                    {formattedEnfoque.sedesItems.length === 1
+                      ? 'institución'
+                      : 'instituciones / sedes'}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-bordo shrink-0">
+                  <span>{isSedesExpanded ? 'Ocultar' : 'Ver sedes'}</span>
+                  <ChevronDown
+                    size={15}
+                    className={cn(
+                      'transition-transform duration-200',
+                      isSedesExpanded && 'rotate-180'
+                    )}
+                  />
+                </span>
+              </button>
+
+              {isSedesExpanded && (
+                <div className="mt-2.5 space-y-2">
+                  {formattedEnfoque.sedesIntro && (
+                    <p className="text-[11px] text-muted leading-relaxed">
+                      {formattedEnfoque.sedesIntro}:
+                    </p>
+                  )}
+                  <ul className="space-y-1.5 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
+                    {formattedEnfoque.sedesItems.map((sede, sIdx) => (
+                      <li
+                        key={sIdx}
+                        className="text-xs text-ink/85 leading-relaxed flex items-start gap-2"
+                      >
+                        <span className="text-bordo/70 font-bold select-none" aria-hidden="true">
+                          ·
+                        </span>
+                        <span>{sede}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
           )}
+
+          {/* Structured Cursada y evaluación */}
+          {formattedEvaluacion && formattedEvaluacion.items.length > 0 && (() => {
+            const evalItems = formattedEvaluacion.items;
+            const totalEvalChars = evalItems.reduce(
+              (acc, it) => acc + it.text.length + (it.label?.length ?? 0),
+              0
+            );
+            const canCollapseEval =
+              evalItems.length > 2 || (evalItems.length === 2 && totalEvalChars > 400);
+            const collapsedCount = evalItems.length === 2 ? 1 : 2;
+            const visibleEvalItems =
+              canCollapseEval && !isEvalExpanded ? evalItems.slice(0, collapsedCount) : evalItems;
+            const hiddenCount = evalItems.length - visibleEvalItems.length;
+
+            return (
+              <div className="pt-3.5 border-t border-ink/8 space-y-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-ink">
+                  Cursada y evaluación
+                </p>
+
+                <ul className="space-y-2">
+                  {visibleEvalItems.map((item, eIdx) => (
+                    <li
+                      key={eIdx}
+                      className="text-xs sm:text-[13px] text-muted leading-relaxed flex items-start gap-2"
+                    >
+                      <span className="text-bordo font-bold select-none" aria-hidden="true">
+                        •
+                      </span>
+                      <span>
+                        {item.label && (
+                          <strong className="text-ink font-semibold">{item.label}: </strong>
+                        )}
+                        {item.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {canCollapseEval && (
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(evalSectionKey, isEvalExpanded)}
+                    aria-expanded={isEvalExpanded}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-bordo hover:text-violeta transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordo/40 rounded"
+                  >
+                    <span>
+                      {isEvalExpanded
+                        ? 'Mostrar menos'
+                        : `Ver detalle completo (+${hiddenCount} ${
+                            hiddenCount === 1 ? 'punto' : 'puntos'
+                          })`}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      className={cn(
+                        'transition-transform duration-150',
+                        isEvalExpanded && 'rotate-180'
+                      )}
+                    />
+                  </button>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Collapsible Bibliografía Obligatoria */}
           {obligatoria.length > 0 && (

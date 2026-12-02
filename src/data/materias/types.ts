@@ -20,6 +20,12 @@ export interface BibliografiaItem {
   unidad?: string;
 }
 
+export interface CatedraDatosRapidos {
+  cursada?: string;
+  promocion?: string;
+  asistencia?: string;
+}
+
 export interface Catedra {
   nombre: string;
   titular: string;
@@ -27,4 +33,6 @@ export interface Catedra {
   link?: string;
   enfoque?: string;
   evaluacion?: string;
+  datosRapidos?: CatedraDatosRapidos;
+  sedes?: string[];
 }

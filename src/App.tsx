@@ -120,7 +120,14 @@ export default function App() {
   const [selectedMateriaAutores, setSelectedMateriaAutores] = useState<AutorProfile[]>([]);
   const [approvedIds, setApprovedIds] = useState<string[]>(loadApprovedIds);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showFullDescripcion, setShowFullDescripcion] = useState(false);
+  const [showAllObjetivos, setShowAllObjetivos] = useState(false);
   const deepLinkResolvedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    setShowFullDescripcion(false);
+    setShowAllObjetivos(false);
+  }, [selectedMateria?.id]);
 
   const approvedSet = useMemo(() => new Set(approvedIds), [approvedIds]);
 
@@ -1282,7 +1289,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 32, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-5xl max-h-[92vh] sm:max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-bordo/10"
+              className="relative w-full max-w-6xl max-h-[92vh] sm:max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-bordo/10"
             >
               {/* Sticky Modal Header */}
               <div className="px-5 sm:px-8 md:px-10 pt-5 sm:pt-7 pb-4 border-b border-ink/8 flex items-start justify-between gap-4 bg-white shrink-0">
@@ -1343,27 +1350,81 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
                   {/* Left Column */}
-                  <div className="lg:col-span-7 space-y-8">
+                  <div className="lg:col-span-6 space-y-8">
                     <section>
                       <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-bordo mb-3 flex items-center gap-2">
                         <Info size={15} />
                         Descripción
                       </h3>
-                      <p className="text-muted leading-relaxed text-sm sm:text-base">
-                        {selectedMateria.descripcion}
-                      </p>
+                      {(() => {
+                        const paragraphs = selectedMateria.descripcion
+                          .split(/\n{2,}/)
+                          .map((p) => p.trim())
+                          .filter(Boolean);
+                        const isMultiParagraph = paragraphs.length > 1;
+                        const isLongSingle =
+                          !isMultiParagraph && selectedMateria.descripcion.length > 320;
+                        const isCollapsible = isMultiParagraph || isLongSingle;
+
+                        return (
+                          <div className="space-y-2.5">
+                            {isMultiParagraph ? (
+                              (showFullDescripcion ? paragraphs : paragraphs.slice(0, 1)).map(
+                                (para, idx) => (
+                                  <p
+                                    key={idx}
+                                    className="text-muted leading-relaxed text-sm sm:text-base"
+                                  >
+                                    {para}
+                                  </p>
+                                )
+                              )
+                            ) : (
+                              <p
+                                className={cn(
+                                  'text-muted leading-relaxed text-sm sm:text-base',
+                                  isLongSingle && !showFullDescripcion && 'line-clamp-4'
+                                )}
+                              >
+                                {selectedMateria.descripcion}
+                              </p>
+                            )}
+
+                            {isCollapsible && (
+                              <button
+                                type="button"
+                                onClick={() => setShowFullDescripcion((prev) => !prev)}
+                                aria-expanded={showFullDescripcion}
+                                className="inline-flex items-center gap-1 text-xs font-bold text-bordo hover:text-violeta transition-colors cursor-pointer whitespace-nowrap"
+                              >
+                                {showFullDescripcion ? 'Mostrar menos' : 'Leer descripción completa'}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </section>
 
                     {selectedMateria.objetivos.length > 0 && (
                       <section>
-                        <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-bordo mb-3 flex items-center gap-2">
-                          <GraduationCap size={15} />
-                          Objetivos
-                        </h3>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-bordo flex items-center gap-2">
+                            <GraduationCap size={15} />
+                            Objetivos
+                          </h3>
+                          {selectedMateria.objetivos.length > 4 && (
+                            <span className="text-[11px] font-medium text-muted tabular-nums">
+                              {selectedMateria.objetivos.length} en total
+                            </span>
+                          )}
+                        </div>
                         <ul className="space-y-2.5">
-                          {selectedMateria.objetivos.map((obj, idx) => (
+                          {(showAllObjetivos
+                            ? selectedMateria.objetivos
+                            : selectedMateria.objetivos.slice(0, 4)
+                          ).map((obj, idx) => (
                             <li
                               key={idx}
                               className="text-sm text-ink flex items-start gap-3 p-3.5 rounded-xl bg-paper border border-ink/6"
@@ -1375,6 +1436,18 @@ export default function App() {
                             </li>
                           ))}
                         </ul>
+                        {selectedMateria.objetivos.length > 4 && (
+                          <button
+                            type="button"
+                            onClick={() => setShowAllObjetivos((prev) => !prev)}
+                            aria-expanded={showAllObjetivos}
+                            className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-bordo hover:text-violeta transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            {showAllObjetivos
+                              ? 'Mostrar menos objetivos'
+                              : `Ver todos los objetivos (${selectedMateria.objetivos.length})`}
+                          </button>
+                        )}
                       </section>
                     )}
 
@@ -1458,7 +1531,7 @@ export default function App() {
                   {/* Right Column: Cátedras (segmented tabs + collapsible syllabus) */}
                   <React.Suspense
                     fallback={
-                      <div className="lg:col-span-5 h-64 rounded-2xl bg-paper border border-ink/6 animate-pulse" />
+                      <div className="lg:col-span-6 h-64 rounded-2xl bg-paper border border-ink/6 animate-pulse" />
                     }
                   >
                     <MateriaCatedrasPanel

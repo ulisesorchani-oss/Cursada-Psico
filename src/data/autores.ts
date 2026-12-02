@@ -174,8 +174,8 @@ const AUTORES_RAW: AutorProfile[] = [
     ],
     ediRecursos: [
       {
-        label: 'Obras Completas (Tomos 1 al 23) · Drive EDI',
-        detalle: 'Carpeta digital gratuita autorizada por el Centro de Estudiantes (EDI – CEP).',
+        label: 'Obras Completas (Tomos 1 al 23) · Drive CEP',
+        detalle: 'Carpeta digital gratuita del Centro de Estudiantes (CEP).',
         url: EDI_RECURSOS_AUTORES.freudObrasCompletas
       }
     ]
@@ -276,13 +276,13 @@ const AUTORES_RAW: AutorProfile[] = [
     ],
     ediRecursos: [
       {
-        label: 'Seminarios (-1 al 27) y Escritos · Drive EDI',
-        detalle: 'Carpeta digital gratuita del Centro de Estudiantes (EDI – CEP).',
+        label: 'Seminarios (-1 al 27) y Escritos · Drive CEP',
+        detalle: 'Carpeta digital gratuita del Centro de Estudiantes (CEP).',
         url: EDI_RECURSOS_AUTORES.lacanSeminariosEscritos
       },
       {
-        label: 'Diccionario de Topología Lacaniana · PDF EDI',
-        detalle: 'Recurso digital gratuito del EDI – CEP.',
+        label: 'Diccionario de Topología Lacaniana · PDF CEP',
+        detalle: 'Recurso digital gratuito del Centro de Estudiantes (CEP).',
         url: EDI_RECURSOS_AUTORES.lacanTopologia
       }
     ]
@@ -633,8 +633,8 @@ const AUTORES_RAW: AutorProfile[] = [
     ],
     ediRecursos: [
       {
-        label: 'Diccionario de Psicoanálisis · PDF EDI',
-        detalle: 'Acceso directo desde la biblioteca digital gratuita del EDI – CEP.',
+        label: 'Diccionario de Psicoanálisis · PDF CEP',
+        detalle: 'Acceso directo desde la biblioteca digital gratuita del Centro de Estudiantes (CEP).',
         url: EDI_RECURSOS_AUTORES.laplancheDiccionario
       }
     ]
@@ -1378,13 +1378,13 @@ const AUTORES_RAW: AutorProfile[] = [
     ],
     ediRecursos: [
       {
-        label: 'Clinical Handbook · PDF EDI',
-        detalle: 'Manual clínico disponible en la biblioteca digital del EDI – CEP.',
+        label: 'Clinical Handbook · PDF CEP',
+        detalle: 'Manual clínico disponible en la biblioteca digital del Centro de Estudiantes (CEP).',
         url: EDI_RECURSOS_AUTORES.barlowClinicalHandbook
       },
       {
-        label: 'Protocolo Unificado · PDF EDI',
-        detalle: 'Guía terapéutica transdiagnóstica disponible en EDI – CEP.',
+        label: 'Protocolo Unificado · PDF CEP',
+        detalle: 'Guía terapéutica transdiagnóstica disponible en la biblioteca digital del CEP.',
         url: EDI_RECURSOS_AUTORES.barlowProtocoloUnificado
       }
     ]

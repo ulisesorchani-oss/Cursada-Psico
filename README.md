@@ -33,7 +33,7 @@ Portal web interactivo e independiente pensado para estudiantes e ingresantes de
   - *Desarrollo y Cognición* (15)
   - *TCC y Neurociencias* (12)
   - *Sistémica y Humanista* (8)
-- **Bibliografía Digital Gratuita (EDI – CEP):** integración con los enlaces oficiales y gratuitos autorizados por el Centro de Estudiantes (Drive por cátedra, Obras Completas de Freud, Seminarios y Escritos de Lacan, Diccionario de Laplanche y Pontalis, manuales de Barlow y DSM-5) más enlace directo al PDF oficial vigente de cada cátedra en `academica.psi.uba.ar`.
+- **Bibliografía Digital Gratuita (CEP):** integración con los enlaces oficiales y gratuitos del Centro de Estudiantes de Psicología (Drive por cátedra, Obras Completas de Freud, Seminarios y Escritos de Lacan, Diccionario de Laplanche y Pontalis, manuales de Barlow y DSM-5) más enlace directo al PDF oficial vigente de cada cátedra en `academica.psi.uba.ar`.
 - **Tips de Estudio, Tesis de Licenciatura y FAQ:** recomendaciones de cursada según perfil de materia, recorrido orientativo para el requisito de Tesis con acceso al Drive compartido con autorización de Magalí (`@maga.creaycomunica`), y respuestas a las dudas más comunes de la facultad.
 - **Búsqueda instantánea, carga progresiva y enlaces compartibles:** buscá por materia, docente, código, autor, concepto u obra con *code-splitting* y *lazy loading* por ciclo y sección, y compartí fichas directamente mediante parámetros de URL (`?materia=<id>` y `?autor=<id>`).
 
@@ -139,5 +139,5 @@ Las mejoras de programas, nuevas cátedras, actualizaciones de bibliografía o p
 ## Aviso legal y derechos de autor
 
 - **Portal independiente:** este sitio es un proyecto informativo comunitario sin afiliación institucional oficial con la Facultad de Psicología ni con la Universidad de Buenos Aires. Para trámites, fechas e inscripciones consultá siempre el [Sistema Académico](http://academica.psi.uba.ar/) y la web oficial de la Facultad.
-- **Propiedad intelectual:** este repositorio **no aloja libros ni PDFs protegidos por derechos de autor**. Todo acceso a bibliografía digital se realiza exclusivamente mediante enlaces externos a carpetas públicas gratuitas autorizadas por el Centro de Estudiantes (EDI – CEP), programas oficiales publicados por la Facultad y recursos compartidos con permiso explícito de sus autores.
+- **Propiedad intelectual:** este repositorio **no aloja libros ni PDFs protegidos por derechos de autor**. Todo acceso a bibliografía digital se realiza exclusivamente mediante enlaces externos a carpetas públicas gratuitas del Centro de Estudiantes (CEP), programas oficiales publicados por la Facultad y recursos compartidos con permiso explícito de sus autores.
 - **Licencia:** el código fuente de este proyecto se distribuye bajo la [Licencia MIT](./LICENSE) (la licencia aplica exclusivamente al código y no a los programas oficiales ni a los recursos externos enlazados).

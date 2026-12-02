@@ -342,7 +342,7 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
                     href={ediLink.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="Bibliografía digital gratuita autorizada por el Centro de Estudiantes (EDI – CEP)"
+                    title="Bibliografía digital gratuita del Centro de Estudiantes (CEP)"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-violeta hover:text-white hover:bg-violeta transition-colors bg-violeta/8 px-3.5 py-1.5 rounded-full whitespace-nowrap"
                   >
                     <Library size={12} />
@@ -789,7 +789,7 @@ export const MateriaCatedrasPanel: React.FC<MateriaCatedrasPanelProps> = ({
           >
             <span className="inline-flex items-center gap-2">
               <Library size={14} className="shrink-0" />
-              Consultar planilla de Bibliografía Digital (EDI – CEP)
+              Consultar planilla de Bibliografía Digital (CEP)
             </span>
             <ExternalLink size={13} className="shrink-0" />
           </a>

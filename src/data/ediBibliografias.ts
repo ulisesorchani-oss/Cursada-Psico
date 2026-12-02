@@ -45,7 +45,11 @@ const PLAN_2026_TO_EDI_CODE: Record<string, string> = {
   '574': '114', // Psicología Clínica y Psicoterapias I - Cát. I (Muraro)
   '575': '115', // Psicología Clínica y Psicoterapias I - Cát. II (Vázquez)
   '570': '70', // Psicología Clínica y Psicoterapias II - Cát. I (Etchevers)
-  '571': '634' // Psicología Clínica y Psicoterapias II - Cát. II (Keegan)
+  '571': '634', // Psicología Clínica y Psicoterapias II - Cát. II (Keegan)
+  '835': '676', // Requisito Idioma: Inglés Módulo I - Cát. I (Mazzei)
+  '838': '677', // Requisito Idioma: Francés Módulo I (Miñones)
+  '836': '678', // Requisito Idioma: Inglés Módulo II - Cát. I (Mazzei)
+  '839': '679' // Requisito Idioma: Francés Módulo II (Miñones)
 };
 
 /**

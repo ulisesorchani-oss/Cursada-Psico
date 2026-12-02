@@ -1,6 +1,6 @@
 # Psicología UBA – Guía Académica y Plan de Estudios
 
-Portal web interactivo e independiente pensado para estudiantes e ingresantes de la **Licenciatura en Psicología de la Universidad de Buenos Aires (UBA)**. Reúne el plan de estudios completo actualizado a **2026** (141 espacios curriculares, 163 cátedras y más de 7.500 referencias bibliográficas oficiales), correlativas, seguimiento de avance, brújula vocacional (*Descubrite*), bibliografía digital autorizada, guía de tesis, preguntas frecuentes y una biblioteca conceptual de **148 autores troncales**.
+Portal web interactivo e independiente pensado para estudiantes e ingresantes de la **Licenciatura en Psicología de la Universidad de Buenos Aires (UBA)**. Reúne el plan de estudios completo actualizado a **2026** (143 espacios curriculares, 169 cátedras y más de 7.600 referencias bibliográficas oficiales), correlativas, seguimiento de avance, brújula vocacional (*Descubrite*), bibliografía digital autorizada, guía de tesis, preguntas frecuentes y una biblioteca conceptual de **149 autores troncales**.
 
 🔗 **Sitio en producción:** [cursadapsicouba.vercel.app](https://cursadapsicouba.vercel.app)
 
@@ -14,13 +14,14 @@ Portal web interactivo e independiente pensado para estudiantes e ingresantes de
 
 ## Funcionalidades principales
 
-- **Plan de Estudios completo – oferta vigente 2026 (141 espacios curriculares · 163 cátedras · 7.554 referencias bibliográficas):**
+- **Plan de Estudios completo – oferta vigente 2026 (143 espacios curriculares · 169 cátedras · 7.642 referencias bibliográficas):**
   - **CBC:** 6 materias
   - **Ciclo de Formación General:** 15 materias obligatorias (30 cátedras) + 18 electivas (programas oficiales 2026)
   - **Ciclo de Formación Profesional:** 7 materias obligatorias (14 cátedras) + 33 electivas (programas oficiales 2026)
   - **Prácticas Profesionales y de Investigación (oferta 2026):** 62 ofertas completas con programas oficiales, dispositivos/sedes, evaluación y bibliografía:
     - *Prácticas Profesionales (57):* Área Clínica (30), Área Social Comunitaria (17), Área Justicia (5), Área Educacional (3) y Área Trabajo (2)
     - *Prácticas de Investigación (5)*
+  - **Requisito Idioma (oferta 2026):** 2 módulos obligatorios (Módulo I y Módulo II) con sus 6 cátedras oficiales — Inglés Cát. I (Mazzei), Inglés Cát. II (Banfi) y Francés (Miñones) — integrados tanto en el explorador como en el diagrama de flujo.
 - **Seguimiento de carrera, mapa de correlativas y heatmap de carga:** marcá tus materias aprobadas (guardado localmente en `localStorage`), consultá tu progreso por ciclo con exportación a CSV, explorá visualmente la red de correlatividades y visualizá la carga académica del plan con D3.
 - **Descubrite (brújula académica interactiva):** cuestionario de 24 ítems en 3 bloques que calcula tu afinidad con 8 ejes de la carrera y recomienda electivas, prácticas, cátedras y autores afines.
 - **Biblioteca Conceptual de 148 Autores Troncales:** fichas detalladas con biografía, aportes principales, conceptos clave para rendir, obras esenciales, red navegable de influencias y vínculo directo con las materias del plan donde se estudia cada autor, organizadas en 8 corrientes:

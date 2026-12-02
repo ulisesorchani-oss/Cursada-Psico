@@ -7,6 +7,7 @@ import { FORMACION_PROFESIONAL_MATERIAS } from './data/materias/formacionProfesi
 import { ELECTIVAS_GENERAL_MATERIAS } from './data/materias/electivasGeneral';
 import { ELECTIVAS_PROFESIONAL_MATERIAS } from './data/materias/electivasProfesional';
 import { PRACTICAS_MATERIAS } from './data/materias/practicas';
+import { IDIOMAS_MATERIAS } from './data/materias/idiomas';
 
 export const PLAN_ESTUDIOS: Materia[] = [
   ...CBC_MATERIAS,
@@ -14,5 +15,6 @@ export const PLAN_ESTUDIOS: Materia[] = [
   ...FORMACION_PROFESIONAL_MATERIAS,
   ...ELECTIVAS_GENERAL_MATERIAS,
   ...ELECTIVAS_PROFESIONAL_MATERIAS,
-  ...PRACTICAS_MATERIAS
+  ...PRACTICAS_MATERIAS,
+  ...IDIOMAS_MATERIAS
 ];

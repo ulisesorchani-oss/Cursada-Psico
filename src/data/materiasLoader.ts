@@ -719,6 +719,16 @@ export const MATERIA_CATALOG_INDEX: readonly MateriaIndexEntry[] = [
     "id": "investigacion-clinica-prevencion-primera-infancia",
     "ciclo": "Prácticas",
     "nombre": "Investigación Clínica y Prevención en los Tiempos de la Primera Infancia"
+  },
+  {
+    "id": "req-idioma-1",
+    "ciclo": "Requisito Idioma",
+    "nombre": "Requisito Idioma: Módulo I (Inglés / Francés)"
+  },
+  {
+    "id": "req-idioma-2",
+    "ciclo": "Requisito Idioma",
+    "nombre": "Requisito Idioma: Módulo II (Inglés / Francés)"
   }
 ];
 
@@ -728,7 +738,8 @@ const ORDERED_CYCLES: readonly Materia['ciclo'][] = [
   'Electivas General',
   'Formación Profesional',
   'Electivas Profesional',
-  'Prácticas'
+  'Prácticas',
+  'Requisito Idioma'
 ];
 
 function normalizeKey(value: string): string {
@@ -813,6 +824,10 @@ async function fetchCycleChunk(cycle: string): Promise<Materia[]> {
         ...socialComunitaria.PRACTICAS_SOCIAL_COMUNITARIA_MATERIAS,
         ...investigacion.PRACTICAS_INVESTIGACION_MATERIAS
       ];
+    }
+    case 'Requisito Idioma': {
+      const mod = await import('./materias/idiomas');
+      return mod.IDIOMAS_MATERIAS;
     }
     default:
       return [];

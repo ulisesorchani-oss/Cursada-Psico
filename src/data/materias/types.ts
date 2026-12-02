@@ -2,7 +2,7 @@ export interface Materia {
   id: string;
   nombre: string;
   año: number;
-  ciclo: 'CBC' | 'Formación General' | 'Formación Profesional' | 'Electivas General' | 'Electivas Profesional' | 'Prácticas';
+  ciclo: 'CBC' | 'Formación General' | 'Formación Profesional' | 'Electivas General' | 'Electivas Profesional' | 'Prácticas' | 'Requisito Idioma';
   cuatrimestre: 1 | 2 | 'Anual';
   descripcion: string;
   objetivos: string[];

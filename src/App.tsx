@@ -62,13 +62,18 @@ const TipsDeEstudio = React.lazy(() =>
 
 const STORAGE_KEY = 'psi_uba_aprobadas_v1';
 
-const CYCLES = [
+const PROGRESS_CYCLES = [
   'CBC',
   'Formación General',
   'Electivas General',
   'Formación Profesional',
   'Electivas Profesional',
   'Prácticas'
+] as const;
+
+const CYCLES = [
+  ...PROGRESS_CYCLES,
+  'Requisito Idioma'
 ] as const;
 
 function normalizeText(value?: string): string {
@@ -783,7 +788,7 @@ export default function App() {
           <ProgressChart
             materias={loadedMaterias}
             catalogIndex={MATERIA_CATALOG_INDEX}
-            cycles={CYCLES}
+            cycles={PROGRESS_CYCLES}
             approvedSet={approvedSet}
             selectedCycle={selectedCycle}
             onlyApprovedFilter={onlyApprovedFilter}

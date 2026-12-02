@@ -295,7 +295,22 @@ export function CurriculumFlowchart({
 
   const completedReqSet = useMemo(() => new Set(completedReqs), [completedReqs]);
 
+  const isIdiomaReq = (id: string) => id === 'req-idioma-1' || id === 'req-idioma-2';
+
   const toggleRequirement = (id: string) => {
+    if (isIdiomaReq(id)) {
+      const currentlyDone = approvedSet.has(id) || completedReqSet.has(id);
+      if (currentlyDone) {
+        if (approvedSet.has(id)) onToggleApproved(id);
+        if (completedReqSet.has(id)) {
+          setCompletedReqs((prev) => prev.filter((item) => item !== id));
+        }
+      } else {
+        onToggleApproved(id);
+        setCompletedReqs((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      }
+      return;
+    }
     setCompletedReqs((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
@@ -352,7 +367,12 @@ export function CurriculumFlowchart({
 
   const isNodeApproved = (node: FlowNode): boolean => {
     if (node.kind === 'materia') return approvedSet.has(node.id);
-    if (node.kind === 'requirement') return completedReqSet.has(node.id);
+    if (node.kind === 'requirement') {
+      if (isIdiomaReq(node.id)) {
+        return approvedSet.has(node.id) || completedReqSet.has(node.id);
+      }
+      return completedReqSet.has(node.id);
+    }
     if (node.kind === 'slot') {
       return (slotCounts[node.id] ?? 0) >= (node.requiredCount ?? 1);
     }
@@ -482,7 +502,7 @@ export function CurriculumFlowchart({
   }, [activeId, nodeMap, prereqMap, unlocksMap]);
 
   const activeNode = activeId ? nodeMap.get(activeId) ?? null : null;
-  const activeMateria = activeNode?.kind === 'materia' ? materiaMap.get(activeNode.id) ?? null : null;
+  const activeMateria = activeNode ? materiaMap.get(activeNode.id) ?? null : null;
 
   const openLightbox = () => {
     setZoom(1);
@@ -735,14 +755,24 @@ export function CurriculumFlowchart({
                           onClick={() => toggleRequirement(activeNode.id)}
                           className={cn(
                             'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors whitespace-nowrap',
-                            completedReqSet.has(activeNode.id)
+                            isNodeApproved(activeNode)
                               ? 'bg-emerald-700 border-emerald-700 text-white'
                               : 'bg-white border-ink/15 text-ink hover:border-bordo hover:text-bordo'
                           )}
                         >
                           <Check size={13} />
-                          {completedReqSet.has(activeNode.id) ? 'Cumplido' : 'Marcar cumplido'}
+                          {isNodeApproved(activeNode) ? 'Cumplido' : 'Marcar cumplido'}
                         </button>
+                        {activeMateria && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenMateria(activeMateria)}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-bordo text-white hover:bg-bordo-light transition-colors whitespace-nowrap"
+                          >
+                            <BookOpen size={13} />
+                            Ver programas (Inglés / Francés)
+                          </button>
+                        )}
                         {activeNode.id === 'req-tesis' && (
                           <button
                             type="button"
@@ -1044,9 +1074,13 @@ export function CurriculumFlowchart({
                               ? approved
                                 ? 'Cumplido · Ver guía ↓'
                                 : 'Clic para ver guía y recursos ↓'
-                              : approved
-                                ? 'Cumplido'
-                                : 'Requisito'}
+                              : isIdiomaReq(node.id)
+                                ? approved
+                                  ? 'Cumplido · Inglés / Francés'
+                                  : 'Inglés (I/II) · Francés'
+                                : approved
+                                  ? 'Cumplido'
+                                  : 'Requisito'}
                           </p>
                         )}
                       </div>
@@ -1223,10 +1257,11 @@ export function CurriculumFlowchart({
               Idioma y Tesis
             </h3>
             <p className="text-muted">
-              Para cursar <strong className="text-ink">Idioma I y II</strong> (Inglés o Francés) se
-              requiere tener aprobadas <em>Procesos Psicológicos Básicos</em> y{' '}
-              <em>Psicoanálisis: Freud</em> (Res. CD 17/99). Desde la modificación aplicada a
-              ingresantes de <strong className="text-ink">2011 en adelante</strong> se exige la{' '}
+              Para cursar <strong className="text-ink">Idioma I y II</strong> (Inglés Cát. I/II o
+              Francés) se requiere tener aprobadas <em>Procesos Psicológicos Básicos</em> y{' '}
+              <em>Psicoanálisis: Freud</em> (Res. CD 340/91). Tocá cualquiera de los dos módulos en
+              el mapa para ver sus programas 2026. Desde ingresantes de{' '}
+              <strong className="text-ink">2011 en adelante</strong> también se exige la{' '}
               <strong className="text-ink">Tesis de Licenciatura</strong> (Res. CS 6768/13).
             </p>
           </div>

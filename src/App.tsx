@@ -33,6 +33,7 @@ import { MARQUEE_AUTORES } from './data/marqueeAutores';
 import { cn } from './lib/utils';
 import { ProgressChart, CYCLE_REQUIRED } from './components/ProgressChart';
 import { LazySection } from './components/LazySection';
+import { InstallAppButton } from './components/InstallAppButton';
 import { EDI_SHEET_URL } from './data/ediBibliografias';
 
 const CurriculumFlowchart = React.lazy(() =>
@@ -641,7 +642,7 @@ export default function App() {
             </span>
           </a>
 
-          <div className="flex items-center gap-3.5 sm:gap-7 text-xs font-semibold text-muted">
+          <div className="flex items-center gap-3.5 sm:gap-7 text-xs font-semibold text-muted min-w-0 overflow-x-auto">
             <a href="#plan" className="hover:text-bordo transition-colors whitespace-nowrap">
               Plan de Estudios
             </a>
@@ -688,6 +689,9 @@ export default function App() {
             <a href="#enlaces" className="hidden lg:inline hover:text-bordo transition-colors whitespace-nowrap">
               Enlaces
             </a>
+          </div>
+          <div className="shrink-0">
+            <InstallAppButton variant="nav" />
           </div>
         </div>
       </nav>
@@ -1709,6 +1713,9 @@ export default function App() {
                     <span>Reportar error o sugerencia</span>
                     <ExternalLink size={13} className="shrink-0" />
                   </a>
+                </li>
+                <li>
+                  <InstallAppButton variant="footer" />
                 </li>
               </ul>
             </div>

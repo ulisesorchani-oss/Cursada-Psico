@@ -741,6 +741,7 @@ export const AUTORES_TANDA_6: AutorProfile[] = [
     influencioA: [
       { nombre: 'Wolfgang Köhler', autorId: 'kohler', nota: 'Cofundador de la Escuela de la Gestalt e investigación del insight' },
       { nombre: 'Kurt Lewin', autorId: 'lewin', nota: 'Aplicación de la noción de campo y totalidad a grupos y dinámica social' },
+      { nombre: 'Solomon E. Asch', autorId: 'asch', nota: 'Discípulo en la New School: llevó la Gestalt a la formación de impresiones y la conformidad grupal' },
       { nombre: 'Abraham H. Maslow', autorId: 'maslow', nota: 'Inspiración directa del enfoque holístico humanista' }
     ]
   },
@@ -953,7 +954,7 @@ export const AUTORES_TANDA_6: AutorProfile[] = [
     resumenCorto:
       'Psicólogo social estadounidense célebre por sus experimentos en Yale (1961–1963) sobre la obediencia a la autoridad legítima. Mostró cómo personas comunes pueden infligir daño grave bajo presión situacional ("estado agéntico").',
     biografia:
-      'Discípulo y asistente de Solomon Asch (célebre por sus estudios de conformidad grupal) y conmovido por el juicio a Adolf Eichmann en Jerusalén, Stanley Milgram diseñó en la Universidad de Yale uno de los experimentos más famosos —y éticamente debatidos— de la historia de la psicología.\n\nAl comprobar que alrededor del 65% de participantes comunes obedecía órdenes de aplicar supuestas descargas eléctricas letales a un desconocido, Milgram transformó la Psicología Social y encendió el debate sobre los límites éticos de la investigación con humanos (clave en Psicología Social y en Ética y Derechos Humanos UBA).',
+      'Nacido en el Bronx (Nueva York) en el seno de una familia de inmigrantes judíos provenientes de Hungría y Rumania, discípulo y asistente de Solomon Asch y conmovido por el juicio a Adolf Eichmann en Jerusalén, Stanley Milgram diseñó en la Universidad de Yale uno de los experimentos más famosos —y éticamente debatidos— de la historia de la psicología.\n\nAl comprobar que alrededor del 65% de participantes comunes obedecía órdenes de aplicar supuestas descargas eléctricas letales a un desconocido, Milgram transformó la Psicología Social y encendió el debate sobre los límites éticos de la investigación con humanos (clave en Psicología Social y en Ética y Derechos Humanos UBA).',
     principalesAportes: [
       'Experimentos de "Obediencia a la autoridad" (Yale, 1961–1963): demostraron el peso abrumador del contexto institucional y la autoridad legítima sobre la conciencia moral individual.',
       'Concepto de "estado agéntico": estado psicológico en el que la persona deja de sentirse autora responsable de sus actos y se percibe como mero instrumento ejecutor de una autoridad.',
@@ -990,12 +991,14 @@ export const AUTORES_TANDA_6: AutorProfile[] = [
       }
     ],
     influenciadoPor: [
+      { nombre: 'Solomon E. Asch', autorId: 'asch', nota: 'Mentor en estudios de conformidad grupal e independencia frente a la mayoría' },
       { nombre: 'Kurt Lewin', autorId: 'lewin', nota: 'Fuerza del campo situacional sobre la conducta individual' },
-      { nombre: 'Solomon Asch y Hannah Arendt', nota: 'Conformidad grupal y reflexión sobre la "banalidad del mal"' }
+      { nombre: 'Hannah Arendt', autorId: 'arendt', nota: 'Reflexión sobre la "banalidad del mal" y la obediencia burocrática en el juicio a Eichmann' }
     ],
     influencioA: [
-      { nombre: 'Psicología Social Experimental y Ética de la Investigación', nota: 'Debate sobre obediencia debida, derechos humanos y consentimiento informado' },
-      { nombre: 'Juan Jorge Michel Fariña', autorId: 'michel-farina', nota: 'Análisis ético-clínico de la obediencia y la responsabilidad subjetiva en la UBA' }
+      { nombre: 'Philip G. Zimbardo', autorId: 'zimbardo', nota: 'Compañero de secundaria en el Bronx y continuidad en el estudio del poder situacional (Stanford, 1971)' },
+      { nombre: 'Juan Jorge Michel Fariña', autorId: 'michel-farina', nota: 'Análisis ético-clínico de la obediencia y la responsabilidad subjetiva en la UBA' },
+      { nombre: 'Psicología Social Experimental y Ética de la Investigación', nota: 'Debate sobre obediencia debida, derechos humanos y consentimiento informado' }
     ]
   },
   {

@@ -11,6 +11,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'piaget',
   'vygotsky',
   'hegel',
+  'arendt',
   'pichon-riviere',
   'bleger',
 ]);
@@ -90,8 +91,8 @@ export const AutorAvatar: React.FC<AutorAvatarProps> = ({
         className
       )}
     >
-      {/* Aguada bordó clara a juego con los retratos */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_75%,rgba(107,0,26,0.12),transparent_68%)]" />
+      {/* Aguada dual bordó–violeta clara a juego con la serie de retratos */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_78%,rgba(107,0,26,0.12),transparent_62%),radial-gradient(circle_at_78%_24%,rgba(90,0,153,0.10),transparent_62%)]" />
       {/* Marco interior tipo ex-libris editorial */}
       <div className="absolute inset-1.5 rounded-xl border border-ink/10 pointer-events-none" />
       <span

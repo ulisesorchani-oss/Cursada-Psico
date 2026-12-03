@@ -19,6 +19,7 @@ import {
 import { EDI_SHEET_URL } from '../data/ediBibliografias';
 import { Materia } from '../constants';
 import { cn } from '../lib/utils';
+import { AutorAvatar } from './AutorAvatar';
 
 interface AutoresSectionProps {
   materias: Materia[];
@@ -190,14 +191,24 @@ export function AutoresSection({ materias, onSelectAutor }: AutoresSectionProps)
                   onClick={() => onSelectAutor(autor)}
                   className="group cursor-pointer bg-paper/70 border border-ink/8 p-6 rounded-2xl hover:border-bordo hover:bg-white transition-all hover:shadow-lg hover:shadow-bordo/5 flex flex-col h-full"
                 >
-                  <p className="text-[11px] font-bold tracking-wide text-bordo mb-2">
-                    {autor.corriente} <span aria-hidden="true">·</span>{' '}
-                    <span className="text-muted font-semibold tabular-nums">{autor.fechas}</span>
-                  </p>
+                  <div className="flex items-start gap-3.5 mb-3">
+                    <AutorAvatar
+                      autorId={autor.id}
+                      nombre={autor.nombre}
+                      apellidoCorto={autor.apellidoCorto}
+                      size="card"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-bold tracking-wide text-bordo mb-1 leading-snug">
+                        {autor.corriente} <span aria-hidden="true">·</span>{' '}
+                        <span className="text-muted font-semibold tabular-nums">{autor.fechas}</span>
+                      </p>
 
-                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-ink leading-snug mb-2 group-hover:text-bordo transition-colors">
-                    {autor.nombre}
-                  </h3>
+                      <h3 className="text-lg sm:text-xl font-serif font-bold text-ink leading-snug group-hover:text-bordo transition-colors">
+                        {autor.nombre}
+                      </h3>
+                    </div>
+                  </div>
 
                   <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-3 mb-5">
                     {autor.resumenCorto}

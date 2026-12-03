@@ -95,6 +95,7 @@ self.addEventListener('fetch', (event) => {
   if (
     url.pathname.startsWith('/assets/') ||
     url.pathname.startsWith('/icons/') ||
+    url.pathname.startsWith('/autores/') ||
     url.pathname === '/manifest.webmanifest'
   ) {
     event.respondWith(

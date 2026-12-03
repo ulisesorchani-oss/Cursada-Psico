@@ -19,6 +19,7 @@ import {
   getMateriasForAutor
 } from '../data/autores';
 import { Materia } from '../constants';
+import { AutorAvatar } from './AutorAvatar';
 
 interface AutorModalProps {
   autor: AutorProfile | null;
@@ -110,19 +111,27 @@ export function AutorModal({
           >
             {/* Sticky Header */}
             <div className="px-5 sm:px-8 md:px-10 pt-5 sm:pt-7 pb-4 border-b border-ink/8 flex items-start justify-between gap-4 bg-white shrink-0">
-              <div className="min-w-0">
-                <p className="text-xs font-bold tracking-wide text-bordo mb-1.5">
-                  {autor.corriente} <span aria-hidden="true">·</span>{' '}
-                  <span className="text-violeta tabular-nums">{autor.fechas}</span>{' '}
-                  <span aria-hidden="true">·</span>{' '}
-                  <span className="text-muted font-medium">{autor.origen}</span>
-                </p>
-                <h2
-                  id="modal-autor-title"
-                  className="text-2xl sm:text-4xl font-serif font-bold text-ink leading-tight text-balance"
-                >
-                  {autor.nombre}
-                </h2>
+              <div className="flex items-center gap-4 min-w-0">
+                <AutorAvatar
+                  autorId={autor.id}
+                  nombre={autor.nombre}
+                  apellidoCorto={autor.apellidoCorto}
+                  size="modal"
+                />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold tracking-wide text-bordo mb-1.5">
+                    {autor.corriente} <span aria-hidden="true">·</span>{' '}
+                    <span className="text-violeta tabular-nums">{autor.fechas}</span>{' '}
+                    <span aria-hidden="true">·</span>{' '}
+                    <span className="text-muted font-medium">{autor.origen}</span>
+                  </p>
+                  <h2
+                    id="modal-autor-title"
+                    className="text-2xl sm:text-4xl font-serif font-bold text-ink leading-tight text-balance"
+                  >
+                    {autor.nombre}
+                  </h2>
+                </div>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">

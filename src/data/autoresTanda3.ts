@@ -888,7 +888,8 @@ export const AUTORES_TANDA_3: AutorProfile[] = [
     ],
     influenciadoPor: [
       { nombre: 'José Bleger', autorId: 'bleger', nota: 'Psicología institucional y encuadre independiente' },
-      { nombre: 'Elliott Jaques y Wilfred R. Bion', autorId: 'bion', nota: 'Enfoque socioanalítico del Instituto Tavistock' }
+      { nombre: 'Elliott Jaques', autorId: 'jaques', nota: 'Mentor en el Tavistock Institute: organización requerida, capacidad de trabajo y socioanálisis' },
+      { nombre: 'Wilfred R. Bion', autorId: 'bion', nota: 'Dinámica inconsciente de grupos en la tradición del Instituto Tavistock' }
     ],
     influencioA: [
       { nombre: 'Psicología del Trabajo y Organizacional (UBA)', nota: 'Modelo latinoamericano de análisis e intervención en organizaciones' }

@@ -376,7 +376,7 @@ export const AUTORES_TANDA_9: AutorProfile[] = [
       { nombre: 'Ana María Fernández', autorId: 'ana-maria-fernandez', nota: 'Imaginario social, mitos sociales y campo grupal en Psicología UBA' },
       { nombre: 'René Lourau', autorId: 'lourau', nota: 'Dialéctica instituido/instituyente en el Análisis Institucional' },
       { nombre: 'Piera Aulagnier', autorId: 'aulagnier', nota: 'Diálogo clínico y cofundación del Cuarto Grupo psicoanalítico en Francia' },
-      { nombre: 'René Kaës', nota: 'Articulación entre institución, contrato narcisista y psiquismo grupal' }
+      { nombre: 'René Kaës', autorId: 'kaes', nota: 'Articulación entre institución, contrato narcisista y psiquismo grupal' }
     ]
   },
   {

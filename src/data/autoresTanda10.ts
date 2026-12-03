@@ -1093,5 +1093,378 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
       { nombre: 'Juan Jorge Michel Fariña', autorId: 'michel-farina', nota: 'Análisis ético y deontológico de la tríada Asch–Milgram–Zimbardo en Ética y DD.HH. UBA' },
       { nombre: 'Psicología Social, Jurídica y Ética de la Investigación', nota: 'Debate sobre instituciones totales, desindividuación y límites éticos en experimentos con humanos' }
     ]
+  },
+  // ======================== INSTITUCIONES, GRUPOS Y ORGANIZACIONES ========================
+  {
+    id: 'jaques',
+    nombre: 'Elliott Jaques',
+    apellidoCorto: 'Jaques',
+    matchKeys: ['jaques', 'elliott jaques'],
+    materiaIdsExtra: [
+      'psico-organizacional-institucional',
+      'psico-trabajo-prof',
+      'psico-aplicada-organizaciones',
+      'teoria-tecnica-grupos'
+    ],
+    fechas: '1917 – 2003',
+    origen: 'Toronto, Canadá · Londres (Tavistock Institute) · Washington, Estados Unidos',
+    corriente: 'Social e Institucional',
+    resumenCorto:
+      'Psicoanalista y científico social canadiense, cofundador del Tavistock Institute of Human Relations y analizante de Melanie Klein. Pionero del análisis organizacional (Proyecto Glacier), describió los sistemas sociales como defensa contra ansiedades psicóticas y formuló la teoría de la "organización requerida".',
+    biografia:
+      'Médico, doctor en Relaciones Sociales por Harvard y psicoanalista formado con Melanie Klein en Londres, Elliott Jaques fue miembro fundador del Tavistock Institute of Human Relations (1947). Allí lideró el célebre Proyecto Glacier Metal Company (durante casi dos décadas), dando nacimiento al socioanálisis y a la consultoría organizacional moderna.\n\nEn Psicología UBA es lectura fundamental en Psicología Institucional y Psicología del Trabajo (y mentor directo de Aldo Schlemenson): tanto por su tesis clásica de que las instituciones funcionan como sistemas de defensa contra ansiedades persecutorias y depresivas (organizaciones "paranoigénicas" vs. "requeridas") como por su análisis de la discrecionalidad, la responsabilidad y la justicia en el trabajo.',
+    principalesAportes: [
+      'Los sistemas sociales como defensa contra la ansiedad (1951–1955): retomando a Melanie Klein, mostró que los miembros de una organización usan sus estructuras, roles y rituales para defenderse colectivamente de ansiedades paranoides y depresivas.',
+      'Proyecto Glacier y método socioanalítico: intervención prolongada con la dirección y los trabajadores de la Glacier Metal Company que demostró la importancia de clarificar la estructura manifiesta, supuesta, existente y requerida de una organización.',
+      'Teoría de la Organización Requerida y "lapso de discrecionalidad": propuso medir la complejidad de un puesto por el horizonte temporal máximo en el que una persona decide de modo autónomo, buscando alinear capacidad individual, responsabilidad y remuneración equitativa.',
+      'Crítica a las "organizaciones paranoigénicas": instituciones con reglas ambiguas, liderazgos arbitrarios o falta de confianza que generan sospecha crónica, malestar y sufrimiento laboral.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Defensas sociales contra la ansiedad',
+        explicacion:
+          'Mecanismos institucionales (burocracia rígida, chivos expiatorios, fragmentación de tareas) que protegen a los sujetos de ansiedades persecutorias y depresivas, aunque pueden paralizar el cambio.'
+      },
+      {
+        termino: 'Organización requerida',
+        explicacion:
+          'Diseño institucional claro, transparente y justo en la asignación de autoridad y responsabilidad, condición para generar confianza y eficacia sin patología organizacional.'
+      },
+      {
+        termino: 'Organización paranoigénica',
+        explicacion:
+          'Entorno laboral que, por falta de reglas claras, doble discurso o arbitrariedad en el poder, induce desconfianza, miedo persecutorio y deterioro vincular.'
+      },
+      {
+        termino: 'Lapso de discrecionalidad (Time-span)',
+        explicacion:
+          'Indicador objetivo del nivel de complejidad de un rol según el plazo temporal máximo durante el cual el trabajador ejerce su juicio discrecional antes de ser revisado.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'La cultura cambiante de una fábrica (The Changing Culture of a Factory)',
+        año: '1951',
+        resumen: 'Relato fundacional del Proyecto Glacier en el Tavistock Institute y nacimiento del análisis organizacional.'
+      },
+      {
+        titulo: 'Los sistemas sociales como defensa contra la ansiedad persecutoria y depresiva',
+        año: '1955',
+        resumen: 'Artículo clásico (en "Nuevas direcciones en psicoanálisis") central en Psicología Institucional UBA.'
+      },
+      {
+        titulo: 'La organización requerida (Requisite Organization)',
+        año: '1989 / 2000',
+        resumen: 'Síntesis de su teoría sobre estratos organizacionales, liderazgo, responsabilidad y equidad laboral.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Melanie Klein', autorId: 'klein', nota: 'Analista y maestra: ansiedades persecutorias y depresivas trasladadas al análisis institucional' },
+      { nombre: 'Wilfred R. Bion', autorId: 'bion', nota: 'Colega en el Tavistock Institute y diálogo sobre dinámica inconsciente de grupos' },
+      { nombre: 'Kurt Lewin', autorId: 'lewin', nota: 'Investigación-acción y cambio planificado en sistemas sociales' }
+    ],
+    influencioA: [
+      { nombre: 'Aldo Schlemenson', autorId: 'aldo-schlemenson', nota: 'Discípulo en el Tavistock Institute e introductor del análisis organizacional en la UBA' },
+      { nombre: 'José Bleger', autorId: 'bleger', nota: 'Diálogo sobre psicología institucional, encuadre y ansiedades en organizaciones' },
+      { nombre: 'Psicología Institucional y del Trabajo (UBA)', nota: 'Referente clásico sobre organizaciones paranoigénicas y consultoría socioanalítica' }
+    ]
+  },
+  {
+    id: 'schein',
+    nombre: 'Edgar H. Schein',
+    apellidoCorto: 'Schein',
+    matchKeys: ['schein', 'edgar schein', 'edgar h schein'],
+    materiaIdsExtra: [
+      'psico-organizacional-institucional',
+      'psico-trabajo-prof',
+      'psico-aplicada-organizaciones'
+    ],
+    fechas: '1928 – 2023',
+    origen: 'Zúrich, Suiza · Cambridge (MIT Sloan), Estados Unidos',
+    corriente: 'Social e Institucional',
+    resumenCorto:
+      'Psicólogo social y organizacional suizo-estadounidense (profesor emérito del MIT), figura fundacional de la Psicología de la Organización. Creó el modelo de 3 niveles de la cultura organizacional, la "consultoría de procesos" y el concepto de "anclas de carrera".',
+    biografia:
+      'Nacido en Zúrich y emigrado de niño a Estados Unidos, Edgar Henry Schein se doctoró en Psicología Social en Harvard y fue durante décadas profesor referente de la MIT Sloan School of Management. Es considerado uno de los padres modernos de la Psicología Organizacional y del Desarrollo Organizacional.\n\nEn Psicología UBA es bibliografía obligatoria central en Psicología Organizacional e Institucional, Psicología del Trabajo y Psicología Aplicada a las Organizaciones: sus aportes sobre "cultura organizacional", "contrato psicológico" y "consultoría de procesos" son herramientas cotidianas para diagnosticar e intervenir en empresas, hospitales, escuelas y organizaciones sociales.',
+    principalesAportes: [
+      'Modelo de 3 niveles de la cultura organizacional: distingue los "artefactos" (lo visible: espacios, rituales, vestimenta), los "valores declarados" (estrategias, normas explícitas) y los "supuestos básicos subyacentes" (creencias inconscientes dadas por sentadas que realmente gobiernan la organización).',
+      'Consultoría de procesos (Process Consultation): en lugar de imponer soluciones "desde arriba" como experto externo, el psicólogo ayuda a la propia organización a percibir, comprender y actuar sobre sus procesos comunicacionales y vinculares.',
+      'Contrato psicológico: conjunto de expectativas implícitas y recíprocas entre el trabajador y la organización que van mucho más allá del contrato formal y regulan el compromiso y el malestar.',
+      'Concepto de "anclas de carrera" (Career Anchors): valores, competencias y motivaciones profundas que orientan las elecciones laborales a lo largo de la vida profesional.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Cultura organizacional (3 niveles)',
+        explicacion:
+          'Patrón de supuestos básicos compartidos que un grupo aprende al resolver problemas de adaptación externa e integración interna (artefactos → valores → supuestos básicos).'
+      },
+      {
+        termino: 'Consultoría de procesos',
+        explicacion:
+          'Filosofía de ayuda en la que el consultor construye una relación colaborativa para que el cliente diagnostique sus propios problemas y sostenga el cambio de modo autónomo.'
+      },
+      {
+        termino: 'Contrato psicológico',
+        explicacion:
+          'Acuerdo tácito de expectativas mutuas entre persona y organización; su ruptura suele explicar desmotivación, cinismo o rotación laboral.'
+      },
+      {
+        termino: 'Seguridad psicológica para el cambio',
+        explicacion:
+          'Condición necesaria (junto a la ansiedad de supervivencia) para que un grupo pueda desaprender viejos hábitos y atravesar un cambio organizacional sin defensas paralizantes.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Psicología de la organización',
+        año: '1965 / 1982',
+        resumen: 'Manual clásico sobre individuo, grupos, liderazgo, contrato psicológico y efectividad organizacional.'
+      },
+      {
+        titulo: 'La cultura empresarial y el liderazgo (Organizational Culture and Leadership)',
+        año: '1985 / 1998',
+        resumen: 'Obra cumbre donde formula el modelo de los tres niveles culturales y el rol del liderazgo en la creación de cultura.'
+      },
+      {
+        titulo: 'Consultoría de procesos: su papel en el desarrollo organizacional',
+        año: '1969 / 1990',
+        resumen: 'Texto obligatorio en la UBA sobre el rol del psicólogo como agente de cambio e indagación humilde.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Kurt Lewin', autorId: 'lewin', nota: 'Teoría del cambio en 3 etapas (descongelar–cambiar–recongelar) e investigación-acción' },
+      { nombre: 'Erving Goffman', autorId: 'goffman', nota: 'Interacción cara a cara, rituales sociales y microsociología institucional' }
+    ],
+    influencioA: [
+      { nombre: 'Psicología Organizacional y del Trabajo (UBA)', nota: 'Marco de referencia obligado para diagnóstico cultural, liderazgo y consultoría de procesos' },
+      { nombre: 'Aldo Schlemenson', autorId: 'aldo-schlemenson', nota: 'Diálogo sobre intervención organizacional, cambio y rol del consultor' }
+    ]
+  },
+  {
+    id: 'kaes',
+    nombre: 'René Kaës',
+    apellidoCorto: 'Kaës',
+    matchKeys: ['kaes', 'kaës', 'rene kaes', 'rené kaës'],
+    materiaIdsExtra: [
+      'teoria-tecnica-grupos',
+      'psico-organizacional-institucional',
+      'psico-clinica-psicoterapias-1',
+      'clinica-instituciones-publicas-complejidad'
+    ],
+    fechas: 'n. 1936',
+    origen: 'Lyon · París, Francia',
+    corriente: 'Social e Institucional',
+    resumenCorto:
+      'Psicoanalista francés y profesor emérito de la Universidad de Lyon II, discípulo y colaborador de Didier Anzieu. Principal teórico contemporáneo del psicoanálisis de grupos e instituciones: formuló el "aparato psíquico grupal", las "alianzas inconscientes", el "pacto denegativo" y la transmisión psíquica entre generaciones.',
+    biografia:
+      'Formado en psicoanálisis y psicología social en Francia junto a Didier Anzieu (y en diálogo estrecho con Piera Aulagnier, José Bleger y Cornelius Castoriadis), René Kaës construyó durante más de cinco décadas una verdadera metapsicología del tercer tipo: el psiquismo pensado simultáneamente en su singularidad y en su trama intersubjetiva, grupal e institucional.\n\nEn Psicología UBA es autor imprescindible en Teoría y Técnica de Grupos, Psicología Institucional y Prácticas Clínicas con familias e instituciones: sus trabajos sobre el sufrimiento institucional, el pacto denegativo, el contrato narcisista y la transmisión transgeneracional son claves para leer tanto un grupo terapéutico como un hospital público o una escuela.',
+    principalesAportes: [
+      'Aparato psíquico grupal (1976): dispositivo de ligazón, transmisión y transformación que articula la realidad psíquica de cada sujeto singular con el conjunto grupal ("un singular plural").',
+      'Alianzas inconscientes y "pacto denegativo": acuerdos inconscientes sobre lo que debe quedar reprimido, desmentido o silenciado para que un vínculo, familia o institución pueda sostenerse —generando síntomas o malestar cuando retorna lo excluido.',
+      'Realidad psíquica y sufrimiento en las instituciones ("La institución y las instituciones", 1989): distingue el sufrimiento inherente a toda vida institucional del sufrimiento patológico ligado a la parálisis de la tarea primaria y a los ataques a los encuadres.',
+      'Transmisión de la vida psíquica entre generaciones (1993/1996): estudia cómo ideales, duelos no elaborados y traumas se transmiten por vía intergeneracional y transgeneracional.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Aparato psíquico grupal',
+        explicacion:
+          'Construcción transicional común a los miembros de un grupo que liga sus "grupos internos" y produce una realidad psíquica específica irreductible a la suma de individuos.'
+      },
+      {
+        termino: 'Pacto denegativo',
+        explicacion:
+          'Alianza inconsciente defensiva por la cual los miembros de un grupo o institución acuerdan dejar fuera de la conciencia (reprimir, escindir o negar) aquello que amenaza el vínculo.'
+      },
+      {
+        termino: 'Alianzas inconscientes',
+        explicacion:
+          'Formaciones psíquicas intersubjetivas (estructurantes como el contrato narcisista, o defensivas/alienantes como el pacto denegativo) que anudan el inconsciente de cada sujeto al conjunto.'
+      },
+      {
+        termino: 'Un singular plural',
+        explicacion:
+          'Fórmula que sintetiza su metapsicología: el sujeto del inconsciente es inseparable del sujeto del grupo, de la herencia generacional y de los vínculos que lo preceden.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'La institución y las instituciones: estudios psicoanalíticos (con J. Bleger, E. Enriquez, F. Fornari y otros)',
+        año: '1989',
+        resumen: 'Compilación clásica en Psicología Institucional UBA; incluye "Realidad psíquica y sufrimiento en las instituciones".'
+      },
+      {
+        titulo: 'El aparato psíquico grupal',
+        año: '1976 / 2000',
+        resumen: 'Obra fundacional de su metapsicología grupal, los organizadores psíquicos y los grupos internos.'
+      },
+      {
+        titulo: 'Transmisión de la vida psíquica entre generaciones',
+        año: '1993 / 1996',
+        resumen: 'Referente en clínica de familias e instituciones sobre herencias psíquicas, secretos y traumas.'
+      },
+      {
+        titulo: 'Un singular plural: el psicoanálisis ante la prueba del grupo',
+        año: '2007 / 2010',
+        resumen: 'Síntesis madura sobre alianzas inconscientes, intersubjetividad y extensión del campo psicoanalítico.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Didier Anzieu', autorId: 'anzieu', nota: 'Maestro, director y coautor en el desarrollo del psicoanálisis grupal francés' },
+      { nombre: 'Piera Aulagnier', autorId: 'aulagnier', nota: 'Concepto de "contrato narcisista" ampliado al plano grupal e institucional' },
+      { nombre: 'José Bleger', autorId: 'bleger', nota: 'Teoría del encuadre, simbiosis e institución como depositaria de la sociabilidad sincrética' },
+      { nombre: 'Cornelius Castoriadis', autorId: 'castoriadis', nota: 'Imaginario social e institución en diálogo con el psiquismo grupal' }
+    ],
+    influencioA: [
+      { nombre: 'Ana María Fernández', autorId: 'ana-maria-fernandez', nota: 'Diálogo crítico sobre dispositivos grupales y fantasmática institucional en la UBA' },
+      { nombre: 'Psicoanálisis de Grupos e Instituciones (UBA)', nota: 'Marco clave en Teoría y Técnica de Grupos, Psicología Institucional y clínica vincular' }
+    ]
+  },
+  {
+    id: 'anzieu',
+    nombre: 'Didier Anzieu',
+    apellidoCorto: 'Anzieu',
+    matchKeys: ['anzieu', 'didier anzieu'],
+    materiaIdsExtra: [
+      'teoria-tecnica-grupos',
+      'psico-organizacional-institucional',
+      'psicoanalisis-freud',
+      'psico-clinica-psicoterapias-1'
+    ],
+    fechas: '1923 – 1999',
+    origen: 'Melun · París (Universidad de París X–Nanterre), Francia',
+    corriente: 'Psicoanálisis',
+    resumenCorto:
+      'Psicoanalista francés pionero del psicoanálisis de grupos y de la clínica de las envolturas psíquicas. Creador del célebre concepto de "Yo-piel" (Le Moi-peau) y de la "ilusión grupal", y autor de la monumental reconstrucción de "El autoanálisis de Freud".',
+    biografia:
+      'Filósofo, psicólogo y psicoanalista francés (analizado inicialmente por Jacques Lacan —quien además había tratado a su madre, el célebre caso "Aimée"— y luego miembro destacado de la Asociación Psicoanalítica de Francia), Didier Anzieu fue profesor en la Universidad de París X–Nanterre y maestro de René Kaës.\n\nSu obra dejó dos legados enormes que se estudian en Psicología UBA: por un lado, su teoría del "Yo-piel" y las envolturas psíquicas (decisiva en clínica contemporánea, psicosomática y patologías fronterizas); por otro, su psicoanálisis de los grupos ("El grupo y el inconsciente"), donde mostró cómo el grupo funciona como un sueño, sostenido por fantasmáticas compartidas y por la "ilusión grupal".',
+    principalesAportes: [
+      'Concepto de "Yo-piel" ("Le Moi-peau", 1974/1985): figuración con la cual el yo del niño se representa a sí mismo a partir de su experiencia de la superficie corporal y el contacto con el entorno materno, cumpliendo funciones de mantenimiento, continencia, para-excitación e individuación.',
+      'Psicoanálisis del grupo y "ilusión grupal" ("El grupo y el inconsciente", 1975): analiza cómo los grupos producen defensas colectivas, resonancia fantasmática e "ilusión grupal" ("estamos bien juntos, constituimos un buen grupo").',
+      'Envolturas psíquicas (sonora, táctil, térmica, grupal): amplía el modelo del Yo-piel hacia dispositivos clínicos para estados límite, psicosis y traumas tempranos.',
+      'Estudio histórico-clínico "El autoanálisis de Freud" (1959/1975): reconstrucción rigurosa del descubrimiento del psicoanálisis a partir de los sueños y cartas de Freud, junto con sus trabajos sobre creatividad y creación artística.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Yo-piel (Moi-peau)',
+        explicacion:
+          'Envoltura psíquica apoyada en la experiencia táctil y corporal temprana que delimita un adentro y un afuera, contiene el psiquismo y filtra las excitaciones.'
+      },
+      {
+        termino: 'Ilusión grupal',
+        explicacion:
+          'Estado psíquico eufórico y defensivo en el que los miembros de un grupo sienten una armonía idealizada ("somos un grupo excepcional"), protegiéndose de la angustia de fragmentación.'
+      },
+      {
+        termino: 'El grupo como sueño',
+        explicacion:
+          'Analogía formulada por Anzieu: al igual que el sueño, el grupo es un espacio imaginario de realización de deseos inconscientes y de condensación/desplazamiento fantasmático.'
+      },
+      {
+        termino: 'Envoltura sonora y continencia',
+        explicacion:
+          'Antes incluso de la mirada, la voz y el baño melódico del entorno configuran un "espejo sonoro" que sostiene la emergencia del sí-mismo.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'El Yo-piel (Le Moi-peau)',
+        año: '1985',
+        resumen: 'Su obra más célebre sobre las funciones psíquicas de la piel, el límite corporal y la clínica de las envolturas.'
+      },
+      {
+        titulo: 'El grupo y el inconsciente: lo imaginario grupal',
+        año: '1975',
+        resumen: 'Clásico de Teoría y Técnica de Grupos sobre ilusión grupal, resonancia fantasmática y analogía del sueño.'
+      },
+      {
+        titulo: 'El autoanálisis de Freud y el descubrimiento del psicoanálisis',
+        año: '1959 / 1975',
+        resumen: 'Estudio magistral sobre la génesis del psicoanálisis a través del análisis de los propios sueños de Freud.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'El yo como "ser-superficie" (El yo y el ello) y el modelo del sueño aplicado a los grupos' },
+      { nombre: 'Donald W. Winnicott', autorId: 'winnicott', nota: 'Holding, handling y espacio transicional en la base del concepto de Yo-piel' },
+      { nombre: 'Wilfred R. Bion', autorId: 'bion', nota: 'Supuestos básicos grupales y función continente/contenido' }
+    ],
+    influencioA: [
+      { nombre: 'René Kaës', autorId: 'kaes', nota: 'Discípulo y colaborador directo en la escuela francesa de psicoanálisis grupal' },
+      { nombre: 'Ana María Fernández', autorId: 'ana-maria-fernandez', nota: 'Lectura crítica de la "ilusión grupal" y los mitos en el campo grupal (UBA)' },
+      { nombre: 'Clínica Contemporánea y Psicología de Grupos', nota: 'Referente central en patologías del borde, psicosomática y dispositivos grupales' }
+    ]
+  },
+  {
+    id: 'malfe',
+    nombre: 'Ricardo Malfé',
+    apellidoCorto: 'Malfé',
+    matchKeys: ['malfe', 'malfé', 'ricardo malfe', 'ricardo malfé'],
+    materiaIdsExtra: [
+      'psico-organizacional-institucional',
+      'psico-social',
+      'teoria-tecnica-grupos',
+      'psico-trabajo-prof'
+    ],
+    fechas: 'Siglo XX – 2003',
+    origen: 'Buenos Aires · UBA, Argentina',
+    corriente: 'Referentes UBA / Argentina',
+    resumenCorto:
+      'Psicólogo y psicoanalista argentino, histórico profesor de Psicología Institucional y Psicología Social en la UBA desde 1967 y director de la Consultoría de Psicología Institucional y del Trabajo. Autor de "Fantásmata" (1994), articuló psicoanálisis, historia social y análisis institucional.',
+    biografia:
+      'Graduado como Licenciado en Psicología en la Universidad de Buenos Aires en 1963 —en las primeras camadas de la carrera—, Ricardo Malfé integró la cátedra de Psicología Social y se convirtió ya en 1967 en Profesor de Psicología Institucional en la UBA, donde dirigió además la Consultoría de Psicología Institucional y del Trabajo y formó a generaciones de institucionalistas argentinos hasta su fallecimiento en Buenos Aires en mayo de 2003.\n\nSu obra —bibliografía obligatoria en Psicología Institucional UBA— fundó una "Psicología Institucional Psicoanalítica" de fuerte anclaje histórico-social: lejos de reducir las instituciones a meros organigramas técnicos o a psicologismos individuales, Malfé mostró cómo las fantasías colectivas ("fantásmata") y los mitos históricos operan como un vector imaginario real en la vida política, laboral e institucional.',
+    principalesAportes: [
+      'Teoría de los "Fantásmata" ("Fantásmata. El vector imaginario de procesos e instituciones sociales", 1994): analiza cómo las fantasías compartidas, leyendas y escenas imaginarias estructuran el lazo social y los conflictos en instituciones y procesos históricos.',
+      'Psicología Institucional Psicoanalítica (1981–1986): propuso superar el "obstáculo organizacional" —pensar la institución solo desde la racionalidad administrativa— incorporando la escucha clínica de los conflictos, el deseo y la historia institucional.',
+      'Espacio institucional y politización: demostró que toda intervención institucional está atravesada por relaciones de poder y coyunturas sociohistóricas que el psicólogo debe analizar en lugar de neutralizar artificialmente.',
+      'Formación clínica de terreno en la UBA: impulsó el trabajo de consultoría institucional en hospitales, escuelas, sindicatos y organizaciones productivas desde la universidad pública.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Fantásmata',
+        explicacion:
+          'Vector imaginario y fantasmático que circula colectivamente en grupos, instituciones y procesos históricos, moldeando identidades, temores, ideales y resistencias al cambio.'
+      },
+      {
+        termino: 'Psicología Institucional Psicoanalítica',
+        explicacion:
+          'Perspectiva clínica que no "aplica" recetas externas a una organización, sino que investiga e interpreta en terreno la trama inconsciente, imaginaria e histórica que produce malestar.'
+      },
+      {
+        termino: 'Superación del obstáculo organizacional',
+        explicacion:
+          'Crítica a las lecturas puramente funcionalistas o gerenciales que reducen la institución a un organigrama, invisibilizando las contradicciones sociales y subjetivas.'
+      },
+      {
+        termino: 'Fantasía e historia',
+        explicacion:
+          'Articulación central en su pensamiento: las producciones fantasmáticas colectivas no son ahistóricas, sino que se inscriben en marcas concretas de la memoria política y social.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Fantásmata: el vector imaginario de procesos e instituciones sociales',
+        año: '1994',
+        resumen: 'Su libro cumbre (Amorrortu), lectura obligatoria en Psicología Institucional UBA sobre fantasía, mito e historia social.'
+      },
+      {
+        titulo: 'Psicología Institucional Psicoanalítica (Revista Argentina de Psicología, N° 30 y 32)',
+        año: '1981 / 1982',
+        resumen: 'Artículos fundacionales sobre encuadre institucional, demanda y superación del obstáculo organizacional.'
+      },
+      {
+        titulo: 'Espacio institucional y su politización (Revista Argentina de Psicología, N° 39)',
+        año: '1989',
+        resumen: 'Análisis lúcido sobre poder, conflicto y posición ética del psicólogo institucional.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Psicología de las masas, fantasía y malestar en la cultura en clave institucional' },
+      { nombre: 'José Bleger', autorId: 'bleger', nota: 'Tradición argentina de Psicología Institucional y práctica en la UBA' },
+      { nombre: 'Enrique Pichon-Rivière', autorId: 'pichon-riviere', nota: 'Pionero rioplatense de la articulación entre psicoanálisis, grupos y vida cotidiana' },
+      { nombre: 'Fernando Ulloa', autorId: 'ulloa', nota: 'Diálogo generacional en la clínica institucional y la salud mental argentina' }
+    ],
+    influencioA: [
+      { nombre: 'Psicología Institucional (Facultad de Psicología, UBA)', nota: 'Cátedras, consultoría institucional y formación de generaciones de psicólogos institucionales argentinos' },
+      { nombre: 'Ana María Fernández', autorId: 'ana-maria-fernandez', nota: 'Convergencia en el estudio de lo imaginario social, los mitos y los dispositivos colectivos en la UBA' }
+    ]
   }
 ];

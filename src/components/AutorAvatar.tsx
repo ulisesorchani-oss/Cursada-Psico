@@ -46,6 +46,8 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'aldo-schlemenson',
   'aberastury',
   'galende',
+  'bleichmar',
+  'samaja',
 ]);
 
 export function getAutorPortraitUrl(autorId: string): string | null {

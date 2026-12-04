@@ -10,6 +10,8 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'freud',
   'lacan',
   'klein',
+  'winnicott',
+  'anna-freud',
   // Desarrollo y Cognición
   'piaget',
   'vygotsky',

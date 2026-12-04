@@ -6,12 +6,30 @@ import { cn } from '../lib/utils';
  * Para sumar nuevos retratos en futuras tandas, basta con agregar el WebP y su id acá.
  */
 export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
+  // Psicoanálisis
   'freud',
   'lacan',
+  'klein',
+  // Desarrollo y Cognición
   'piaget',
   'vygotsky',
+  // TCC y Neurociencias
+  'beck',
+  'luria',
+  // Social e Institucional
+  'lewin',
+  'milgram',
+  // Sistémica y Humanista
+  'bateson',
+  'rogers',
+  // Epistemología y Lenguaje
+  'saussure',
+  'kuhn',
+  // Filosofía y Fenomenología
   'hegel',
+  'foucault',
   'arendt',
+  // Referentes UBA / Argentina
   'pichon-riviere',
   'bleger',
 ]);

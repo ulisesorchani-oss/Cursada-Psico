@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X, ZoomIn } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 /**
@@ -59,7 +61,9 @@ interface AutorAvatarProps {
   autorId: string;
   nombre: string;
   apellidoCorto: string;
+  subtitle?: string;
   size?: 'card' | 'modal';
+  expandable?: boolean;
   className?: string;
 }
 
@@ -67,17 +71,136 @@ export const AutorAvatar: React.FC<AutorAvatarProps> = ({
   autorId,
   nombre,
   apellidoCorto,
+  subtitle,
   size = 'card',
+  expandable = false,
   className,
 }) => {
   const portraitUrl = getAutorPortraitUrl(autorId);
   const [imgFailed, setImgFailed] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+    setIsExpanded(false);
+  }, [autorId]);
+
+  useEffect(() => {
+    if (!isExpanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        setIsExpanded(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [isExpanded]);
 
   const isModal = size === 'modal';
   const dimClass = isModal ? 'w-16 h-16 sm:w-20 sm:h-20' : 'w-14 h-14 sm:w-16 sm:h-16';
   const px = isModal ? 80 : 64;
 
   if (portraitUrl && !imgFailed) {
+    const imgElement = (
+      <img
+        src={portraitUrl}
+        alt={`Retrato ilustrado de ${nombre}`}
+        width={px}
+        height={px}
+        loading="lazy"
+        decoding="async"
+        onError={() => setImgFailed(true)}
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 group-hover/avatar:scale-105"
+      />
+    );
+
+    const lightbox =
+      isExpanded && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 bg-ink/75 backdrop-blur-md"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Retrato ampliado de ${nombre}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsExpanded(false);
+              }}
+            >
+              <div
+                className="relative w-full max-w-md rounded-3xl bg-[#FDFBF7] border border-ink/12 shadow-2xl p-4 sm:p-5 text-ink"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={() => setIsExpanded(false)}
+                  aria-label="Cerrar retrato ampliado"
+                  className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-bordo text-ink hover:text-white border border-ink/10 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+
+                <div className="rounded-2xl overflow-hidden border border-ink/10 bg-[#FDFBF7]">
+                  <img
+                    src={portraitUrl}
+                    alt={`Retrato ilustrado de ${nombre}`}
+                    width={512}
+                    height={512}
+                    className="w-full aspect-square object-cover block"
+                  />
+                </div>
+
+                <div className="mt-3.5 px-1 flex items-baseline justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-lg sm:text-xl font-serif font-bold text-ink leading-tight">
+                      {nombre}
+                    </h3>
+                    {subtitle && (
+                      <p className="text-xs font-medium text-muted mt-0.5 truncate">{subtitle}</p>
+                    )}
+                  </div>
+                  <span className="text-[11px] font-semibold text-bordo/70 shrink-0">
+                    Tinta china · Ψ UBA
+                  </span>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null;
+
+    if (expandable) {
+      return (
+        <>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsExpanded(true);
+            }}
+            aria-label={`Ampliar retrato ilustrado de ${nombre}`}
+            title="Click para ampliar retrato"
+            className={cn(
+              'group/avatar relative shrink-0 rounded-2xl bg-[#FDFBF7] border border-ink/12 hover:border-bordo overflow-hidden shadow-xs cursor-zoom-in transition-colors focus:outline-none focus:ring-2 focus:ring-bordo/30',
+              dimClass,
+              className
+            )}
+          >
+            {imgElement}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-white/90 text-bordo shadow-xs flex items-center justify-center opacity-0 group-hover/avatar:opacity-100 transition-opacity"
+            >
+              <ZoomIn size={11} />
+            </span>
+          </button>
+          {lightbox}
+        </>
+      );
+    }
+
     return (
       <div
         className={cn(
@@ -86,16 +209,7 @@ export const AutorAvatar: React.FC<AutorAvatarProps> = ({
           className
         )}
       >
-        <img
-          src={portraitUrl}
-          alt={`Retrato ilustrado de ${nombre}`}
-          width={px}
-          height={px}
-          loading="lazy"
-          decoding="async"
-          onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+        {imgElement}
       </div>
     );
   }

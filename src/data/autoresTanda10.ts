@@ -1466,5 +1466,154 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
       { nombre: 'Psicología Institucional (Facultad de Psicología, UBA)', nota: 'Cátedras, consultoría institucional y formación de generaciones de psicólogos institucionales argentinos' },
       { nombre: 'Ana María Fernández', autorId: 'ana-maria-fernandez', nota: 'Convergencia en el estudio de lo imaginario social, los mitos y los dispositivos colectivos en la UBA' }
     ]
+  },
+  // ======================== FILOSOFÍA ANTIGUA Y FUNDAMENTOS DEL ALMA ========================
+  {
+    id: 'platon',
+    nombre: 'Platón',
+    apellidoCorto: 'Platón',
+    matchKeys: ['platon', 'platón', 'plato'],
+    materiaIdsExtra: [
+      'problemas-filosoficos',
+      'historia-psico',
+      'etica-deontologia-ddhh',
+      'psicoanalisis-freud',
+      'psicoanalisis-francesa-1'
+    ],
+    fechas: '427 – 347 a. C.',
+    origen: 'Atenas (La Academia), Antigua Grecia',
+    corriente: 'Filosofía y Fenomenología',
+    resumenCorto:
+      'Filósofo griego fundador de la Academia y discípulo de Sócrates. Su teoría tripartita del alma ("República"), su dialéctica del deseo y el amor ("Banquete") y la distinción entre mundo sensible e inteligible atraviesan la Historia de la Psicología, los Problemas Filosóficos y el Psicoanálisis (Freud y Lacan).',
+    biografia:
+      'Nacido en Atenas y discípulo predilecto de Sócrates, Platón fundó hacia el 387 a. C. la Academia —primera gran institución filosófica de Occidente— y legó un corpus de diálogos que definieron las preguntas fundacionales sobre el conocimiento, el alma (psyché), la ética, la polis y el deseo.\n\nEn Psicología UBA su lectura es indispensable en Problemas Filosóficos, Historia de la Psicología y Psicoanálisis: en "República" formuló la primera gran arquitectura conflictiva del alma (razón, ánimo y apetito) y la alegoría de la caverna como crítica de la ilusión perceptiva; y en "El Banquete" elaboró la teoría de Eros como falta y búsqueda —texto que Sigmund Freud citó al conceptualizar la pulsión de vida y que Jacques Lacan comentó extensamente en el Seminario VIII ("La transferencia") a partir de la figura del agalma.',
+    principalesAportes: [
+      'Teoría tripartita del alma en "República": distingue el elemento racional (logistikón), el irascible o ánimo (thymoeidés) y el apetitivo (epithymetikón), inaugurando la idea de conflicto intrapsíquico y su paralelismo con la justicia en la polis.',
+      'Dialéctica de Eros en "El Banquete": a través de los discursos de Aristófanes (el mito del andrógino) y Diotima, piensa el amor como carencia constitutiva —hijo de Poros (recurso) y Penía (pobreza)— y motor del deseo hacia la belleza y el saber.',
+      'Alegoría de la caverna y teoría de las Ideas ("República", libros VI–VII): separa opinión sensible (doxa) de conocimiento verdadero (episteme), fundando el problema epistemológico de la apariencia y la verdad.',
+      'Diálogo directo con el Psicoanálisis: Freud retoma el mito del Banquete en "Más allá del principio de placer" (1920) y Lacan dedica gran parte del Seminario VIII ("La transferencia") al comentario del Banquete (Sócrates, Alcibíades y el objeto agalma).'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Alma tripartita (República)',
+        explicacion:
+          'Estructura del psiquismo dividida en razón, ánimo y apetito; la salud ética y psíquica surge de su armonía, anticipando los modelos dinámicos del conflicto mental.'
+      },
+      {
+        termino: 'Eros como falta y agalma (Banquete)',
+        explicacion:
+          'El amor no es plenitud autosuficiente sino deseo de lo que falta; el "agalma" (tesoro oculto que Alcibíades supone en Sócrates) fue retomado por Lacan para pensar el objeto a en la transferencia.'
+      },
+      {
+        termino: 'Alegoría de la caverna (Doxa vs. Episteme)',
+        explicacion:
+          'Metáfora fundacional de la epistemología occidental sobre el pasaje desde las sombras de la opinión sensible hacia el conocimiento reflexivo y crítico.'
+      },
+      {
+        termino: 'Reminiscencia (Anámnesis)',
+        explicacion:
+          'Conocer es recordar verdades que el alma ya porta; antecedente filosófico clásico de las corrientes innatistas y racionalistas en psicología del conocimiento.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'República (Politeia)',
+        año: 'c. 375 a. C.',
+        resumen: 'Obra cumbre sobre la justicia, la polis, la tripartición del alma, la educación (paideia) y la alegoría de la caverna.'
+      },
+      {
+        titulo: 'El Banquete (Sympósion)',
+        año: 'c. 385 a. C.',
+        resumen: 'Diálogo clásico sobre Eros, el deseo, la falta y la transferencia (leído por Freud en 1920 y por Lacan en el Seminario VIII).'
+      },
+      {
+        titulo: 'Fedro / Menón',
+        año: 'c. 380 – 370 a. C.',
+        resumen: 'Desarrollan el mito del carro alado (conflicto psíquico), la escritura como phármakon y la teoría de la reminiscencia.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Sócrates y tradición presocrática (Heráclito, Parménides)', nota: 'Método dialéctico (mayéutica), cuidado del alma e interrogación sobre el ser y el devenir' }
+    ],
+    influencioA: [
+      { nombre: 'Aristóteles', autorId: 'aristoteles', nota: 'Discípulo durante veinte años en la Academia; redefinió su dualismo alma-cuerpo desde el hilemorfismo' },
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Referencia explícita al Eros del Banquete y al conflicto psíquico en la metapsicología' },
+      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Comentario detallado de "El Banquete" en el Seminario VIII ("La transferencia") y concepto de agalma' },
+      { nombre: 'René Descartes', autorId: 'descartes', nota: 'Herencia racionalista, ideas innatas y dualismo mente-cuerpo' }
+    ]
+  },
+  {
+    id: 'aristoteles',
+    nombre: 'Aristóteles',
+    apellidoCorto: 'Aristóteles',
+    matchKeys: ['aristoteles', 'aristóteles', 'aristotle'],
+    materiaIdsExtra: [
+      'problemas-filosoficos',
+      'historia-psico',
+      'etica-deontologia-ddhh',
+      'procesos-psico-basicos',
+      'psicoanalisis-francesa-1'
+    ],
+    fechas: '384 – 322 a. C.',
+    origen: 'Estagira · Atenas (El Liceo), Antigua Grecia',
+    corriente: 'Filosofía y Fenomenología',
+    resumenCorto:
+      'Filósofo griego discípulo de Platón y fundador del Liceo. Considerado el primer gran sistematizador de los procesos psicológicos ("Acerca del alma" y "Parva Naturalia": percepción, memoria, imaginación y sueños) y referente decisivo de la ética práctica ("Ética a Nicómaco": phrónesis, hábito y carácter).',
+    biografia:
+      'Nacido en Estagira (Macedonia), formado durante veinte años en la Academia de Platón y fundador del Liceo en Atenas, Aristóteles construyó una enciclopedia viva del saber antiguo que abarcó la lógica, la biología, la ética, la política, la retórica y el estudio sistemático de los fenómenos del alma (psyché).\n\nEn Psicología UBA su obra ocupa un lugar estructural en Problemas Filosóficos, Historia de la Psicología, Procesos Básicos y Ética y Derechos Humanos: en "Parva Naturalia" (y "Acerca del alma") superó el dualismo platónico pensando al alma como forma del cuerpo vivo y estudió empíricamente la percepción, la memoria, el recuerdo, el dormir y los sueños; en "Ética a Nicómaco" fundó la reflexión sobre la virtud como hábito, la deliberación y la prudencia situada (phrónesis), retomada además por Hannah Arendt, Franz Brentano y Jacques Lacan.',
+    principalesAportes: [
+      'Ética práctica y virtud en "Ética a Nicómaco": define el bien humano (eudaimonía) como actividad del alma conforme a la virtud, forjada por el hábito (êthos), la elección deliberada (proaíresis) y la prudencia práctica en situación (phrónesis).',
+      'Psicofisiología en "Parva Naturalia": colección de tratados breves ("De la sensación y lo sensible", "De la memoria y la reminiscencia", "Del sueño y la vigilia", "De los ensueños") que inauguran el estudio naturalista de la percepción, la huella mnémica, la asociación de recuerdos y la actividad onírica.',
+      'Hilemorfismo en "Acerca del alma" (De Anima): el alma no es una sustancia separada prisionera del cuerpo, sino la forma y principio vital (entelequia) de un cuerpo orgánico —anticipando las lecturas corporeizadas y funcionalistas de la mente.',
+      'Huella en el pensamiento contemporáneo: inspira la intencionalidad en Franz Brentano, la acción política en Hannah Arendt, las leyes de asociación en el empirismo y los conceptos de "týchē" y "automaton" en el Seminario XI de Jacques Lacan.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Phrónesis y Eudaimonía (Ética a Nicómaco)',
+        explicacion:
+          'La sabiduría práctica (phrónesis) permite deliberar bien en cada situación singular —clave en ética profesional— orientada hacia una vida lograda y plena (eudaimonía).'
+      },
+      {
+        termino: 'Memoria, Sensación y Sueños (Parva Naturalia)',
+        explicacion:
+          'Análisis empírico de los procesos psicofisiológicos comunes al alma y al cuerpo: percepción sensible, persistencia de imágenes (phantásmata), leyes asociativas del recuerdo y origen natural de los sueños.'
+      },
+      {
+        termino: 'Hilemorfismo (Alma como forma del cuerpo)',
+        explicacion:
+          'Cuerpo (materia) y alma (forma) constituyen una unidad inseparable en el ser vivo, diferenciando funciones nutritiva, sensitiva e intelectiva.'
+      },
+      {
+        termino: 'Hábito (Êthos) y Justo medio',
+        explicacion:
+          'El carácter ético no es puramente innato ni teórico: se construye mediante la práctica repetida y la búsqueda reflexiva del término medio entre el exceso y el defecto.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Ética a Nicómaco',
+        año: 'c. 349 a. C.',
+        resumen: 'Tratado fundacional de la ética occidental sobre eudaimonía, carácter, deliberación, amistad (philía) y prudencia práctica (phrónesis).'
+      },
+      {
+        titulo: 'Parva Naturalia (Tratados breves de historia natural)',
+        año: 'c. 335 – 323 a. C.',
+        resumen: 'Reúne sus estudios psicofisiológicos clásicos sobre sensación, memoria y reminiscencia, sueño, vigilia y sueños.'
+      },
+      {
+        titulo: 'Acerca del alma (De Anima)',
+        año: 'c. 350 a. C.',
+        resumen: 'Primer tratado sistemático de psicología en la historia occidental: hilemorfismo y facultades del alma.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Platón', autorId: 'platon', nota: 'Maestro durante veinte años en la Academia; interlocutor decisivo de su ética y teoría del alma' }
+    ],
+    influencioA: [
+      { nombre: 'Franz Brentano', autorId: 'brentano', nota: 'Retomó su estudio del alma y la inexistencia intencional en la base de la fenomenología' },
+      { nombre: 'Hannah Arendt', autorId: 'arendt', nota: 'Distinción entre praxis, poiesis y vida política (zoon politikón) en "La condición humana"' },
+      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Lectura de la "Ética a Nicómaco" (Seminario VII) y de "týchē / automaton" de la Física (Seminario XI)' },
+      { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Relectura fenomenológica de la phrónesis y la facticidad en la ética aristotélica' }
+    ]
   }
 ];

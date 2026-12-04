@@ -196,7 +196,9 @@ export function AutoresSection({ materias, onSelectAutor }: AutoresSectionProps)
                       autorId={autor.id}
                       nombre={autor.nombre}
                       apellidoCorto={autor.apellidoCorto}
+                      subtitle={`${autor.corriente} · ${autor.fechas}`}
                       size="card"
+                      expandable
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-[11px] font-bold tracking-wide text-bordo mb-1 leading-snug">

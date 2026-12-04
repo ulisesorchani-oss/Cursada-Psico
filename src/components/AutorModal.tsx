@@ -116,7 +116,9 @@ export function AutorModal({
                   autorId={autor.id}
                   nombre={autor.nombre}
                   apellidoCorto={autor.apellidoCorto}
+                  subtitle={`${autor.corriente} · ${autor.fechas}`}
                   size="modal"
+                  expandable
                 />
                 <div className="min-w-0">
                   <p className="text-xs font-bold tracking-wide text-bordo mb-1.5">

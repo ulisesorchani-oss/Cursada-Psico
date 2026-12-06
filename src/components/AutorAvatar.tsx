@@ -22,10 +22,13 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'vygotsky',
   'skinner',
   'bowlby',
+  'bruner',
+  'erikson',
   // TCC y Neurociencias
   'beck',
   'luria',
   'pavlov',
+  'bandura',
   // Social e Institucional
   'lewin',
   'milgram',
@@ -34,10 +37,14 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   // Sistémica y Humanista
   'bateson',
   'rogers',
+  'maslow',
+  'minuchin',
+  'watzlawick',
   // Epistemología y Lenguaje
   'saussure',
   'kuhn',
   'popper',
+  'chomsky',
   // Filosofía y Fenomenología
   'platon',
   'aristoteles',
@@ -45,6 +52,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'kant',
   'hegel',
   'nietzsche',
+  'heidegger',
   'foucault',
   'arendt',
   'butler',
@@ -60,6 +68,9 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'samaja',
   'nasio',
   'mazzuca',
+  'ferreiro',
+  'pavlovsky',
+  'knobel',
 ]);
 
 export function getAutorPortraitUrl(autorId: string): string | null {

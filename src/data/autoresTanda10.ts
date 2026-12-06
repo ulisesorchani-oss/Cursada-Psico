@@ -1697,5 +1697,83 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
       { nombre: 'Psicoterapia Existencial y Clínica Fenomenológica', nota: 'Referente central del Daseinsanalyse europeo y de la psicosomática fenomenológica' },
       { nombre: 'Pablo Diego Muñoz', autorId: 'pablo-munoz', nota: 'Diálogo contemporáneo sobre fenomenología, psicoanálisis y clínica existencial en la UBA' }
     ]
+  },
+  // ======================== PSICOANÁLISIS LACANIANO ARGENTINO ========================
+  {
+    id: 'norberto-rabinovich',
+    nombre: 'Norberto Rabinovich',
+    apellidoCorto: 'Rabinovich',
+    matchKeys: ['norberto rabinovich', 'rabinovich n', 'n rabinovich'],
+    materiaIdsExtra: [
+      'psicoanalisis-francesa-1',
+      'psicoanalisis-francesa-2',
+      'clinica-emergencia',
+      'psico-clinica-psicoterapias-1'
+    ],
+    fechas: 'Contemporáneo',
+    origen: 'Buenos Aires, Argentina',
+    corriente: 'Referentes UBA / Argentina',
+    resumenCorto:
+      'Psicoanalista y ensayista argentino de orientación lacaniana. Autor de "Lágrimas de lo real" (2007) y "El Nombre del Padre: articulación entre la letra, la ley y el goce", reconocido por su lectura rigurosa y crítica de la relación entre letra, ley, goce, interpretación y el estatuto del padre real en Freud y Lacan.',
+    biografia:
+      'Psicoanalista radicado en Buenos Aires y figura singular del lacanismo argentino contemporáneo, Norberto Rabinovich ha desarrollado a lo largo de décadas de práctica clínica, seminarios y libros una lectura propia, incisiva y sin concesiones escolásticas de la obra de Sigmund Freud y Jacques Lacan.\n\nEn el ámbito universitario y hospitalario argentino (incluida la bibliografía obligatoria de Prácticas Clínicas de Psicología UBA, donde se trabaja "Lágrimas de lo real") se destaca por articular con claridad los nudos más complejos de la enseñanza lacaniana —el Nombre del Padre, la letra, la ley, el goce, la represión originaria y el valor de la interpretación— en diálogo crítico tanto con la herencia de Oscar Masotta como con las lecturas hegemónicas del movimiento lacaniano.',
+    principalesAportes: [
+      'Estudio sobre el goce y lo real ("Lágrimas de lo real", 2007): examina las modalidades del goce, el sufrimiento neurótico y la dirección de la cura cuando la palabra toca el borde de lo real.',
+      'Relectura del Nombre del Padre ("El Nombre del Padre: articulación entre la letra, la ley y el goce"): articula la función paterna con el origen de la escritura, el rasgo unario, el padre real y la represión originaria, debatiendo las lecturas exclusivamente imaginarias o normativas del padre.',
+      'Defensa y precisión de la interpretación analítica ("El inconsciente lacaniano", "La letra y la verdad"): polemiza contra el desplazamiento mecánico de la interpretación en favor de un "acto" desvinculado de la estructura del lenguaje y del inconsciente.',
+      'Tensión entre psicoanálisis y religiosidad ("El pecado original del psicoanálisis"): analiza cómo la demanda de sentido totalizante y la religiosidad reaparecen constantemente incluso dentro de las propias instituciones psicoanalíticas.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Letra, Ley y Goce (Nombre del Padre)',
+        explicacion:
+          'Triple articulación que sostiene la estructura subjetiva: la ley humana no descansa en una autoridad arbitraria, sino en una inscripción real en el lenguaje que acota y orienta el goce.'
+      },
+      {
+        termino: 'Lágrimas de lo real',
+        explicacion:
+          'Abordaje clínico del goce que desborda al sentido y al fantasma, interrogando cómo la transferencia y la interpretación permiten conmover la fijación pulsional.'
+      },
+      {
+        termino: 'El inconsciente lacaniano e interpretación',
+        explicacion:
+          'Reivindica la eficacia de la interpretación analítica en la estructura de lenguaje del inconsciente para incidir sobre lo real pulsional.'
+      },
+      {
+        termino: 'Psicoanálisis vs. religiosidad del sentido',
+        explicacion:
+          'Distingue la posición analítica —abierta a un real sin sentido último— de la tentación religiosa de clausurar toda falta con sentidos absolutos.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Lágrimas de lo real: un estudio sobre el goce',
+        año: '2007',
+        resumen: 'Investigación clínica y teórica sobre goce, transferencia y dirección de la cura (citada en prácticas clínicas UBA).'
+      },
+      {
+        titulo: 'El Nombre del Padre: articulación entre la letra, la ley y el goce',
+        año: '1998 / 2013',
+        resumen: 'Su obra más difundida sobre el padre real, el rasgo unario, la metáfora y la represión originaria en Freud y Lacan.'
+      },
+      {
+        titulo: 'El inconsciente lacaniano',
+        año: '2004 / 2010',
+        resumen: 'Recorrido riguroso por el retorno de Lacan a Freud, la lógica del significante y el lugar de la interpretación.'
+      },
+      {
+        titulo: 'El pecado original del psicoanálisis / La letra y la verdad',
+        año: '2014 – 2018',
+        resumen: 'Ensayos sobre los impasses del movimiento psicoanalítico, la letra, la verdad y la religiosidad.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Inconsciente, represión originaria, pulsión y función paterna' },
+      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Letra, Nombre del Padre, goce y estructura de lenguaje del inconsciente' },
+      { nombre: 'Oscar Masotta', autorId: 'masotta', nota: 'Reconocimiento explícito y revisión crítica de la introducción de Lacan en Argentina' }
+    ],
+    influencioA: [
+      { nombre: 'Psicoanálisis Lacaniano en Argentina y Latinoamérica', nota: 'Seminarios clínicos y lectura crítica independiente de la obra de Lacan' }
+    ]
   }
 ];

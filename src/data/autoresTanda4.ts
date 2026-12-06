@@ -418,7 +418,7 @@ export const AUTORES_TANDA_4: AutorProfile[] = [
     ],
     influencioA: [
       { nombre: 'Ludwig Binswanger', autorId: 'binswanger', nota: 'Fundación del Daseinsanalyse en psicopatología' },
-      { nombre: 'Medard Boss', nota: 'Daseinsanalyse clínico y Seminarios de Zollikon (1959–1969)' },
+      { nombre: 'Medard Boss', autorId: 'boss', nota: 'Daseinsanalyse clínico y Seminarios de Zollikon (1959–1969)' },
       { nombre: 'Jean-Paul Sartre', autorId: 'sartre', nota: 'Existencialismo francés y ontología de la libertad' },
       { nombre: 'Maurice Merleau-Ponty', autorId: 'merleau-ponty', nota: 'Fenomenología existencial del ser-en-el-mundo' },
       { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Palabra plena, verdad como aletheia y diálogo sobre el ser y el lenguaje' }

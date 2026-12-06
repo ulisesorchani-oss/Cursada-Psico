@@ -401,7 +401,8 @@ export const AUTORES_TANDA_3: AutorProfile[] = [
     influencioA: [
       { nombre: 'Michel Foucault', autorId: 'foucault', nota: 'Foucault tradujo e introdujo "Sueño y existencia" en 1954' },
       { nombre: 'Pablo Diego Muñoz', autorId: 'pablo-munoz', nota: 'Enseñanza de Psicología Fenomenológica y Existencial en la UBA' },
-      { nombre: 'Medard Boss y Rollo May', nota: 'Psicoterapia existencial en Europa y Estados Unidos' }
+      { nombre: 'Medard Boss', autorId: 'boss', nota: 'Continuidad clínica del Daseinsanalyse en Zúrich y Seminarios de Zollikon' },
+      { nombre: 'Rollo May', nota: 'Difusión de la psicoterapia existencial en Estados Unidos' }
     ]
   },
 

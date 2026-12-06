@@ -1615,5 +1615,87 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
       { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Lectura de la "Ética a Nicómaco" (Seminario VII) y de "týchē / automaton" de la Física (Seminario XI)' },
       { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Relectura fenomenológica de la phrónesis y la facticidad en la ética aristotélica' }
     ]
+  },
+  // ======================== ANÁLISIS EXISTENCIAL (DASEINSANALYSE) ========================
+  {
+    id: 'boss',
+    nombre: 'Medard Boss',
+    apellidoCorto: 'Boss',
+    matchKeys: ['medard boss', 'boss'],
+    materiaIdsExtra: [
+      'psicopatologia',
+      'psico-clinica-psicoterapias-1',
+      'perspectiva-antropologica-clinica',
+      'historia-psico',
+      'problemas-filosoficos'
+    ],
+    fechas: '1903 – 1990',
+    origen: 'St. Gallen · Zúrich / Zollikon, Suiza',
+    corriente: 'Sistémica y Humanista',
+    resumenCorto:
+      'Psiquiatra y psicoterapeuta suizo, principal referente clínico del Análisis Existencial (Daseinsanalyse) y anfitrión de los célebres Seminarios de Zollikon (1959–1969) junto a Martin Heidegger. Analizado por Sigmund Freud y colaborador de Eugen Bleuler y Carl G. Jung, replanteó la clínica, los sueños y la psicosomática desde el "ser-en-el-mundo".',
+    biografia:
+      'Formado en medicina y psiquiatría en Zúrich (en la clínica Burghölzli bajo la dirección de Eugen Bleuler), analizado brevemente por Sigmund Freud en Viena en 1925 y vinculado durante años con Carl G. Jung y Ludwig Binswanger, Medard Boss encontró en la filosofía de Martin Heidegger la clave para superar las aporías mecanicistas de la medicina y la metapsicología clásica.\n\nDurante más de veinte años mantuvo una estrecha amistad y colaboración con Heidegger, quien dictó en la casa de Boss los célebres "Seminarios de Zollikon" (1959–1969) ante psiquiatras y médicos suizos. A diferencia de Binswanger —a quien Heidegger criticó por "subjetivizar" el Dasein—, Boss desarrolló un Daseinsanalyse estrictamente fiel a la ontología heideggeriana, con aportes decisivos sobre el análisis fenomenológico de los sueños, la corporalidad ("corpear"), la psicosomática y la apertura existencial en psicoterapia.',
+    principalesAportes: [
+      'Consolidación clínica del Daseinsanalyse (Análisis Existencial) y creación del Instituto de Daseinsanalyse de Zúrich: concibe el padecimiento psíquico y psicosomático como una restricción de la apertura y libertad del ser-en-el-mundo.',
+      'Organización y edición de los "Seminarios de Zollikon" (1959–1969) junto a Martin Heidegger: diálogo único entre ontología fenomenológica, psiquiatría, medicina y crítica a la metapsicología causal-energética.',
+      'Teoría fenomenológica de los sueños ("El análisis de los sueños", 1953 / 1977): propone comprender el sueño tal como se muestra en su propia realidad existencial, sin reducirlo a símbolos disfrazados ni a mecanismos hidráulicos ocultos.',
+      'Fundamentos existenciales de la medicina y la psicología (1971): reformula la noción de cuerpo ("corpear" / Leib), espacialidad, temporalidad, co-existencia y enfermedad frente al dualismo cartesiano mente/cuerpo.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Daseinsanalyse clínico',
+        explicacion:
+          'Psicoterapia fenomenológico-existencial centrada en despejar las restricciones que impiden al paciente desplegar libremente sus posibilidades de ser-en-el-mundo.'
+      },
+      {
+        termino: 'Seminarios de Zollikon',
+        explicacion:
+          'Encuentros celebrados entre 1959 y 1969 entre Heidegger y médicos/psiquiatras convocados por Boss para repensar el método científico, el cuerpo, el tiempo y el encuentro clínico.'
+      },
+      {
+        termino: 'Fenomenología del sueño',
+        explicacion:
+          'El soñar es otro modo genuino de existir en el mundo: en vez de buscar un "contenido latente" detrás de la escena, el terapeuta atiende a cómo el soñante se relaciona con lo que aparece.'
+      },
+      {
+        termino: 'Corpear (Leiben) y Psicosomática',
+        explicacion:
+          'El cuerpo humano no es un objeto físico (Körper) acoplado a una mente, sino el modo encarnado en que el Dasein responde al mundo; el síntoma corporal expresa una estrechez existencial.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Fundamentos existenciales de la medicina y la psicología',
+        año: '1971 / 1979',
+        resumen: 'Obra sistemática donde desarrolla su antropología médica, los existenciales del Dasein y la clínica daseinsanalítica.'
+      },
+      {
+        titulo: 'Seminarios de Zollikon (ed. de Medard Boss, con Martin Heidegger)',
+        año: '1987',
+        resumen: 'Protocolos, diálogos y cartas de diez años de trabajo conjunto entre Heidegger y Boss sobre psiquiatría y fenomenología.'
+      },
+      {
+        titulo: 'Psicoanálisis y analítica existencial (Psychoanalysis and Daseinsanalysis)',
+        año: '1957 / 1963',
+        resumen: 'Confronta la práctica clínica freudiana con la fenomenología existencial, conservando la escucha clínica y criticando la metapsicología mecanicista.'
+      },
+      {
+        titulo: 'El análisis de los sueños (I Dreamt Last Night...)',
+        año: '1953 / 1977',
+        resumen: 'Clásico sobre el abordaje fenomenológico directo del soñar frente a las lecturas meramente simbólicas.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Martin Heidegger', autorId: 'heidegger', nota: 'Maestro, amigo y co-conductor de los Seminarios de Zollikon; fundamento ontológico del Daseinsanalyse' },
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Analista en Viena (1925) y punto de partida clínico luego revisado desde la fenomenología' },
+      { nombre: 'Ludwig Binswanger', autorId: 'binswanger', nota: 'Pionero suizo del Análisis Existencial con quien debatió el alcance de la analítica del Dasein' },
+      { nombre: 'Eugen Bleuler', autorId: 'bleuler', nota: 'Formación psiquiátrica inicial en el hospital Burghölzli de Zúrich' },
+      { nombre: 'Carl G. Jung', autorId: 'jung', nota: 'Diálogo y colaboración durante una década en Zúrich sobre sueños y psicoterapia' }
+    ],
+    influencioA: [
+      { nombre: 'Psicoterapia Existencial y Clínica Fenomenológica', nota: 'Referente central del Daseinsanalyse europeo y de la psicosomática fenomenológica' },
+      { nombre: 'Pablo Diego Muñoz', autorId: 'pablo-munoz', nota: 'Diálogo contemporáneo sobre fenomenología, psicoanálisis y clínica existencial en la UBA' }
+    ]
   }
 ];

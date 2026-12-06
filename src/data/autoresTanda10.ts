@@ -1775,5 +1775,158 @@ export const AUTORES_TANDA_10: AutorProfile[] = [
     influencioA: [
       { nombre: 'Psicoanálisis Lacaniano en Argentina y Latinoamérica', nota: 'Seminarios clínicos y lectura crítica independiente de la obra de Lacan' }
     ]
+  },
+  {
+    id: 'diana-rabinovich',
+    nombre: 'Diana S. Rabinovich',
+    apellidoCorto: 'Rabinovich',
+    matchKeys: ['diana rabinovich', 'diana s rabinovich', 'rabinovich d', 'rabinovich d s'],
+    materiaIdsExtra: [
+      'psicoanalisis-francesa-1',
+      'psicoanalisis-francesa-2',
+      'psico-clinica-psicoterapias-1',
+      'psicopatologia'
+    ],
+    fechas: '1943 – 2021',
+    origen: 'Buenos Aires · UBA / París VIII, Argentina',
+    corriente: 'Referentes UBA / Argentina',
+    resumenCorto:
+      'Psicoanalista argentina, Profesora Emérita de la UBA y titular fundadora de Psicoanálisis: Escuela Francesa Cát. I (desde 1986). Traductora de Seminarios de Jacques Lacan, cofundadora de Ediciones Manantial y referente central en las clínicas de la pulsión, las impulsiones, la angustia y el deseo del psicoanalista.',
+    biografia:
+      'Egresada de las primeras promociones de Psicología de la UBA, doctora en Psicoanálisis por la Universidad de París VIII y exiliada durante la dictadura en Caracas —donde en julio de 1980 organizó la única visita de Jacques Lacan a América del Sur—, Diana Silvia Rabinovich regresó con la democracia para transformar la enseñanza del psicoanálisis en la universidad pública argentina.\n\nProfesora titular por concurso de Psicoanálisis: Escuela Francesa Cát. I en la UBA desde 1986, Profesora Emérita, cofundadora de Ediciones Manantial (1984) y traductora al español de Seminarios clave de Lacan (entre ellos "La ética del psicoanálisis"), dejó una obra rigurosa y clínica que es bibliografía obligatoria central en Escuela Francesa, Patologías del Acto, Anorexias/Bulimias y Clínica de Adultos en Psicología UBA.',
+    principalesAportes: [
+      'Clínica de la pulsión y las impulsiones ("Una clínica de la pulsión: las impulsiones", 1989): delimitó rigurosamente las patologías del acto (impulsiones, pasaje al acto, anorexias, bulimias, adicciones) donde el objeto a desborda el marco del síntoma neurótico.',
+      'Teoría del "deseo del psicoanalista" ("El deseo del psicoanalista. Libertad y determinación en psicoanálisis", 1999): precisó la diferencia entre contratransferencia y deseo del analista como operador ético de la dirección de la cura.',
+      'Estudios sobre la angustia, el objeto a y la transferencia ("La angustia y el deseo del Otro", 1993; "Modos lógicos del amor de transferencia", 1992): lectura articulada de Freud, Hegel/Kojève y Lacan que formó a generaciones de estudiantes de la UBA.',
+      'Transmisión institucional y editorial: fundó la Cátedra I de Escuela Francesa en la UBA, el Centro Franco-Argentino de Altos Estudios y Ediciones Manantial, además de traducir seminarios fundamentales de Lacan al castellano.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Impulsiones y patologías del acto',
+        explicacion:
+          'Presentaciones clínicas donde la pulsión se satisface en cortocircuito por fuera del desciframiento sintomático clásico, exigiendo maniobras específicas en la transferencia.'
+      },
+      {
+        termino: 'Deseo del psicoanalista',
+        explicacion:
+          'Posición ética no ligada a los ideales ni a la persona del analista, sino a sostener la diferencia absoluta que permite al analizante interrogar su propio deseo.'
+      },
+      {
+        termino: 'La angustia y el deseo del Otro',
+        explicacion:
+          'Articulación del Seminario X de Lacan con "Inhibición, síntoma y angustia" de Freud: la angustia como señal ante la cercanía del objeto a y el enigma del deseo del Otro.'
+      },
+      {
+        termino: 'Modos lógicos de la transferencia',
+        explicacion:
+          'Análisis de la transferencia más allá de su vertiente imaginaria, pensada desde el sujeto supuesto saber, el amor y la presencia real del objeto.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Una clínica de la pulsión: las impulsiones',
+        año: '1989',
+        resumen: 'Texto clásico de la UBA sobre patologías del acto, carácter, objeto a e impulsiones.'
+      },
+      {
+        titulo: 'La angustia y el deseo del Otro',
+        año: '1993',
+        resumen: 'Lectura obligatoria en Escuela Francesa UBA sobre el Grafo del deseo, el fantasma, Hegel y la angustia.'
+      },
+      {
+        titulo: 'El deseo del psicoanalista: libertad y determinación en psicoanálisis',
+        año: '1999',
+        resumen: 'Investigación clave sobre ética clínica, contratransferencia y posición del analista.'
+      },
+      {
+        titulo: 'Sexualidad y significante / El concepto de objeto en la teoría psicoanalítica',
+        año: '1986 / 1988',
+        resumen: 'Obras fundacionales de su cátedra sobre significante, falo y evolución del concepto de objeto en Freud y Lacan.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Traductora de sus Seminarios, organizadora del Seminario de Caracas (1980) y principal difusora en la UBA' },
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Metapsicología de la pulsión, la angustia y el objeto leída en articulación directa con Lacan' },
+      { nombre: 'G. W. F. Hegel', autorId: 'hegel', nota: 'Dialéctica del deseo y el reconocimiento (vía Kojève) en su lectura del deseo del Otro' }
+    ],
+    influencioA: [
+      { nombre: 'Psicoanálisis: Escuela Francesa (UBA)', nota: 'Titular fundadora de la Cátedra I y maestra de generaciones de docentes y clínicos argentinos' },
+      { nombre: 'Ediciones Manantial y Clínica Contemporánea', nota: 'Referente editorial e intelectual del psicoanálisis en lengua española' }
+    ]
+  },
+  {
+    id: 'omar-mosquera',
+    nombre: 'Omar Mosquera',
+    apellidoCorto: 'Mosquera',
+    matchKeys: ['omar mosquera', 'mosquera o', 'mosquera'],
+    materiaIdsExtra: [
+      'psico-clinica-psicoterapias-1',
+      'psicoanalisis-freud',
+      'psicopatologia'
+    ],
+    fechas: 'Contemporáneo',
+    origen: 'Buenos Aires, Argentina',
+    corriente: 'Referentes UBA / Argentina',
+    resumenCorto:
+      'Psicoanalista argentino, Doctor en Psicología y profesor titular de psicopatología, clínica y teoría freudiana. Reconocido por sus investigaciones metapsicológicas sobre el superyó, el masoquismo moral, las pulsiones en análisis y el malestar en la cultura (bibliografía obligatoria en Clínica de Adultos UBA).',
+    biografia:
+      'Doctor en Psicología por la Universidad del Salvador —donde ejerce la docencia universitaria desde 1980— y profesor titular de cátedras de psicopatología, clínica y teoría psicoanalítica freudiana en distintas universidades argentinas, Omar Mosquera es uno de los especialistas contemporáneos más minuciosos en la metapsicología freudiana.\n\nEn Psicología UBA su libro "El superyó. La elaboración freudiana" (particularmente su capítulo sobre "El masoquismo moral: una erótica del Superyó") integra la bibliografía obligatoria de Clínica de Adultos / Psicoterapias I para trabajar los obstáculos en las neurosis: reacción terapéutica negativa, necesidad de castigo, culpa inconsciente y economía pulsional del superyó.',
+    principalesAportes: [
+      'Investigación exhaustiva sobre el superyó ("El superyó. La elaboración freudiana", 2011 / 2021): reconstruye paso a paso la génesis freudiana del superyó desde el ideal del yo y la melancolía hasta su articulación con la pulsión de muerte.',
+      'El masoquismo moral como "erótica del Superyó": analiza cómo la severidad moral y la necesidad inconsciente de castigo se erotizan y generan obstáculos severos en la clínica de las neurosis (reacción terapéutica negativa).',
+      'Clínica de las pulsiones ("Las pulsiones en análisis. Metapsicología y clínica", 2016): articula los destinos pulsionales freudianos con las intervenciones posibles en el dispositivo analítico.',
+      'Superyó femenino y lectura freudiana de la cultura ("El superyó en las mujeres", 2020; "La cultura como objeto de psicoanálisis"): interroga los lazos entre amor del Otro, goce femenino y malestar cultural.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Masoquismo moral (Erótica del Superyó)',
+        explicacion:
+          'Re-sexualización de la moralidad por la cual el yo busca el castigo del superyó o del destino, produciendo sufrimiento repetitivo y resistencia a la curación.'
+      },
+      {
+        termino: 'Elaboración freudiana del Superyó',
+        explicacion:
+          'Instancia heredera del complejo de Edipo que no es solo conciencia moral protectora, sino también un imperativo cruel alimentado por la pulsión de muerte.'
+      },
+      {
+        termino: 'Obstáculos en las neurosis',
+        explicacion:
+          'Formas de resistencia estructural en la cura (culpa inconsciente, reacción terapéutica negativa, fijación pulsional) que exigen trabajar más allá del principio de placer.'
+      },
+      {
+        termino: 'Pulsiones en análisis',
+        explicacion:
+          'Articulación entre el empuje pulsional, las defensas del yo y el trabajo de elaboración clínica en la transferencia.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'El superyó: la elaboración freudiana',
+        año: '2011 / 2021',
+        resumen: 'Obra de referencia (Letra Viva) citada en Clínica de Adultos UBA sobre superyó y masoquismo moral.'
+      },
+      {
+        titulo: 'Las pulsiones en análisis: metapsicología y clínica',
+        año: '2016',
+        resumen: 'Estudio clínico-metapsicológico sobre la teoría pulsional freudiana y su abordaje en la cura.'
+      },
+      {
+        titulo: 'El superyó en las mujeres: entre el amor del Otro y el goce femenino',
+        año: '2020',
+        resumen: 'Revisa críticamente la tesis clásica de Freud sobre el superyó femenino en diálogo con Lacan.'
+      },
+      {
+        titulo: 'La cultura como objeto de psicoanálisis: una lectura freudiana',
+        año: '2023',
+        resumen: 'Recorrido por los textos culturales de Freud, la pulsión y el lazo social contemporáneo.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Sigmund Freud', autorId: 'freud', nota: 'Eje central de toda su investigación: segunda tópica, superyó, masoquismo moral y pulsiones' },
+      { nombre: 'Jacques Lacan', autorId: 'lacan', nota: 'Diálogo sobre goce, imperativo superyoico y posición femenina' }
+    ],
+    influencioA: [
+      { nombre: 'Clínica Psicoanalítica y Formación Universitaria en Argentina', nota: 'Referente contemporáneo en metapsicología freudiana, superyó y obstáculos clínicos en las neurosis' }
+    ]
   }
 ];

@@ -1800,9 +1800,11 @@ export const AUTORES: AutorProfile[] = [...AUTORES_RAW].sort((a, b) => {
 
 export function getAuthorBirthYear(fechas: string): number {
   const birthPart = fechas.split(/[–-]/)[0]?.trim() ?? '';
-  const bcMatch = birthPart.match(/(\d+)\s*a\.?\s*C\.?/i);
-  if (bcMatch) return -parseInt(bcMatch[1], 10);
-  const yearMatch = birthPart.match(/^(\d{4})\b/);
+  if (/a\.?\s*C\.?/i.test(fechas)) {
+    const numMatch = birthPart.match(/(\d+)/);
+    if (numMatch) return -parseInt(numMatch[1], 10);
+  }
+  const yearMatch = birthPart.match(/(\d{4})\b/);
   if (yearMatch) return parseInt(yearMatch[1], 10);
   if (/siglo\s*xx/i.test(birthPart)) return 9998;
   return 9999;

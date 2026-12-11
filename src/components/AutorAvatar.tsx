@@ -94,6 +94,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'diana-rabinovich',
   'ana-maria-fernandez',
   'stolkiner',
+  'segato',
 ]);
 
 export function getAutorPortraitUrl(autorId: string): string | null {

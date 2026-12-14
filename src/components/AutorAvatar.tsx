@@ -48,6 +48,9 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'castoriadis',
   'bourdieu',
   'asch',
+  'goffman',
+  'basaglia',
+  'bauman',
   // Sistémica y Humanista
   'bateson',
   'rogers',
@@ -57,6 +60,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'frankl',
   'boss',
   'binswanger',
+  'selvini-palazzoli',
   // Epistemología y Lenguaje
   'saussure',
   'kuhn',
@@ -65,6 +69,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'wittgenstein',
   'levi-strauss',
   'bachelard',
+  'barthes',
   // Filosofía y Fenomenología
   'platon',
   'aristoteles',
@@ -84,6 +89,9 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'adorno',
   'foucault',
   'arendt',
+  'deleuze',
+  'habermas',
+  'derrida',
   'butler',
   // Referentes UBA / Argentina
   'pichon-riviere',
@@ -106,6 +114,10 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'stolkiner',
   'segato',
   'lombardi',
+  'elida-fernandez',
+  'norberto-rabinovich',
+  'omar-mosquera',
+  'siquier-de-ocampo',
 ]);
 
 export function getAutorPortraitUrl(autorId: string): string | null {

@@ -11,7 +11,9 @@ import {
   FolderOpen,
   Instagram,
   Check,
-  RotateCcw
+  RotateCcw,
+  AlertTriangle,
+  Clock
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
@@ -47,13 +49,13 @@ const TESIS_MILESTONES: readonly TesisMilestone[] = [
     id: 'redaccion-borrador',
     step: '04',
     label: 'Redacción de borrador',
-    detail: 'Escritura completa del desarrollo, devoluciones y citas en Normas APA.'
+    detail: 'Escritura completa del desarrollo (~25–30 carillas), devoluciones y citas en Normas APA.'
   },
   {
     id: 'entrega-escrita',
     step: '05',
-    label: 'Tesis escrita aprobada',
-    detail: 'Entrega formal del manuscrito final y dictamen favorable del Jurado evaluador.'
+    label: 'Nota 3 y tesis escrita aprobada',
+    detail: 'Subir PDF, obtener aval del tutor/a, generar Nota 3 y recibir dictamen favorable del Jurado.'
   },
   {
     id: 'defensa-final',
@@ -82,6 +84,16 @@ const EDI_TESIS_URL = 'https://edipsicouba.net.ar/academico/que-es-la-tesis/';
 const SISTEMA_ACADEMICO_URL = 'http://academica.psi.uba.ar/';
 const MAGA_DRIVE_URL = 'https://drive.google.com/drive/folders/1CGyZY7Dl8Vg_QMafk95GGrWiGdAZOP7V';
 const MAGA_IG_URL = 'https://www.instagram.com/maga.creaycomunica?cnvx=MWswMWZsMWhneW4zMA==';
+
+const FORMAL_SPECS = [
+  '25 a 30 carillas (sin anexos)',
+  'Hoja A4',
+  'Arial o Times New Roman 12',
+  'Interlineado 1.5',
+  'Normas APA'
+] as const;
+
+const DEFENSE_TURNS = ['Febrero–Marzo', 'Mayo', 'Julio', 'Septiembre', 'Diciembre'] as const;
 
 interface TesisResource {
   title: string;
@@ -169,12 +181,12 @@ const KEY_POINTS: KeyPoint[] = [
   {
     number: '03',
     title: '¿Quién puede ser Tutor/a?',
-    body: 'Puede cumplir el rol cualquier Profesor/a o JTP de la Facultad, o un ATP 1° (Ayudante de Trabajos Prácticos) que acredite formación específica en la temática elegida. Cada estudiante propone y acuerda su tutoría.'
+    body: 'Cualquier Profesor/a o JTP de la Facultad, o un ATP 1° con formación específica en la temática. Si tutorea por primera vez, debe adjuntar un CV abreviado con su actividad académica en la Facultad. Reglamentariamente podés cambiar de tutor/a hasta una (1) vez sin perjuicio.'
   },
   {
     number: '04',
-    title: 'Requisitos para la defensa oral',
-    body: 'Para llegar a la instancia de defensa oral ante el Jurado es requisito tener la tesis escrita aprobada y contar con la totalidad de las materias del plan de estudios aprobadas (si adeudás finales obligatorios, tenés que rendir en el 1er llamado del turno).'
+    title: 'Evaluación escrita y defensa oral',
+    body: 'El Jurado (2 profesores/JTP) califica el escrito como Aprobado o Desaprobado; si solicita correcciones, contás con 90 días para reenviarlo con aval de tutoría. Para defender oralmente necesitás el escrito aprobado y las 28 materias del plan aprobadas.'
   }
 ];
 
@@ -445,7 +457,7 @@ export function TesisSection() {
               Guía rápida: requisitos y pasos clave
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
               {KEY_POINTS.map((item) => (
                 <div
                   key={item.number}
@@ -458,6 +470,80 @@ export function TesisSection() {
                   <p className="text-xs text-muted leading-relaxed">{item.body}</p>
                 </div>
               ))}
+            </div>
+
+            {/* Pautas formales rápidas */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-paper border border-ink/8 mb-5">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-bordo mb-2.5">
+                Pautas formales rápidas (Instructivo UBA)
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {FORMAL_SPECS.map((spec) => (
+                  <span
+                    key={spec}
+                    className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-ink/10 text-xs font-medium text-ink"
+                  >
+                    {spec}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Alerta clave de Nota 3 */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-bordo/[0.045] border border-bordo/25 text-xs leading-relaxed flex items-start gap-3 mb-5">
+              <AlertTriangle size={16} className="text-bordo shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="font-bold text-bordo uppercase tracking-wide text-[11px]">
+                  Importante · No te olvides de generar la Nota 3
+                </p>
+                <p className="text-ink">
+                  Subir el PDF al Sistema Académico y recibir el mail con el aval de tu tutor/a{' '}
+                  <strong className="font-semibold">no alcanza</strong> para entregar la tesis: una
+                  vez confirmado el aval, tenés que volver a entrar al Sistema Académico y presionar{' '}
+                  <strong className="font-semibold">«Generar Nota 3»</strong> para que la Oficina de
+                  Tesis registre la presentación.
+                </p>
+              </div>
+            </div>
+
+            {/* 5 Turnos de defensa y plazos */}
+            <div className="p-5 rounded-2xl bg-paper border border-ink/8 text-xs leading-relaxed space-y-3 mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-bold text-ink uppercase tracking-wide text-[11px] flex items-center gap-1.5">
+                  <Clock size={14} className="text-bordo shrink-0" />
+                  5 turnos de defensa anuales y plazos clave
+                </p>
+                <span className="text-[11px] font-semibold text-bordo">
+                  Nota 1: ~3 meses antes · Nota 3: ~1,5 a 2 meses antes
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {DEFENSE_TURNS.map((turn) => (
+                  <span
+                    key={turn}
+                    className="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-ink/10 text-[11px] font-semibold text-ink"
+                  >
+                    {turn}
+                  </span>
+                ))}
+              </div>
+
+              <ul className="space-y-1.5 text-muted list-disc pl-4">
+                <li>
+                  <strong className="text-ink">Mayo y Septiembre</strong> (llamados de fecha única):
+                  solo defienden quienes ya completaron las 28 materias y todos los requisitos.
+                </li>
+                <li>
+                  <strong className="text-ink">Diciembre</strong>: tienen prioridad quienes al
+                  comenzar el turno de finales ya cuentan con las 28 materias aprobadas.
+                </li>
+                <li>
+                  <strong className="text-ink">Finales pendientes</strong>: si adeudás finales
+                  obligatorios para defender en un turno, tenés que rendir sin excepción en el 1er
+                  llamado (si no, pasás al turno siguiente).
+                </li>
+              </ul>
             </div>
 
             {/* Reservorio de Tesis + Important Notes */}

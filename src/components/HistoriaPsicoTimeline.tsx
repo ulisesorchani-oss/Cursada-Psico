@@ -20,7 +20,6 @@ interface HitoHistorico {
   etapaLabel: string;
   destacado?: boolean;
   summary: string;
-  perlita?: string;
   autorIds?: string[];
 }
 
@@ -41,9 +40,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'raices',
     etapaLabel: 'Raíces pre-profesionales',
     summary:
-      'Horacio Piñero funda el primer laboratorio de psicología experimental en el Colegio Nacional de Buenos Aires (1898) y luego en la Facultad de Filosofía y Letras de la UBA (1901), siguiendo la tradición clínica francesa (Charcot, Ribot) y experimental alemana (Wundt).',
-    perlita:
-      'Mucho antes de que existiera la carrera, Psicología ya se enseñaba como cátedra dentro de Filosofía y Letras.'
+      'Horacio Piñero funda el primer laboratorio de psicología experimental en el Colegio Nacional de Buenos Aires (1898) y luego en la Facultad de Filosofía y Letras de la UBA (1901), siguiendo la tradición clínica francesa (Charcot, Ribot) y experimental alemana (Wundt). Mucho antes de que existiera la carrera, Psicología ya se enseñaba como cátedra dentro de Filosofía y Letras.'
   },
   {
     id: 'sociedad-1908',
@@ -52,9 +49,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'raices',
     etapaLabel: 'Raíces pre-profesionales',
     summary:
-      'Horacio Piñero, José Ingenieros y Francisco de Veyga impulsan la primera sociedad psicológica de América Latina, articulando psicopatología, criminología, medicina legal y filosofía.',
-    perlita:
-      'Hacia fines de los años 20 llega la reacción antipositivista (Alejandro Korn, Coriolano Alberini) y en 1930 visita Buenos Aires Wolfgang Köhler, difundiendo la Psicología de la Gestalt.',
+      'Horacio Piñero, José Ingenieros y Francisco de Veyga impulsan la primera sociedad psicológica de América Latina, articulando psicopatología, criminología, medicina legal y filosofía. Hacia fines de los años 20 llega la reacción antipositivista (Alejandro Korn, Coriolano Alberini) y en 1930 visita Buenos Aires Wolfgang Köhler, difundiendo la Psicología de la Gestalt.',
     autorIds: ['kohler']
   },
   {
@@ -64,9 +59,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'filo',
     etapaLabel: 'Psicoanálisis y nacimiento en Filo',
     summary:
-      'Ángel Garma, Celes Cárcamo, Enrique Pichon-Rivière, Arnaldo Rascovsky, Guillermo Ferrari Hardoy y Marie Langer fundan la APA, primera institución psicoanalítica de habla hispana reconocida por la IPA.',
-    perlita:
-      'Arminda Aberastury ("la Negra"), compañera de Pichon-Rivière, introduce a Melanie Klein y funda el psicoanálisis de niños y adolescentes en el Río de la Plata.',
+      'Ángel Garma, Celes Cárcamo, Enrique Pichon-Rivière, Arnaldo Rascovsky, Guillermo Ferrari Hardoy y Marie Langer fundan la APA, primera institución psicoanalítica de habla hispana reconocida por la IPA. En ese mismo núcleo, Arminda Aberastury ("la Negra"), compañera de Pichon-Rivière, introduce a Melanie Klein y funda el psicoanálisis de niños y adolescentes en el Río de la Plata.',
     autorIds: ['pichon-riviere', 'aberastury', 'klein']
   },
   {
@@ -86,9 +79,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'Psicoanálisis y nacimiento en Filo',
     destacado: true,
     summary:
-      'El 14 de marzo de 1957 se crea oficialmente la carrera de Psicología en la UBA bajo el ala de la Facultad de Filosofía y Letras. Sus primeros profesores (José Bleger, Fernando Ulloa, Arminda Aberastury, Telma Reca, Marcos Victoria, Enrique Butelman) sellan una impronta clínica, filosófica y social única.',
-    perlita:
-      'Durante 28 años (1957–1985), Psicología convivió con Filosofía, Letras, Historia y Antropología: de ahí viene el fuerte puente filosófico que todavía se respira en la cursada.',
+      'El 14 de marzo de 1957 se crea oficialmente la carrera de Psicología en la UBA bajo el ala de la Facultad de Filosofía y Letras. Sus primeros profesores (José Bleger, Fernando Ulloa, Arminda Aberastury, Telma Reca, Marcos Victoria, Enrique Butelman) sellan una impronta clínica, filosófica y social única. Durante 28 años (1957–1985), Psicología convivió con Filosofía, Letras, Historia y Antropología: de ahí proviene el fuerte puente filosófico que todavía se respira en la cursada.',
     autorIds: ['bleger', 'ulloa', 'aberastury']
   },
   {
@@ -108,9 +99,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'resistencia',
     etapaLabel: 'Efervescencia y resistencia',
     summary:
-      'Desde la filosofía, la semiología y el arte de vanguardia, Oscar Masotta difunde la enseñanza de Jacques Lacan en conferencias, grupos de estudio y libros, hasta fundar en 1974 la Escuela Freudiana de Buenos Aires (EFBA).',
-    perlita:
-      'Argentina se convierte así en uno de los mayores polos mundiales de lectura y práctica del psicoanálisis lacaniano.',
+      'Desde la filosofía, la semiología y el arte de vanguardia, Oscar Masotta difunde la enseñanza de Jacques Lacan en conferencias, grupos de estudio y libros, hasta fundar en 1974 la Escuela Freudiana de Buenos Aires (EFBA), convirtiendo a Argentina en uno de los mayores polos mundiales de lectura y práctica del psicoanálisis lacaniano.',
     autorIds: ['masotta', 'lacan']
   },
   {
@@ -120,9 +109,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'resistencia',
     etapaLabel: 'Efervescencia y resistencia',
     summary:
-      'La intervención de la UBA en 1966 provoca la renuncia masiva de profesores fundadores. Al año siguiente, el decreto-ley 17.132 de la dictadura de Onganía subordina al psicólogo como "auxiliar" del médico y le prohíbe ejercer psicoterapia o psicoanálisis de modo autónomo.',
-    perlita:
-      'Durante casi dos décadas, los psicólogos lucharon gremial y académicamente contra esa prohibición absurda.'
+      'La intervención de la UBA en 1966 provoca la renuncia masiva de profesores fundadores. Al año siguiente, el decreto-ley 17.132 de la dictadura de Onganía subordina al psicólogo como "auxiliar" del médico y le prohíbe ejercer psicoterapia o psicoanálisis de modo autónomo, abriendo casi dos décadas de lucha gremial y académica por el reconocimiento profesional.'
   },
   {
     id: 'dictadura-1976',
@@ -142,9 +129,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'El año bisagra (1985)',
     destacado: true,
     summary:
-      'Con la recuperación democrática se sanciona la Ley Nacional 23.277 de Ejercicio Profesional de la Psicología: reconoce al psicólogo como profesional autónomo habilitado para el diagnóstico, la psicoterapia, la prevención y la investigación en todas las áreas.',
-    perlita:
-      'Termina oficialmente la era de la Ley 17.132 y nace el marco legal que todavía se estudia en Ética y Deontología.'
+      'Con la recuperación democrática se sanciona la Ley Nacional 23.277 de Ejercicio Profesional de la Psicología: deja atrás la Ley 17.132, reconoce al psicólogo como profesional autónomo habilitado para el diagnóstico, la psicoterapia, la prevención y la investigación en todas las áreas, y constituye el marco legal vigente que se estudia en Ética y Deontología.'
   },
   {
     id: 'facultad-plan-1985',
@@ -154,9 +139,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'El año bisagra (1985)',
     destacado: true,
     summary:
-      'El Consejo Superior de la UBA crea la Facultad de Psicología como unidad académica independiente de Filosofía y Letras y aprueba el Plan de Estudios 1985 (CBC + Ciclo de Formación General + Ciclo de Formación Profesional), con sedes en Independencia e Hipólito Yrigoyen.',
-    perlita:
-      'Ese Plan 1985 —con la posterior incorporación de las Prácticas y la Tesis— es el tronco exacto de las 28 materias que recorrés en este mapa.',
+      'El Consejo Superior de la UBA crea la Facultad de Psicología como unidad académica independiente de Filosofía y Letras y aprueba el Plan de Estudios 1985 (CBC + Ciclo de Formación General + Ciclo de Formación Profesional), con sedes en Independencia e Hipólito Yrigoyen. Ese Plan 1985 —con la posterior incorporación de las Prácticas y la Tesis— es el tronco de las 28 materias que recorrés en este mapa.',
     autorIds: ['stolkiner', 'ana-maria-fernandez', 'samaja']
   },
   {
@@ -329,13 +312,6 @@ export function HistoriaPsicoTimeline({ onSelectAutor }: HistoriaPsicoTimelinePr
                         <p className="text-xs sm:text-sm text-muted leading-relaxed">
                           {hito.summary}
                         </p>
-
-                        {hito.perlita && (
-                          <p className="text-xs text-ink/90 bg-paper border border-ink/8 rounded-xl px-3.5 py-2 leading-relaxed">
-                            <span className="font-bold text-violeta">Dato nerd:</span>{' '}
-                            {hito.perlita}
-                          </p>
-                        )}
 
                         {linkedAutores.length > 0 && (
                           <div className="pt-1 flex flex-wrap items-center gap-1.5">

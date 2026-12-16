@@ -4,15 +4,15 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
-  
+
   --color-bordo: #6B001A;
   --color-bordo-light: #8B0021;
   --color-bordo-dark: #4A0012;
-  
+
   --color-violeta: #3D0066;
   --color-violeta-light: #5A0099;
   --color-violeta-dark: #2A0047;
-  
+
   --color-paper: #FDFBF7;
   --color-ink: #1A1A1A;
   --color-muted: #666666;
@@ -22,6 +22,150 @@
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
+}
+
+/* ============================================================================
+   Editorial Dark Mode: grafito cálido + vino bordó + lavanda velada
+   ============================================================================ */
+html.dark {
+  --color-paper: #171417;
+  --color-ink: #F2EBE7;
+  --color-muted: #B2A5AC;
+
+  --color-bordo: #E05677;
+  --color-bordo-light: #F07390;
+  --color-bordo-dark: #9B2240;
+
+  --color-violeta: #BA93F6;
+  --color-violeta-light: #CFAEFB;
+  --color-violeta-dark: #7B4CC7;
+
+  --color-accent: #E2BE5B;
+}
+
+html.dark body {
+  background-color: #171417;
+  color: #F2EBE7;
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    rgba(126, 25, 51, 0.16),
+    transparent 70%
+  );
+}
+
+/* Superficies elevadas (cards, modales, navbar) en carbón cálido */
+html.dark .bg-white {
+  background-color: #211D21;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(33, 29, 33, 0.96);
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(33, 29, 33, 0.92);
+}
+
+html.dark .bg-white\/85 {
+  background-color: rgba(33, 29, 33, 0.88);
+}
+
+html.dark .bg-white\/80 {
+  background-color: rgba(33, 29, 33, 0.84);
+}
+
+html.dark .hover\:bg-white:hover {
+  background-color: #282228;
+}
+
+/* Botones y chips sólidos en bordó/violeta profundo con texto claro de alto contraste */
+html.dark .bg-bordo {
+  background-color: #7E1933;
+  color: #FFF7F9;
+}
+
+html.dark .hover\:bg-bordo:hover {
+  background-color: #961F3E;
+  color: #FFF7F9;
+}
+
+html.dark .hover\:bg-bordo-light:hover {
+  background-color: #961F3E;
+}
+
+html.dark .bg-violeta {
+  background-color: #5C2B8A;
+  color: #FAF6FF;
+}
+
+html.dark .hover\:bg-violeta:hover {
+  background-color: #6F36A6;
+  color: #FAF6FF;
+}
+
+/* Tabs / pills activos con bg-ink pasan a vino profundo elegante */
+html.dark .bg-ink {
+  background-color: #6E172E;
+  border-color: #9A2946;
+  color: #FFF7F9;
+}
+
+/* Badges semánticos suaves (aprobadas, alertas, destacados) en modo oscuro */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/60,
+html.dark .bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.11);
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #6EE7B7;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-50\/50 {
+  background-color: rgba(245, 158, 11, 0.11);
+}
+
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #FCD34D;
+}
+
+html.dark .bg-sky-50,
+html.dark .bg-blue-50 {
+  background-color: rgba(56, 189, 248, 0.11);
+}
+
+html.dark .text-sky-700,
+html.dark .text-blue-700 {
+  color: #7DD3FC;
+}
+
+/* Inputs y selects legibles en oscuro */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #F2EBE7;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8E7F87;
+}
+
+/* Marquee y gradientes laterales */
+html.dark .from-paper {
+  --tw-gradient-from: #171417;
+}
+
+html.dark .via-paper {
+  --tw-gradient-via: #171417;
+}
+
+html.dark .to-paper {
+  --tw-gradient-to: #171417;
 }
 
 .animate-marquee {
@@ -43,7 +187,7 @@ html {
 }
 
 body {
-  @apply font-sans antialiased bg-paper text-ink;
+  @apply font-sans antialiased bg-paper text-ink transition-colors duration-200;
 }
 
 .font-serif-italic {
@@ -71,4 +215,12 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #D1D1D1;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3A3036;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #5A3A47;
 }

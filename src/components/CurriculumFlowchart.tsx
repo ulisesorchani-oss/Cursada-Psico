@@ -932,7 +932,7 @@ export function CurriculumFlowchart({
                       markerHeight="6.5"
                       orient="auto-start-reverse"
                     >
-                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5B21B6" />
+                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--color-violeta)" />
                     </marker>
                   </defs>
 
@@ -977,7 +977,7 @@ export function CurriculumFlowchart({
                         key={`hi-${edge.id}`}
                         d={buildEdgePath(fromNode, toNode)}
                         fill="none"
-                        stroke={isUpstream ? '#D97706' : '#5B21B6'}
+                        stroke={isUpstream ? '#D97706' : 'var(--color-violeta)'}
                         strokeWidth={isDirect ? 2.6 : 1.9}
                         strokeOpacity={isDirect ? 0.95 : 0.6}
                         strokeDasharray={isDirect ? undefined : '5 4'}

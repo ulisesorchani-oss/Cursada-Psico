@@ -10,6 +10,7 @@ import { AUTORES_TANDA_8 } from './autoresTanda8';
 import { AUTORES_TANDA_9 } from './autoresTanda9';
 import { AUTORES_TANDA_10 } from './autoresTanda10';
 import { AUTORES_TANDA_11 } from './autoresTanda11';
+import { AUTORES_TANDA_12 } from './autoresTanda12';
 
 export type CorrienteAutor =
   | 'Psicoanálisis'
@@ -1791,7 +1792,8 @@ const AUTORES_RAW: AutorProfile[] = [
   ...AUTORES_TANDA_8,
   ...AUTORES_TANDA_9,
   ...AUTORES_TANDA_10,
-  ...AUTORES_TANDA_11
+  ...AUTORES_TANDA_11,
+  ...AUTORES_TANDA_12
 ];
 
 export const AUTORES: AutorProfile[] = [...AUTORES_RAW].sort((a, b) => {

@@ -112,9 +112,21 @@ html.dark .bg-ink {
 
 /* Badges semánticos suaves (aprobadas, alertas, destacados) en modo oscuro */
 html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/90,
+html.dark .bg-emerald-50\/70,
 html.dark .bg-emerald-50\/60,
-html.dark .bg-emerald-50\/50 {
-  background-color: rgba(16, 185, 129, 0.11);
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/45,
+html.dark .bg-emerald-50\/20 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.24);
+}
+
+html.dark .text-emerald-950 {
+  color: #D1FAE5;
 }
 
 html.dark .text-emerald-700,
@@ -125,9 +137,10 @@ html.dark .text-emerald-800 {
 html.dark .bg-amber-50,
 html.dark .bg-amber-50\/60,
 html.dark .bg-amber-50\/50 {
-  background-color: rgba(245, 158, 11, 0.11);
+  background-color: rgba(245, 158, 11, 0.13);
 }
 
+html.dark .text-amber-700,
 html.dark .text-amber-800,
 html.dark .text-amber-900 {
   color: #FCD34D;

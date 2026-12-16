@@ -40,7 +40,8 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'raices',
     etapaLabel: 'Raíces pre-profesionales',
     summary:
-      'Horacio Piñero funda el primer laboratorio de psicología experimental en el Colegio Nacional de Buenos Aires (1898) y luego en la Facultad de Filosofía y Letras de la UBA (1901), siguiendo la tradición clínica francesa (Charcot, Ribot) y experimental alemana (Wundt). Mucho antes de que existiera la carrera, Psicología ya se enseñaba como cátedra dentro de Filosofía y Letras.'
+      'Horacio Piñero funda el primer laboratorio de psicología experimental en el Colegio Nacional de Buenos Aires (1898) y luego en la Facultad de Filosofía y Letras de la UBA (1901), siguiendo la tradición clínica francesa (Charcot, Ribot) y experimental alemana (Wundt). Mucho antes de que existiera la carrera, Psicología ya se enseñaba como cátedra dentro de Filosofía y Letras.',
+    autorIds: ['pinero', 'wundt', 'ribot']
   },
   {
     id: 'sociedad-1908',
@@ -50,7 +51,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'Raíces pre-profesionales',
     summary:
       'Horacio Piñero, José Ingenieros y Francisco de Veyga impulsan la primera sociedad psicológica de América Latina, articulando psicopatología, criminología, medicina legal y filosofía. Hacia fines de los años 20 llega la reacción antipositivista (Alejandro Korn, Coriolano Alberini) y en 1930 visita Buenos Aires Wolfgang Köhler, difundiendo la Psicología de la Gestalt.',
-    autorIds: ['kohler']
+    autorIds: ['pinero', 'ingenieros', 'korn', 'kohler']
   },
   {
     id: 'apa-1942',
@@ -60,7 +61,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'Psicoanálisis y nacimiento en Filo',
     summary:
       'Ángel Garma, Celes Cárcamo, Enrique Pichon-Rivière, Arnaldo Rascovsky, Guillermo Ferrari Hardoy y Marie Langer fundan la APA, primera institución psicoanalítica de habla hispana reconocida por la IPA. En ese mismo núcleo, Arminda Aberastury ("la Negra"), compañera de Pichon-Rivière, introduce a Melanie Klein y funda el psicoanálisis de niños y adolescentes en el Río de la Plata.',
-    autorIds: ['pichon-riviere', 'aberastury', 'klein']
+    autorIds: ['garma', 'marie-langer', 'pichon-riviere', 'aberastury', 'klein']
   },
   {
     id: 'tucuman-1954',
@@ -80,7 +81,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     destacado: true,
     summary:
       'El 14 de marzo de 1957 se crea oficialmente la carrera de Psicología en la UBA bajo el ala de la Facultad de Filosofía y Letras. Sus primeros profesores (José Bleger, Fernando Ulloa, Arminda Aberastury, Telma Reca, Marcos Victoria, Enrique Butelman) sellan una impronta clínica, filosófica y social única. Durante 28 años (1957–1985), Psicología convivió con Filosofía, Letras, Historia y Antropología: de ahí proviene el fuerte puente filosófico que todavía se respira en la cursada.',
-    autorIds: ['bleger', 'ulloa', 'aberastury']
+    autorIds: ['bleger', 'ulloa', 'aberastury', 'telma-reca']
   },
   {
     id: 'primeros-graduados-1961',
@@ -90,7 +91,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'Efervescencia y resistencia',
     summary:
       'Egresan las primeras promociones de Psicología UBA e irrumpen en servicios hospitalarios (como el mítico Servicio de Psicopatología del Policlínico de Lanús dirigido por Mauricio Goldenberg), escuelas e instituciones comunitarias.',
-    autorIds: ['bleger', 'pavlovsky', 'knobel']
+    autorIds: ['goldenberg', 'bleger', 'pavlovsky', 'knobel']
   },
   {
     id: 'masotta-lacan-1964',
@@ -119,7 +120,7 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapaLabel: 'Efervescencia y resistencia',
     summary:
       'La última dictadura cívico-militar cierra temporalmente la inscripción, interviene planes, cesantea docentes y secuestra a decenas de estudiantes y profesionales —entre ellos Beatriz Perosio, presidenta de la APBA y la FePRA. La formación crítica sobrevive en grupos de estudio privados.',
-    autorIds: ['ulloa', 'galende', 'bleichmar']
+    autorIds: ['perosio', 'ulloa', 'galende', 'bleichmar']
   },
   {
     id: 'ley-23277-1985',

@@ -9,6 +9,22 @@
       content="Explora el plan de estudios completo de la Licenciatura en Psicología de la UBA: CBC, materias, cátedras, correlativas y bibliografía."
     />
     <meta name="theme-color" content="#6B001A" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('psi_uba_theme_v1');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#171517');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />

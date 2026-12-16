@@ -211,6 +211,69 @@ export const AUTORES_TANDA_11: AutorProfile[] = [
     ]
   },
   {
+    id: 'tomas-de-aquino',
+    nombre: 'Santo Tomás de Aquino',
+    apellidoCorto: 'Tomás de Aquino',
+    matchKeys: ['tomas de aquino', 'tomás de aquino', 'santo tomas', 'santo tomás', 'aquino'],
+    materiaIdsExtra: ['historia-psico', 'problemas-filosoficos', 'etica-deontologia-ddhh'],
+    fechas: '1225 – 1274',
+    origen: 'Roccasecca, Italia · París, Francia',
+    corriente: 'Filosofía y Fenomenología',
+    resumenCorto:
+      'Filósofo y teólogo dominico, cumbre de la escolástica medieval. Sintetizó el pensamiento de Aristóteles con la tradición cristiana, desarrollando una minuciosa psicología filosófica de las facultades del alma, la percepción, las pasiones, el hábito y la intencionalidad del conocimiento.',
+    biografia:
+      'Nacido en Roccasecca y maestro en la Universidad de París, Tomás de Aquino elaboró en la "Suma de Teología" y en su comentario al "De Anima" de Aristóteles la síntesis filosófica más influyente de la Edad Media. Contra el dualismo platónico-agustiniano radical, defendió la unidad sustancial (hilemórfica) de cuerpo y alma: el ser humano no es un espíritu encerrado en un cuerpo, sino una unidad viva donde todo conocimiento intelectual parte de los sentidos ("nada hay en el intelecto que antes no haya estado en los sentidos").\n\nEn el arco histórico de la psicología es el eslabón central entre Aristóteles y la escolástica moderna (Francisco Suárez): su tratado sobre las pasiones del alma (Prima Secundae de la "Suma"), su análisis de los sentidos internos (sentido común, imaginación, cogitativa y memoria) y su noción escolástica de "esse intentionale" (existencia intencional del objeto en la mente) fueron retomados siglos después por Franz Brentano para fundar el concepto moderno de intencionalidad en psicología y fenomenología.',
+    principalesAportes: [
+      'Unidad cuerpo–alma (hilemorfismo tomista): rechaza el dualismo extremo afirmando que el alma racional es la forma sustancial del cuerpo, integrando lo biológico, lo sensitivo y lo racional.',
+      'Psicología de las facultades y sentidos internos: sistematiza la arquitectura cognitiva medieval (sentidos externos + cuatro sentidos internos: sentido común, imaginación, estimativa/cogitativa y memoria) y la abstracción intelectual.',
+      'Tratado de las pasiones del alma ("Suma de Teología", I-II, qq. 22–48): clasificación exhaustiva de las pasiones concupiscibles (amor, deseo, gozo, odio, aversión, tristeza) e irascibles (esperanza, temor, audacia, ira), con enorme eco en la filosofía moderna de los afectos.',
+      'Intencionalidad cognoscitiva (esse intentionale): el conocer consiste en recibir la forma del objeto de modo intencional (no físico), antecedente directo de la intencionalidad en Franz Brentano y Edmund Husserl.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Unidad hilemórfica cuerpo–alma',
+        explicacion:
+          'El ser humano es una única sustancia compuesta de cuerpo y alma, lo que supera la idea del cuerpo como mera "cárcel" del alma.'
+      },
+      {
+        termino: 'Sentidos internos (imaginación, cogitativa, memoria)',
+        explicacion:
+          'Facultades intermedias entre la sensación pura y el intelecto que permiten integrar percepciones, evaluar lo conveniente o peligroso y conservar experiencias.'
+      },
+      {
+        termino: 'Pasiones del alma y hábitos',
+        explicacion:
+          'Dinámica afectiva articulada con la razón y la voluntad mediante la formación de hábitos estables (virtudes y vicios).'
+      },
+      {
+        termino: 'Esse intentionale (intencionalidad)',
+        explicacion:
+          'Modo específico en que el objeto conocido existe "en" la mente que lo aprehende, raíz escolástica del concepto moderno de intencionalidad psíquica.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Suma de Teología (en especial Tratado del Hombre I, qq. 75–89 y Tratado de las Pasiones I-II, qq. 22–48)',
+        año: '1265–1274',
+        resumen: 'Compendio sistemático que contiene su antropología filosófica, teoría del conocimiento y psicología de las pasiones.'
+      },
+      {
+        titulo: 'Comentario al De Anima de Aristóteles',
+        año: 'c. 1267–1268',
+        resumen: 'Lectura rigurosa y original del tratado aristotélico sobre el alma, la percepción y el intelecto.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Aristóteles', autorId: 'aristoteles', nota: 'Hilemorfismo, De Anima, ética de la virtud y teoría del conocimiento' },
+      { nombre: 'San Agustín de Hipona', autorId: 'san-agustin', nota: 'Interioridad, memoria y síntesis teológico-filosófica' }
+    ],
+    influencioA: [
+      { nombre: 'Francisco Suárez', autorId: 'suarez', nota: 'Base escolástica sistematizada y debatida en las Disputaciones metafísicas' },
+      { nombre: 'Franz Brentano', autorId: 'brentano', nota: 'Recuperación del concepto de intencionalidad como marca de lo psíquico' },
+      { nombre: 'René Descartes', autorId: 'descartes', nota: 'Interlocutor escolástico constante en las Meditaciones metafísicas' }
+    ]
+  },
+  {
     id: 'suarez',
     nombre: 'Francisco Suárez',
     apellidoCorto: 'Suárez',
@@ -260,7 +323,7 @@ export const AUTORES_TANDA_11: AutorProfile[] = [
     ],
     influenciadoPor: [
       { nombre: 'Aristóteles', autorId: 'aristoteles', nota: 'Metafísica y tratado De Anima' },
-      { nombre: 'Tomás de Aquino', nota: 'Síntesis escolástica reinterpretada con autonomía crítica' }
+      { nombre: 'Santo Tomás de Aquino', autorId: 'tomas-de-aquino', nota: 'Síntesis escolástica reinterpretada con autonomía crítica' }
     ],
     influencioA: [
       { nombre: 'René Descartes', autorId: 'descartes', nota: 'Vocabulario de sustancia, modos y realidad objetiva de las ideas' },

@@ -34,6 +34,7 @@ import { cn } from './lib/utils';
 import { ProgressChart, CYCLE_REQUIRED } from './components/ProgressChart';
 import { LazySection } from './components/LazySection';
 import { InstallAppButton } from './components/InstallAppButton';
+import { ThemeToggle } from './components/ThemeToggle';
 import { EDI_SHEET_URL } from './data/ediBibliografias';
 
 const CurriculumFlowchart = React.lazy(() =>
@@ -690,7 +691,8 @@ export default function App() {
               Enlaces
             </a>
           </div>
-          <div className="shrink-0">
+          <div className="shrink-0 flex items-center gap-2">
+            <ThemeToggle />
             <InstallAppButton variant="nav" />
           </div>
         </div>

@@ -20,6 +20,7 @@ import { EDI_SHEET_URL } from '../data/ediBibliografias';
 import { Materia } from '../constants';
 import { cn } from '../lib/utils';
 import { AutorAvatar } from './AutorAvatar';
+import { HistoriaPsicoTimeline } from './HistoriaPsicoTimeline';
 
 interface AutoresSectionProps {
   materias: Materia[];
@@ -256,6 +257,9 @@ export function AutoresSection({ materias, onSelectAutor }: AutoresSectionProps)
             </button>
           </div>
         )}
+
+        {/* Bonus Track: Línea histórica de la Psicología en Argentina y Psico UBA */}
+        <HistoriaPsicoTimeline onSelectAutor={onSelectAutor} />
 
         {/* EDI Digital Bibliography Authorized Banner */}
         <div className="mt-8 pt-8 border-t border-ink/8 flex flex-col md:flex-row md:items-center justify-between gap-5">

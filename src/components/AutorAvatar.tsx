@@ -32,6 +32,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'bruner',
   'erikson',
   'james',
+  'kahneman',
   // TCC y Neurociencias
   'beck',
   'luria',
@@ -39,6 +40,8 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'bandura',
   'kraepelin',
   'watson',
+  'ellis',
+  'kandel',
   // Social e Institucional
   'lewin',
   'milgram',
@@ -118,6 +121,10 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'norberto-rabinovich',
   'omar-mosquera',
   'siquier-de-ocampo',
+  'baquero',
+  'schejtman',
+  'pablo-munoz',
+  'keegan',
 ]);
 
 export function getAutorPortraitUrl(autorId: string): string | null {

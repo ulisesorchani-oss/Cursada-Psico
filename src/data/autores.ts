@@ -9,6 +9,7 @@ import { AUTORES_TANDA_7 } from './autoresTanda7';
 import { AUTORES_TANDA_8 } from './autoresTanda8';
 import { AUTORES_TANDA_9 } from './autoresTanda9';
 import { AUTORES_TANDA_10 } from './autoresTanda10';
+import { AUTORES_TANDA_11 } from './autoresTanda11';
 
 export type CorrienteAutor =
   | 'Psicoanálisis'
@@ -1789,7 +1790,8 @@ const AUTORES_RAW: AutorProfile[] = [
   ...AUTORES_TANDA_7,
   ...AUTORES_TANDA_8,
   ...AUTORES_TANDA_9,
-  ...AUTORES_TANDA_10
+  ...AUTORES_TANDA_10,
+  ...AUTORES_TANDA_11
 ];
 
 export const AUTORES: AutorProfile[] = [...AUTORES_RAW].sort((a, b) => {
@@ -1804,7 +1806,7 @@ export function getAuthorBirthYear(fechas: string): number {
     const numMatch = birthPart.match(/(\d+)/);
     if (numMatch) return -parseInt(numMatch[1], 10);
   }
-  const yearMatch = birthPart.match(/(\d{4})\b/);
+  const yearMatch = birthPart.match(/(\d{1,4})\b/);
   if (yearMatch) return parseInt(yearMatch[1], 10);
   if (/siglo\s*xx/i.test(birthPart)) return 9998;
   return 9999;

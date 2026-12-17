@@ -40,8 +40,8 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'raices',
     etapaLabel: 'Raíces pre-profesionales',
     summary:
-      'Horacio Piñero funda el primer laboratorio de psicología experimental en el Colegio Nacional de Buenos Aires (1898) y luego en la Facultad de Filosofía y Letras de la UBA (1901), siguiendo la tradición clínica francesa (Charcot, Ribot) y experimental alemana (Wundt). Mucho antes de que existiera la carrera, Psicología ya se enseñaba como cátedra dentro de Filosofía y Letras.',
-    autorIds: ['pinero', 'wundt', 'ribot']
+      'Horacio Piñero funda el primer laboratorio de psicología experimental en el Colegio Nacional de Buenos Aires (1898) y luego en la Facultad de Filosofía y Letras de la UBA (1901), siguiendo la tradición clínica francesa (Charcot, Ribot) y experimental alemana (Wundt). En esos mismos años, el médico alienista José María Ramos Mejía —maestro de Ingenieros— publica "Las multitudes argentinas" (1899), piedra fundacional de la psicología colectiva y la psicopatología local.',
+    autorIds: ['ramos-mejia', 'pinero', 'wundt', 'ribot']
   },
   {
     id: 'sociedad-1908',

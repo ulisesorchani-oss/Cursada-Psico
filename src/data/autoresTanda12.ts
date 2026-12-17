@@ -2,6 +2,67 @@ import type { AutorProfile } from './autores';
 
 export const AUTORES_TANDA_12: AutorProfile[] = [
   {
+    id: 'ramos-mejia',
+    nombre: 'José María Ramos Mejía',
+    apellidoCorto: 'Ramos Mejía',
+    matchKeys: ['ramos mejía', 'ramos mejia', 'ramos mejía, j.', 'ramos mejia, j.', 'las multitudes argentinas'],
+    materiaIdsExtra: ['historia-psico', 'criminologia-2', 'psico-social', 'psico-juridica'],
+    fechas: '1849 – 1914',
+    origen: 'Buenos Aires, Argentina',
+    corriente: 'Referentes UBA / Argentina',
+    resumenCorto:
+      'Médico alienista, higienista, historiador y político porteño. Primer titular de la cátedra de Enfermedades Nerviosas en la UBA, fundador de la Asistencia Pública de Buenos Aires y maestro de José Ingenieros; autor de "Las multitudes argentinas" (1899), texto clásico de la psicología colectiva y la criminología positivista local.',
+    biografia:
+      'Nacido en Buenos Aires, José María Ramos Mejía fue una de las figuras bisagra de la medicina mental, el higienismo y la reflexión psicológica en la Argentina de fines del siglo XIX. Fundó el Círculo Médico Argentino y la Asistencia Pública de Buenos Aires, presidió el Departamento Nacional de Higiene y ocupó la primera cátedra de Enfermedades Nerviosas de la UBA —y hoy el Hospital General de Agudos "J. M. Ramos Mejía", sede de numerosas prácticas de la facultad, lleva su nombre.\n\nEn Psicología UBA es leído directamente en Criminología (Cát. II) y estudiado en Historia de la Psicología (Unidad 4: La psicología en la Argentina) como precursor de la psicología social y la psicopatología histórica: en "Las neurosis de los hombres célebres en la historia argentina" (1878) y sobre todo en "Las multitudes argentinas" (1899) trasladó la clínica neuropatológica y la psicología de las masas europea (Le Bon, Tarde, Charcot) al análisis de la sociedad inmigratoria porteña, formando a su discípulo y secretario José Ingenieros.',
+    principalesAportes: [
+      'Psicología de las multitudes en clave rioplatense ("Las multitudes argentinas", 1899): analizó el rol psicológico y político de las masas urbanas e inmigratorias en la formación de la nación argentina.',
+      'Psicopatología histórica ("Las neurosis de los hombres célebres en la historia argentina", 1878–1882): pionero en aplicar categorías médicas y psicopatológicas al estudio de figuras históricas.',
+      'Institucionalización de la neurología, la higiene pública y la criminología positivista: primer titular de Enfermedades Nerviosas en la UBA, fundador de la Asistencia Pública y mentor directo de José Ingenieros.'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Multitud argentina',
+        explicacion:
+          'Categoría psicosocial con la que Ramos Mejía interpretó los comportamientos colectivos, el contagio emocional y la transformación cultural de la Buenos Aires inmigratoria.'
+      },
+      {
+        termino: 'Positivismo alienista e higienista',
+        explicacion:
+          'Paradigma médico-social de entresiglos que articuló clínica neurológica, medicina legal, criminología y políticas estatales de salud pública.'
+      },
+      {
+        termino: 'Psicopatología histórica',
+        explicacion:
+          'Lectura clínico-psiquiátrica de biografías y procesos históricos, antecedente de los debates argentinos sobre locura, genialidad y poder.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Las multitudes argentinas',
+        año: '1899',
+        resumen: 'Estudio fundacional de psicología colectiva y sociología positivista sobre las masas en la historia y la inmigración argentina (lectura en Criminología Cát. II).'
+      },
+      {
+        titulo: 'Las neurosis de los hombres célebres en la historia argentina',
+        año: '1878–1882',
+        resumen: 'Ensayo pionero de psicopatología histórica sobre próceres y caudillos del siglo XIX.'
+      },
+      {
+        titulo: 'La locura en la historia',
+        año: '1895',
+        resumen: 'Contribución al estudio psicopatológico de fenómenos religiosos, inquisitoriales y colectivos.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Charles Darwin', autorId: 'darwin', nota: 'Marco evolucionista y biologicista de fines del siglo XIX' },
+      { nombre: 'Théodule-Armand Ribot', autorId: 'ribot', nota: 'Tradición psicopatológica francesa junto a Charcot y Gustave Le Bon' }
+    ],
+    influencioA: [
+      { nombre: 'José Ingenieros', autorId: 'ingenieros', nota: 'Discípulo, secretario y continuador en psicopatología y criminología' },
+      { nombre: 'Horacio G. Piñero', autorId: 'pinero', nota: 'Consolidación del campo neurológico y psicológico en la UBA' }
+    ]
+  },
+  {
     id: 'korn',
     nombre: 'Alejandro Korn',
     apellidoCorto: 'Korn',
@@ -161,6 +222,7 @@ export const AUTORES_TANDA_12: AutorProfile[] = [
       }
     ],
     influenciadoPor: [
+      { nombre: 'José María Ramos Mejía', autorId: 'ramos-mejia', nota: 'Maestro y mentor directo en neurología, psicopatología y criminología' },
       { nombre: 'Charles Darwin', autorId: 'darwin', nota: 'Marco evolucionista y adaptativo aplicado a las funciones psíquicas' },
       { nombre: 'Horacio G. Piñero', autorId: 'pinero', nota: 'Trabajo conjunto en FFyL-UBA y la Sociedad de Psicología' },
       { nombre: 'Théodule-Armand Ribot', autorId: 'ribot', nota: 'Psicología patológica francesa' }

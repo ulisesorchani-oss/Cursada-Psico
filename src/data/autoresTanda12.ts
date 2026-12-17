@@ -286,6 +286,73 @@ export const AUTORES_TANDA_12: AutorProfile[] = [
     ]
   },
   {
+    id: 'tobar-garcia',
+    nombre: 'Carolina Tobar García',
+    apellidoCorto: 'Tobar García',
+    matchKeys: ['carolina tobar garcía', 'carolina tobar garcia', 'tobar garcía', 'tobar garcia'],
+    materiaIdsExtra: [
+      'historia-psico',
+      'psico-educacional',
+      'psicopatologia-infanto-juvenil',
+      'psico-desarrollo-niñez',
+      'salud-publica-mental'
+    ],
+    fechas: '1898 – 1962',
+    origen: 'Quines, San Luis · Buenos Aires, Argentina',
+    corriente: 'Referentes UBA / Argentina',
+    resumenCorto:
+      'Maestra normal, médica psiquiatra infantil y primera mujer médica legista de la Argentina (UBA). Pionera de la higiene mental escolar y creadora de las primeras Escuelas de Adaptación y educación especial del país; el emblemático Hospital Infanto Juvenil de Buenos Aires lleva su nombre.',
+    biografia:
+      'Nacida en Quines (San Luis), Carolina Tobar García se recibió primero de maestra normal y luego de médica y primera médica legista en la UBA. Becada en Estados Unidos (1931–1932, Universidad de Columbia) para especializarse en psiquiatría infantil y deficiencias mentales —en paralelo a la trayectoria de Telma Reca—, a su regreso trabajó en el Hospicio de las Mercedes, dirigió los consultorios de la Liga Argentina de Higiene Mental y fundó en 1942 la primera Escuela Primaria de Adaptación del país, impulsando la creación de escuelas diferenciales y la formación de docentes especializados.\n\nEn Historia de la Psicología (Cát. II) es estudiada junto a Telma Reca como pionera decisiva de la salud mental infantil y escolar en la Argentina: frente al determinismo hereditario de la época, sostuvo que el rendimiento y el desarrollo del niño dependen profundamente de su medio social y educativo, e incorporó aportes de Jean Piaget a la evaluación psicopedagógica. En 1968 se inauguró en su homenaje el Hospital Infanto Juvenil "Dra. Carolina Tobar García" en Barracas, institución de referencia y sede histórica de prácticas clínicas de Psicología UBA.',
+    principalesAportes: [
+      'Pionera de la psiquiatría infantil y la higiene mental escolar ("Higiene mental del escolar", 1945): articuló clínica médica, psicopedagogía y prevención en escuelas públicas.',
+      'Creación de las Escuelas de Adaptación (1942) y de la educación especial argentina: diseñó dispositivos escolares diferenciados y cursos de capacitación docente para niños con dificultades del aprendizaje o discapacidad intelectual.',
+      'Crítica al determinismo hereditario en la infancia: defendió el peso decisivo del entorno sociofamiliar y educativo en el rendimiento escolar e introdujo herramientas de psicología evolutiva (como Jean Piaget).',
+      'Primera mujer médica legista y forense de la Argentina (UBA) y figura homenajeada en el Hospital Infanto Juvenil "Dra. Carolina Tobar García" (1968).'
+    ],
+    conceptosClave: [
+      {
+        termino: 'Higiene mental escolar',
+        explicacion:
+          'Enfoque preventivo e interdisciplinario que articula escuela, familia y consultorio médico-psicológico para acompañar el desarrollo infantil.'
+      },
+      {
+        termino: 'Escuelas de Adaptación / educación diferencial',
+        explicacion:
+          'Dispositivos pedagógicos especializados creados desde 1942 para garantizar la escolarización y el acompañamiento de niños con dificultades del aprendizaje.'
+      },
+      {
+        termino: 'Peso del medio social en el desarrollo',
+        explicacion:
+          'Tesis de Tobar García contra el fatalismo biológico: el rendimiento intelectual infantil no es puramente hereditario sino inseparable de sus condiciones sociales y educativas.'
+      }
+    ],
+    obrasEsenciales: [
+      {
+        titulo: 'Higiene mental del escolar',
+        año: '1945',
+        resumen: 'Su obra más citada (tesis doctoral publicada por El Ateneo), basada en miles de casos escolares y de la Liga Argentina de Higiene Mental.'
+      },
+      {
+        titulo: 'Temas de psiquiatría escolar',
+        año: '1939',
+        resumen: 'Compendio pionero sobre diagnóstico, prevención y abordaje psicopedagógico en la infancia.'
+      },
+      {
+        titulo: 'Educación de los deficientes mentales en los Estados Unidos',
+        año: '1933',
+        resumen: 'Informe tras su beca en Columbia que sentó las bases programáticas para las escuelas diferenciales en la Argentina.'
+      }
+    ],
+    influenciadoPor: [
+      { nombre: 'Jean Piaget', autorId: 'piaget', nota: 'Psicología evolutiva aplicada a la comprensión del desarrollo intelectual infantil' }
+    ],
+    influencioA: [
+      { nombre: 'Telma Reca', autorId: 'telma-reca', nota: 'Generación pionera compartida en psiquiatría infantil e higiene mental en la Argentina' },
+      { nombre: 'Hospital Infanto Juvenil "Dra. Carolina Tobar García"', nota: 'Inaugurado en 1968 en su homenaje; sede clave de prácticas clínicas de Psicología UBA' }
+    ]
+  },
+  {
     id: 'telma-reca',
     nombre: 'Telma Reca',
     apellidoCorto: 'Telma Reca',

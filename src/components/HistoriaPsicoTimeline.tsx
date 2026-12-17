@@ -90,8 +90,8 @@ const HITOS_HISTORIA: readonly HitoHistorico[] = [
     etapa: 'resistencia',
     etapaLabel: 'Efervescencia y resistencia',
     summary:
-      'Egresan las primeras promociones de Psicología UBA e irrumpen en servicios hospitalarios (como el mítico Servicio de Psicopatología del Policlínico de Lanús dirigido por Mauricio Goldenberg), escuelas e instituciones comunitarias.',
-    autorIds: ['goldenberg', 'bleger', 'pavlovsky', 'knobel']
+      'Egresan las primeras promociones de Psicología UBA e irrumpen en servicios hospitalarios (como el mítico Servicio de Psicopatología del Policlínico de Lanús dirigido por Mauricio Goldenberg, y poco después el Hospital Infanto Juvenil "Dra. Carolina Tobar García", inaugurado en 1968 en homenaje a la pionera de la psiquiatría infantil y la educación especial), escuelas e instituciones comunitarias.',
+    autorIds: ['goldenberg', 'tobar-garcia', 'bleger', 'pavlovsky', 'knobel']
   },
   {
     id: 'masotta-lacan-1964',

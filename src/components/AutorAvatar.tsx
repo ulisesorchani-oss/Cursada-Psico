@@ -77,6 +77,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'platon',
   'aristoteles',
   'descartes',
+  'spinoza',
   'hume',
   'kant',
   'hegel',
@@ -97,7 +98,15 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'derrida',
   'butler',
   // Referentes UBA / Argentina
+  'ramos-mejia',
+  'korn',
+  'pinero',
+  'ingenieros',
+  'garma',
+  'telma-reca',
+  'marie-langer',
   'pichon-riviere',
+  'goldenberg',
   'bleger',
   'ulloa',
   'masotta',
@@ -111,6 +120,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'ferreiro',
   'pavlovsky',
   'knobel',
+  'perosio',
   'korman',
   'diana-rabinovich',
   'ana-maria-fernandez',
@@ -125,6 +135,8 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'schejtman',
   'pablo-munoz',
   'keegan',
+  'de-lellis',
+  'michel-farina',
 ]);
 
 export function getAutorPortraitUrl(autorId: string): string | null {

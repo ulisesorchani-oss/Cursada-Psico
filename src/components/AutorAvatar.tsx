@@ -103,6 +103,7 @@ export const AUTOR_PORTRAITS: ReadonlySet<string> = new Set([
   'pinero',
   'ingenieros',
   'garma',
+  'tobar-garcia',
   'telma-reca',
   'marie-langer',
   'pichon-riviere',
